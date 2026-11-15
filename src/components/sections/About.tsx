@@ -1,22 +1,24 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { useRef } from "react";
-import { Code2, Cpu, Layers, ArrowUpRight } from "lucide-react";
+import { Code2, Cpu, Layers, ArrowUpRight, Film, Video, Sparkles, Megaphone } from "lucide-react";
+import { useMode } from "@/components/providers/ModeProvider";
 
-const stats = [
+/* ── Code mode data ── */
+const codeStats = [
   { value: "5+", label: "Projects Shipped" },
   { value: "1+", label: "Years Building" },
   { value: "3+", label: "Tech Stacks" },
   { value: "∞", label: "Curiosity" },
 ];
 
-const values = [
+const codeValues = [
   "Clean Code", "Minimal Design", "User First", "Fast Delivery",
   "Type Safety", "AI-Augmented", "Full Stack", "Continuous Learning",
 ];
 
-const focuses = [
+const codeFocuses = [
   {
     number: "01",
     title: "Software Development",
@@ -26,7 +28,7 @@ const focuses = [
   {
     number: "02",
     title: "User-Centered UI/UX",
-    description: "Crafting interfaces where every pixel has a purpose. Design is not decoration — it's the difference between software people endure and software people love.",
+    description: "Crafting interfaces where every pixel has a purpose. Design is not decoration — it\u2019s the difference between software people endure and software people love.",
     icon: Layers,
   },
   {
@@ -37,10 +39,49 @@ const focuses = [
   },
 ];
 
+/* ── Creative/Editor mode data ── */
+const creativeStats = [
+  { value: "20+", label: "Ads Produced" },
+  { value: "6+", label: "Months at CSYMedia" },
+  { value: "AI", label: "Video Generation" },
+  { value: "∞", label: "Visual Ideas" },
+];
+
+const creativeValues = [
+  "High-Converting Hooks", "AI-First Workflow", "Visual Storytelling", "Rapid Turnaround",
+  "Direct Response", "Motion Design", "Performance Ads", "Creative Testing",
+];
+
+const creativeFocuses = [
+  {
+    number: "01",
+    title: "Commercial Video Editing",
+    description: "Cutting compelling short-form ads for Meta & TikTok. I craft pacing, transitions, and hooks that stop the scroll and convert viewers into customers.",
+    icon: Film,
+  },
+  {
+    number: "02",
+    title: "AI Video & Motion Graphics",
+    description: "Leveraging generative AI tools to produce studio-quality video content at scale. From AI talking heads to dynamic product animations — faster, cheaper, better.",
+    icon: Sparkles,
+  },
+  {
+    number: "03",
+    title: "Meta Ads Strategy",
+    description: "Creating high-converting ad creatives with data-driven hooks, UGC-style edits, and direct-response frameworks that maximize ROAS for e-commerce brands.",
+    icon: Megaphone,
+  },
+];
+
 export default function About() {
+  const { mode } = useMode();
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
   const marqueeX = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"]);
+
+  const stats = mode === "code" ? codeStats : creativeStats;
+  const values = mode === "code" ? codeValues : creativeValues;
+  const focuses = mode === "code" ? codeFocuses : creativeFocuses;
 
   return (
     <section id="about" ref={sectionRef} className="relative w-full py-32 border-t border-border overflow-hidden">
@@ -77,20 +118,16 @@ export default function About() {
               <div className="absolute inset-0 rounded-[28px] border border-dashed border-foreground/15 rotate-[4deg] translate-x-3 translate-y-3 transition-transform duration-700 group-hover:rotate-[6deg] group-hover:translate-x-4" />
               <div className="absolute inset-0 rounded-[28px] bg-foreground/[0.04] border border-border -rotate-[2.5deg] -translate-x-2 translate-y-1 transition-transform duration-700 group-hover:-rotate-[4deg]" />
 
-              {/* Main frame (passe-partout) */}
+              {/* Main frame */}
               <div className="relative rounded-[28px] bg-background border border-border p-3 sm:p-3.5 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)]">
-                {/* Frame top bar */}
                 <div className="flex items-center justify-between px-2 pb-3 pt-1">
                   <span className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/50">
                     <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
                     Portrait — 001
                   </span>
-                  <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/40">
-                    SBY, ID
-                  </span>
+                  <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/40">SBY, ID</span>
                 </div>
 
-                {/* Image */}
                 <div className="relative w-full aspect-[4/5] overflow-hidden rounded-[20px] bg-foreground/5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -98,33 +135,35 @@ export default function About() {
                     alt="Kelvin Marcello"
                     className="w-full h-full object-cover object-top grayscale scale-[1.06] group-hover:grayscale-0 group-hover:scale-[1.1] transition-all duration-700 ease-out"
                   />
-
-                  {/* Viewfinder corner brackets */}
                   <span className="pointer-events-none absolute top-4 left-4 w-6 h-6 border-t-2 border-l-2 border-white/80 rounded-tl-md" />
                   <span className="pointer-events-none absolute top-4 right-4 w-6 h-6 border-t-2 border-r-2 border-white/80 rounded-tr-md" />
                   <span className="pointer-events-none absolute bottom-4 left-4 w-6 h-6 border-b-2 border-l-2 border-white/80 rounded-bl-md" />
                   <span className="pointer-events-none absolute bottom-4 right-4 w-6 h-6 border-b-2 border-r-2 border-white/80 rounded-br-md" />
-
-                  {/* Center focus cross */}
                   <span className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 opacity-0 group-hover:opacity-60 transition-opacity duration-500">
                     <span className="absolute top-1/2 left-0 right-0 h-px bg-white" />
                     <span className="absolute left-1/2 top-0 bottom-0 w-px bg-white" />
                   </span>
-
-                  {/* Bottom gradient for readability */}
                   <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/50 to-transparent" />
-
-                  {/* Overlay caption */}
                   <div className="absolute bottom-6 left-7 right-7 flex items-end justify-between text-white">
                     <div>
                       <p className="font-heading font-bold text-lg sm:text-xl leading-none tracking-tight">Kelvin Marcello</p>
-                      <p className="text-[11px] font-mono uppercase tracking-[0.15em] text-white/70 mt-1.5">Software Engineer</p>
+                      <AnimatePresence mode="wait">
+                        <motion.p
+                          key={mode}
+                          initial={{ opacity: 0, y: 4 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -4 }}
+                          transition={{ duration: 0.25 }}
+                          className="text-[11px] font-mono uppercase tracking-[0.15em] text-white/70 mt-1.5"
+                        >
+                          {mode === "code" ? "Software Engineer" : "Video Editor & AI Ads"}
+                        </motion.p>
+                      </AnimatePresence>
                     </div>
                     <span className="text-[11px] font-mono text-white/70">EST. 2004</span>
                   </div>
                 </div>
 
-                {/* Frame bottom bar */}
                 <div className="flex items-center justify-between px-2 pt-3 pb-1 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/40">
                   <span>ƒ/1.8 · 1/250 · ISO 100</span>
                   <span className="hidden sm:inline">vinworkspace.</span>
@@ -135,52 +174,65 @@ export default function About() {
 
           {/* Right: Headline + Body */}
           <div className="lg:col-span-7">
-            <motion.h2
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="text-4xl md:text-5xl lg:text-6xl font-heading font-medium tracking-tight text-foreground leading-[1.05] mb-12"
-            >
-              Building things that
-              {" "}<em className="not-italic text-foreground/30">actually matter</em>
-              {" "}— not just things that look good.
-            </motion.h2>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={mode}
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
+              >
+                <motion.h2
+                  className="text-4xl md:text-5xl lg:text-6xl font-heading font-medium tracking-tight text-foreground leading-[1.05] mb-12"
+                >
+                  {mode === "code" ? (
+                    <>
+                      Building things that
+                      {" "}<em className="not-italic text-foreground/30">actually matter</em>
+                      {" "}— not just things that look good.
+                    </>
+                  ) : (
+                    <>
+                      Creating ads that
+                      {" "}<em className="not-italic text-foreground/30">actually convert</em>
+                      {" "}— not just ads that look pretty.
+                    </>
+                  )}
+                </motion.h2>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="grid grid-cols-1 md:grid-cols-2 gap-8 text-lg text-foreground/70 font-light leading-relaxed mb-12 max-w-3xl"
-            >
-              <p>
-                I&apos;m an Informatics student at Universitas Ciputra and a software engineer with professional experience building web systems at Eterna Indonesia. I&apos;m obsessed with solving real problems with clean, purposeful code.
-              </p>
-              <p>
-                My core stack revolves around Next.js, React, and TypeScript. I&apos;m also exploring how AI can be woven into everyday applications — not as a gimmick, but as genuine leverage.
-              </p>
-            </motion.div>
-
-            {/* Stats Row */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="grid grid-cols-2 sm:grid-cols-4 gap-8 pt-10 border-t border-border"
-            >
-              {stats.map((stat, i) => (
-                <div key={i} className="group">
-                  <div className="text-4xl lg:text-5xl font-heading font-bold tracking-tight text-foreground mb-1.5">
-                    {stat.value}
-                  </div>
-                  <div className="text-sm text-foreground/50 tracking-wide uppercase font-medium">
-                    {stat.label}
-                  </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-lg text-foreground/70 font-light leading-relaxed mb-12 max-w-3xl">
+                  {mode === "code" ? (
+                    <>
+                      <p>
+                        I&apos;m an Informatics student at Universitas Ciputra and a software engineer with professional experience building web systems at Eterna Indonesia. I&apos;m obsessed with solving real problems with clean, purposeful code.
+                      </p>
+                      <p>
+                        My core stack revolves around Next.js, React, and TypeScript. I&apos;m also exploring how AI can be woven into everyday applications — not as a gimmick, but as genuine leverage.
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p>
+                        I&apos;m a Video Editor & AI Ads Specialist working at CSYMedia since May 2025. I produce high-converting short-form video ads for Meta and social platforms, combining AI-generated content with professional editing craft.
+                      </p>
+                      <p>
+                        My toolkit spans After Effects, Premiere Pro, and cutting-edge AI video generation tools. I focus on creating scroll-stopping hooks and direct-response ad creatives that drive measurable ROAS for e-commerce brands.
+                      </p>
+                    </>
+                  )}
                 </div>
-              ))}
-            </motion.div>
+
+                {/* Stats Row */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 pt-10 border-t border-border">
+                  {stats.map((stat, i) => (
+                    <div key={i} className="group">
+                      <div className="text-4xl lg:text-5xl font-heading font-bold tracking-tight text-foreground mb-1.5">{stat.value}</div>
+                      <div className="text-sm text-foreground/50 tracking-wide uppercase font-medium">{stat.label}</div>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
 
@@ -201,33 +253,29 @@ export default function About() {
 
         {/* Focus Areas Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 border-t border-border">
-          {focuses.map((item, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.7, delay: index * 0.12, ease: [0.16, 1, 0.3, 1] }}
-              className="group relative flex flex-col p-8 lg:p-12 border-b md:border-b-0 md:border-r border-border last:border-r-0 last:border-b-0 hover:bg-foreground/[0.025] transition-colors duration-300 overflow-hidden"
-            >
-              {/* Number watermark */}
-              <span className="absolute top-6 right-8 text-6xl font-heading font-bold text-foreground/[0.04] select-none group-hover:text-foreground/[0.07] transition-colors duration-300">
-                {item.number}
-              </span>
-
-              <item.icon className="w-7 h-7 text-foreground/50 mb-8 group-hover:text-foreground transition-colors duration-300" strokeWidth={1.5} />
-
-              <h3 className="text-xl font-medium text-foreground mb-4 tracking-tight">{item.title}</h3>
-              <p className="text-foreground/60 leading-relaxed font-light text-[15px] flex-1">
-                {item.description}
-              </p>
-
-              <div className="mt-8 flex items-center gap-2 text-xs tracking-[0.15em] uppercase text-foreground/30 font-semibold group-hover:text-foreground/60 transition-colors duration-300">
-                <span>Focus area</span>
-                <ArrowUpRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </div>
-            </motion.div>
-          ))}
+          <AnimatePresence mode="wait">
+            {focuses.map((item, index) => (
+              <motion.div
+                key={`${mode}-${index}`}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.7, delay: index * 0.12, ease: [0.16, 1, 0.3, 1] }}
+                className="group relative flex flex-col p-8 lg:p-12 border-b md:border-b-0 md:border-r border-border last:border-r-0 last:border-b-0 hover:bg-foreground/[0.025] transition-colors duration-300 overflow-hidden"
+              >
+                <span className="absolute top-6 right-8 text-6xl font-heading font-bold text-foreground/[0.04] select-none group-hover:text-foreground/[0.07] transition-colors duration-300">
+                  {item.number}
+                </span>
+                <item.icon className="w-7 h-7 text-foreground/50 mb-8 group-hover:text-foreground transition-colors duration-300" strokeWidth={1.5} />
+                <h3 className="text-xl font-medium text-foreground mb-4 tracking-tight">{item.title}</h3>
+                <p className="text-foreground/60 leading-relaxed font-light text-[15px] flex-1">{item.description}</p>
+                <div className="mt-8 flex items-center gap-2 text-xs tracking-[0.15em] uppercase text-foreground/30 font-semibold group-hover:text-foreground/60 transition-colors duration-300">
+                  <span>Focus area</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
 
       </div>
@@ -246,4 +294,3 @@ export default function About() {
     </section>
   );
 }
-
