@@ -77,43 +77,43 @@ const codeSteps: Step[] = [
 /* ── Editor / Creative Steps ── */
 const creativeSteps: Step[] = [
   {
-    number: "01", phase: "Phase 01", title: "Brief & Research",
-    tagline: "Understand the product, audience, and angle.",
-    description: "Every high-converting ad starts with deep research. I study the brand, target audience, competitor ads, and winning hooks on Meta Ad Library before writing a single script or opening the timeline.",
-    details: ["Brand & product deep-dive", "Target audience persona mapping", "Competitor ad research & swipe file", "Hook angle brainstorming"],
-    deliverables: ["Creative Brief", "Audience Personas", "Competitor Swipe File", "Hook Angles"],
+    number: "01", phase: "Phase 01", title: "Concept & Asset Prep",
+    tagline: "Deconstruct the vision, gather the pieces.",
+    description: "Every great visual starts with clarity. I dissect the creative brief, explore moodboards, select matching audio tracks, and organize all footage, brand assets, and reference designs before opening any canvas or timeline.",
+    details: ["Creative brief & concept brainstorming", "Moodboard & visual tone selection", "Asset & footage organization", "Audio curation & soundtrack pacing"],
+    deliverables: ["Moodboard", "Project Assets", "Audio Selection", "Creative Direction"],
     icon: Lightbulb,
   },
   {
-    number: "02", phase: "Phase 02", title: "Scripting & Storyboard",
-    tagline: "Map the hook, story, and CTA.",
-    description: "I write scroll-stopping scripts using proven direct-response frameworks (PAS, AIDA, Before/After). Every second is planned — from the opening hook to the final call-to-action — maximizing watch time and conversions.",
-    details: ["Script writing with DR frameworks", "Visual storyboard & shot list", "Hook variations (3-5 per concept)", "CTA strategy & urgency triggers"],
-    deliverables: ["Ad Script", "Storyboard", "Hook Variants", "CTA Framework"],
+    number: "02", phase: "Phase 02", title: "Layout & Rough Cut",
+    tagline: "Drafting composition and timeline flow.",
+    description: "Establishing visual structure and rhythm early. For video, this means assembling the rough cut and locking narrative flow. For GFX and posters, sketching layout composition, focal points, and typography hierarchy in Photoshop or Pixellab.",
+    details: ["Rough cut assembly & timeline pacing", "Composition & grid layout in Photoshop/Pixellab", "Typography pairing & text hierarchy", "Initial flow and rhythm check"],
+    deliverables: ["Rough Cut Draft", "Poster Layout Sketch", "Typographic Hierarchy", "Flow Approval"],
     icon: Clapperboard,
   },
   {
-    number: "03", phase: "Phase 03", title: "AI Generation & Footage",
-    tagline: "Leverage AI for studio-quality assets.",
-    description: "I use generative AI tools to create talking heads, product demos, and b-roll footage at scale. Combined with real footage and stock, this hybrid approach delivers high-quality content faster and cheaper than traditional production.",
-    details: ["AI video generation & talking heads", "AI image & product mockup creation", "Stock footage curation & licensing", "Raw footage color & audio prep"],
-    deliverables: ["AI-Generated Video", "Product Visuals", "B-Roll Library", "Prepped Assets"],
-    icon: Sparkles,
+    number: "03", phase: "Phase 03", title: "Motion & Visual Craft",
+    tagline: "Injecting energy, motion, and visual identity.",
+    description: "Bringing visuals to life with movement and depth. Animating kinetic titles and seamless transitions in After Effects, color grading raw footage in Premiere, and building layered graphical textures and effects.",
+    details: ["Motion graphics & title animations in After Effects", "Color correction & cinematic grading", "Sound design, SFX & audio sync", "Visual effects, lighting & texture overlays"],
+    deliverables: ["Motion Graphics", "Color-Graded Cut", "SFX & Audio Mix", "Custom GFX Elements"],
+    icon: Palette,
   },
   {
-    number: "04", phase: "Phase 04", title: "Edit & Motion Design",
-    tagline: "Cut, pace, animate, polish.",
-    description: "This is where the magic happens. I edit in Premiere Pro and After Effects, building fast-paced cuts with kinetic typography, transitions, sound design, and motion graphics that match the energy of top-performing Meta ads.",
-    details: ["Premiere Pro multi-track editing", "After Effects motion graphics & titles", "Sound design & music sync", "Color grading & visual consistency"],
-    deliverables: ["Final Ad Edit", "Motion Graphics", "Sound Design", "Multiple Aspect Ratios"],
+    number: "04", phase: "Phase 04", title: "Multi-Tool Polish",
+    tagline: "Fine-tuning across desktop & mobile suites.",
+    description: "Leveraging the right tool for the job. Polishing complex keyframes on desktop, or making fast, nimble edits in CapCut and Alight Motion for trending mobile formats. Ensuring crisp audio, sharp typography, and perfect visual balance.",
+    details: ["Keyframe smoothing & transition polish", "Mobile optimization in CapCut & Alight Motion", "Feed & carousel layout in Canva/Photoshop", "Multi-aspect ratio formatting (9:16, 1:1, 16:9)"],
+    deliverables: ["Full-Res Master Render", "Social Media Feeds & Carousel", "Vertical 9:16 Cuts", "Poster High-Res Prints"],
     icon: Film,
   },
   {
-    number: "05", phase: "Phase 05", title: "Deliver & Iterate",
-    tagline: "Launch, test, optimize, repeat.",
-    description: "I deliver final exports in all required formats (9:16, 1:1, 4:5), submit for client review, and iterate based on ad performance data. Winning creatives get refreshed with new hooks; underperformers are analyzed and improved.",
-    details: ["Multi-format export (Reels, Stories, Feed)", "Client review & revision cycles", "A/B creative testing framework", "Performance analysis & creative refresh"],
-    deliverables: ["Multi-Format Exports", "A/B Variants", "Performance Report", "Refresh Concepts"],
+    number: "05", phase: "Phase 05", title: "Delivery & Export",
+    tagline: "Rendered to perfection, ready to publish.",
+    description: "Final exports tailored for every platform — Instagram feeds, TikTok reels, YouTube, print posters, or client ad campaigns. Packaged cleanly with all source assets and documentation.",
+    details: ["High-bitrate exports & platform compression checks", "Client review & timestamped revision rounds", "Final asset packaging (MP4, PNG, PDF)", "Project archive & reusable template backup"],
+    deliverables: ["Final Video Exports", "High-Res GFX & Posters", "Project Source Files", "Social-Ready Packages"],
     icon: TrendingUp,
   },
 ];
@@ -171,7 +171,7 @@ export default function HowIWork() {
               >
                 {mode === "code"
                   ? "From the initial spark to high-performance production code. A disciplined 5-stage engineering and design methodology built for transparency, speed, and lasting craft."
-                  : "From creative brief to high-performing Meta Ad. A streamlined 5-stage production pipeline designed for fast turnaround, data-driven iteration, and scroll-stopping results."
+                  : "From concept and moodboarding to final render and delivery. A flexible 5-stage creative workflow crafted for compelling motion graphics, video edits, and standout GFX."
                 }
               </motion.p>
             </AnimatePresence>
@@ -341,13 +341,13 @@ export default function HowIWork() {
                 <h4 className="text-xl sm:text-2xl font-heading font-semibold text-foreground tracking-tight">
                   {mode === "code"
                     ? "Have an idea you want planned, designed, and executed?"
-                    : "Need a high-converting video ad for your brand?"
+                    : "Have a video or GFX project you want brought to life?"
                   }
                 </h4>
                 <p className="text-sm text-foreground/50 font-light mt-1">
                   {mode === "code"
                     ? "Let\u2019s build software that performs, scales, and delights users from day one."
-                    : "Let\u2019s create scroll-stopping ad creatives that drive real conversions and measurable ROAS."
+                    : "From dynamic motion graphics to standout posters and feeds — let\u2019s craft something unforgettable."
                   }
                 </p>
               </motion.div>

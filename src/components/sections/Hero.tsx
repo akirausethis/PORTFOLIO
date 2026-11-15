@@ -14,6 +14,7 @@ import {
   Film,
   Video,
   Mail,
+  Palette,
 } from "lucide-react";
 import { SiGithub, SiNextdotjs, SiReact, SiTypescript } from "@icons-pack/react-simple-icons";
 import Magnetic from "@/components/ui/Magnetic";
@@ -25,9 +26,16 @@ const codeStack = [
 ];
 
 const creativeStack = [
-  "Meta Ads Strategy", "AI Video Generation", "Commercial Video Editing",
-  "Motion Graphics", "After Effects & Premiere", "CSYMedia Creative",
-  "High-Converting Hooks", "Visual Storytelling",
+  "Motion Graphics",
+  "After Effects",
+  "Premiere Pro",
+  "Photoshop & GFX",
+  "Poster & Feeds IG",
+  "CapCut & Mobile Edit",
+  "Alight Motion",
+  "Canva & Pixellab",
+  "Video Editing",
+  "Visual Storytelling",
 ];
 
 export default function Hero() {
@@ -193,7 +201,7 @@ export default function Hero() {
                 <span>vinworkspace // 01</span>
               </span>
               <span className="text-[11px] font-mono text-foreground/40 uppercase tracking-widest hidden sm:inline">
-                {mode === "code" ? "Full Stack & Web Architecture" : "Video Editor & Meta Ads @ CSYMedia"}
+                {mode === "code" ? "Full Stack & Web Architecture" : "Video Editor & GFX Designer @ CSYMedia"}
               </span>
             </motion.div>
 
@@ -239,14 +247,14 @@ export default function Hero() {
                 ) : (
                   <motion.div key="creative-tagline" initial={{ opacity: 0, y: 10, filter: "blur(4px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -10, filter: "blur(4px)" }} transition={{ duration: 0.35, ease: "easeOut" }} className="space-y-2">
                     <p className="text-base sm:text-lg md:text-xl text-foreground/80 font-normal leading-relaxed">
-                      Video Editor & AI Ads Specialist at{" "}
+                      Video Editor & GFX Designer at{" "}
                       <span className="font-semibold text-foreground underline decoration-foreground/20 underline-offset-4">CSYMedia</span>
-                      . Directing high-converting Meta Ads campaigns, generative AI video, and dynamic motion graphics.
+                      . Creating dynamic motion graphics, commercial edits, posters, and Instagram feeds with Premiere, After Effects, Photoshop, and mobile suites.
                     </p>
                     <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2 gap-y-1 text-xs font-mono text-foreground/45">
-                      <span>• Generative AI Video</span>
-                      <span>• Meta Ads</span>
-                      <span>• Commercial Motion</span>
+                      <span>• Motion Graphics</span>
+                      <span>• GFX & Poster Design</span>
+                      <span>• Video Editing & Feeds</span>
                     </div>
                   </motion.div>
                 )}
@@ -365,7 +373,7 @@ export default function Hero() {
                 className="absolute w-[310px] h-[310px] sm:w-[440px] sm:h-[440px] md:w-[510px] md:h-[510px] lg:w-[560px] lg:h-[560px] rounded-full border border-dashed border-foreground/[0.08] pointer-events-none"
               >
                 <div className="absolute top-[8%] left-[15%] w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-background border border-foreground/10 flex items-center justify-center shadow-sm">
-                  {mode === "code" ? <SiReact className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-foreground/60" /> : <Video className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-foreground/60" />}
+                  {mode === "code" ? <SiReact className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-foreground/60" /> : <Palette className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-foreground/60" />}
                 </div>
                 <div className="absolute top-[18%] right-[10%] w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-background border border-foreground/10 flex items-center justify-center shadow-sm">
                   {mode === "code" ? <SiNextdotjs className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-foreground/60" /> : <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-foreground/60" />}
@@ -406,7 +414,7 @@ export default function Hero() {
                 </div>
                 <div>
                   <p className="text-[10px] font-mono uppercase tracking-wider text-foreground/45 font-medium">{mode === "code" ? "Primary Focus" : "Creative Role"}</p>
-                  <p className="text-xs font-semibold text-foreground tracking-tight">{mode === "code" ? "Full Stack & Next.js 16" : "CSYMedia Video & AI Ads"}</p>
+                  <p className="text-xs font-semibold text-foreground tracking-tight">{mode === "code" ? "Full Stack & Next.js 16" : "Video Editor & GFX Designer"}</p>
                 </div>
               </motion.div>
 
@@ -424,7 +432,7 @@ export default function Hero() {
                     <p className="text-xs font-bold text-foreground tracking-tight">Available for Work</p>
                     <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-foreground/[0.05] text-foreground/50">Q2/Q3</span>
                   </div>
-                  <p className="text-[11px] text-foreground/50 font-medium">Internship • Full-time • Freelance</p>
+                  <p className="text-[11px] text-foreground/50 font-medium">Freelance • Contract • Full-time</p>
                 </div>
               </motion.div>
 
@@ -437,7 +445,7 @@ export default function Hero() {
                 <Sparkles className="w-3.5 h-3.5 text-foreground/50" />
                 <div className="text-left">
                   <p className="text-[10px] font-mono uppercase tracking-wider text-foreground/40 font-medium leading-none">Impact</p>
-                  <p className="text-xs font-bold text-foreground tracking-tight leading-tight mt-0.5">{mode === "code" ? "15+ Shipped Builds" : "Meta Ads Campaigns"}</p>
+                  <p className="text-xs font-bold text-foreground tracking-tight leading-tight mt-0.5">{mode === "code" ? "15+ Shipped Builds" : "50+ Videos & GFX Made"}</p>
                 </div>
               </motion.div>
             </motion.div>

@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { useRef } from "react";
-import { Code2, Cpu, Layers, ArrowUpRight, Film, Video, Sparkles, Megaphone } from "lucide-react";
+import { Code2, Cpu, Layers, ArrowUpRight, Film, Sparkles, Palette, Clapperboard } from "lucide-react";
 import { useMode } from "@/components/providers/ModeProvider";
 
 /* ── Code mode data ── */
@@ -41,35 +41,36 @@ const codeFocuses = [
 
 /* ── Creative/Editor mode data ── */
 const creativeStats = [
-  { value: "20+", label: "Ads Produced" },
-  { value: "6+", label: "Months at CSYMedia" },
-  { value: "AI", label: "Video Generation" },
+  { value: "50+", label: "Videos & GFX Made" },
+  { value: "7+", label: "Creative Tools" },
+  { value: "CSY", label: "Media Editor" },
   { value: "∞", label: "Visual Ideas" },
 ];
 
 const creativeValues = [
-  "High-Converting Hooks", "AI-First Workflow", "Visual Storytelling", "Rapid Turnaround",
-  "Direct Response", "Motion Design", "Performance Ads", "Creative Testing",
+  "Motion Graphics", "Poster & GFX", "Instagram Feeds", "After Effects",
+  "Premiere Pro", "Photoshop", "CapCut & Mobile", "Alight Motion",
+  "Canva & Pixellab", "Visual Rhythm", "Color & Audio Sync", "Creative Versatility",
 ];
 
 const creativeFocuses = [
   {
     number: "01",
-    title: "Commercial Video Editing",
-    description: "Cutting compelling short-form ads for Meta & TikTok. I craft pacing, transitions, and hooks that stop the scroll and convert viewers into customers.",
+    title: "Video Editing & Motion Graphics",
+    description: "Cutting high-impact videos with seamless pacing, kinetic typography, and polished motion graphics in Premiere Pro and After Effects — from commercial promos and event recaps to YouTube and social content.",
     icon: Film,
   },
   {
     number: "02",
-    title: "AI Video & Motion Graphics",
-    description: "Leveraging generative AI tools to produce studio-quality video content at scale. From AI talking heads to dynamic product animations — faster, cheaper, better.",
-    icon: Sparkles,
+    title: "GFX, Posters & Social Feeds",
+    description: "Designing striking posters, Instagram carousel feeds, banners, and digital graphics using Photoshop, Canva, and Pixellab. Balancing bold visual hierarchy, clean typography, and aesthetic flair.",
+    icon: Palette,
   },
   {
     number: "03",
-    title: "Meta Ads Strategy",
-    description: "Creating high-converting ad creatives with data-driven hooks, UGC-style edits, and direct-response frameworks that maximize ROAS for e-commerce brands.",
-    icon: Megaphone,
+    title: "Agile & Mobile Editing",
+    description: "Mastering fast-turnaround mobile workflows with CapCut and Alight Motion alongside desktop suites. Adapting quickly to trending formats, vertical 9:16 reels, and immediate content demands.",
+    icon: Clapperboard,
   },
 ];
 
@@ -156,7 +157,7 @@ export default function About() {
                           transition={{ duration: 0.25 }}
                           className="text-[11px] font-mono uppercase tracking-[0.15em] text-white/70 mt-1.5"
                         >
-                          {mode === "code" ? "Software Engineer" : "Video Editor & AI Ads"}
+                          {mode === "code" ? "Software Engineer" : "Video Editor & GFX"}
                         </motion.p>
                       </AnimatePresence>
                     </div>
@@ -193,9 +194,9 @@ export default function About() {
                     </>
                   ) : (
                     <>
-                      Creating ads that
-                      {" "}<em className="not-italic text-foreground/30">actually convert</em>
-                      {" "}— not just ads that look pretty.
+                      Crafting visuals that
+                      {" "}<em className="not-italic text-foreground/30">leave an impression</em>
+                      {" "}— from dynamic motion to static GFX.
                     </>
                   )}
                 </motion.h2>
@@ -213,10 +214,10 @@ export default function About() {
                   ) : (
                     <>
                       <p>
-                        I&apos;m a Video Editor & AI Ads Specialist working at CSYMedia since May 2025. I produce high-converting short-form video ads for Meta and social platforms, combining AI-generated content with professional editing craft.
+                        I&apos;m a versatile Video Editor and Graphic Designer (GFX) working at CSYMedia since May 2025. I create everything from energetic video reels and motion design pieces to posters and aesthetic Instagram feeds.
                       </p>
                       <p>
-                        My toolkit spans After Effects, Premiere Pro, and cutting-edge AI video generation tools. I focus on creating scroll-stopping hooks and direct-response ad creatives that drive measurable ROAS for e-commerce brands.
+                        My toolset spans desktop powerhouses like After Effects, Premiere Pro, and Photoshop, down to agile mobile tools like CapCut, Alight Motion, Canva, and Pixellab. Whether cutting footage, designing a promotional poster, or animating typography, I prioritize rhythm, composition, and visual impact.
                       </p>
                     </>
                   )}
