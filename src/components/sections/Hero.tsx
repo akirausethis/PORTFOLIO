@@ -283,13 +283,17 @@ export default function Hero() {
               <div className="flex items-center justify-center lg:justify-start gap-3">
                 <Magnetic>
                   <a
-                    href="/CV.pdf"
+                    href={mode === "code" ? "/CV-Developer.pdf" : "/CV-Video-Editor.pdf"}
                     target="_blank"
-                    download
-                    className="inline-flex items-center justify-center gap-2 text-[13px] sm:text-[14px] font-medium px-5 sm:px-7 py-3.5 border border-foreground/15 rounded-full hover:border-foreground/40 hover:bg-foreground/[0.04] transition-all duration-300 text-foreground"
+                    download={mode === "code" ? "Kelvin_Marcello_Developer_CV.pdf" : "Kelvin_Marcello_Editor_CV.pdf"}
+                    title={mode === "code" ? "Download Kelvin Marcello - Full-Stack Developer CV (PDF)" : "Download Kelvin Marcello - Video Editor & Motion Graphics CV (PDF)"}
+                    className="inline-flex items-center justify-center gap-2 text-[13px] sm:text-[14px] font-medium px-5 sm:px-7 py-3.5 border border-foreground/15 rounded-full hover:border-foreground/40 hover:bg-foreground/[0.04] transition-all duration-300 text-foreground group"
                   >
-                    <Download className="w-4 h-4 text-foreground/60" />
+                    <Download className="w-4 h-4 text-foreground/60 group-hover:text-foreground transition-colors" />
                     <span>Download CV</span>
+                    <span className="text-[10px] font-mono font-semibold uppercase px-2 py-0.5 rounded-full bg-foreground/[0.06] text-foreground/70 group-hover:bg-foreground group-hover:text-background transition-all">
+                      {mode === "code" ? "Dev" : "Editor"}
+                    </span>
                   </a>
                 </Magnetic>
 

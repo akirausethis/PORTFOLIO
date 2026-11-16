@@ -283,20 +283,38 @@ export default function CommandPalette() {
         keywords: ["email", "contact", "copy", "hire", "gmail"],
       },
       {
-        id: "action-download-cv",
-        title: "Download Resume / CV",
-        subtitle: "PDF format · Kelvin Marcello",
+        id: "action-download-cv-dev",
+        title: "Download Developer CV",
+        subtitle: "Full-Stack Web & Mobile Developer · PDF",
         category: "Quick Actions",
         icon: FileText,
         action: () => {
           setIsOpen(false);
           const link = document.createElement("a");
-          link.href = "/CV.pdf";
-          link.download = "Kelvin_Marcello_CV.pdf";
+          link.href = "/CV-Developer.pdf";
+          link.download = "Kelvin_Marcello_Developer_CV.pdf";
           link.target = "_blank";
           link.click();
         },
-        keywords: ["cv", "resume", "pdf", "hire", "credentials"],
+        keywords: ["cv", "resume", "developer", "software engineer", "full stack", "pdf"],
+        badge: "Developer",
+      },
+      {
+        id: "action-download-cv-editor",
+        title: "Download Video Editor CV",
+        subtitle: "Creative Video Editor & Motion Graphics · PDF",
+        category: "Quick Actions",
+        icon: Film,
+        action: () => {
+          setIsOpen(false);
+          const link = document.createElement("a");
+          link.href = "/CV-Video-Editor.pdf";
+          link.download = "Kelvin_Marcello_Editor_CV.pdf";
+          link.target = "_blank";
+          link.click();
+        },
+        keywords: ["cv", "resume", "editor", "video", "motion graphics", "gfx", "pdf"],
+        badge: "Editor",
       },
       {
         id: "action-github",
