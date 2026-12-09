@@ -19,10 +19,6 @@ import {
 import { SiGithub, SiNextdotjs, SiReact, SiTypescript } from "@icons-pack/react-simple-icons";
 import Magnetic from "@/components/ui/Magnetic";
 import { useMode } from "@/components/providers/ModeProvider";
-import dynamic from "next/dynamic";
-
-// WebGL scene is client-only and code-split so it never blocks first paint.
-const HeroScene = dynamic(() => import("@/components/three/HeroScene"), { ssr: false });
 
 const codeStack = [
   "Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4",
@@ -373,16 +369,6 @@ export default function Hero() {
               style={{ y: yPortrait }}
               className="relative w-full max-w-[480px] lg:max-w-[580px] flex items-center justify-center"
             >
-              {/* 3D scene (behind the portrait) */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 1.4, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute -inset-12 sm:-inset-20 lg:-inset-24 z-0 pointer-events-none"
-              >
-                <HeroScene mode={mode} scroll={scrollYProgress} />
-              </motion.div>
-
               {/* Orbit rings */}
               <div className="absolute w-[260px] h-[260px] sm:w-[380px] sm:h-[380px] md:w-[440px] md:h-[440px] lg:w-[500px] lg:h-[500px] rounded-full border border-foreground/[0.06] pointer-events-none" />
               <motion.div
