@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowUpRight, ExternalLink, Filter, X, Sparkles } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Filter, X } from "lucide-react";
 import { SiGithub } from "@icons-pack/react-simple-icons";
 import { projectsData } from "@/data/projects";
 import DisclaimerModal from "@/components/ui/DisclaimerModal";
@@ -12,7 +12,6 @@ import TiltCard from "@/components/ui/TiltCard";
 export default function Projects() {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedRepo, setSelectedRepo] = useState("");
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [selectedTech, setSelectedTech] = useState<string | null>(null);
 
   // Listen to filter-tech event triggered from CommandPalette or Skills section
@@ -186,6 +185,7 @@ export default function Projects() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="group mb-12"
         >
+          <div>
           <Link href={`/work/${hero.slug}`} className="block">
             <TiltCard>
               <div className="relative w-full overflow-hidden rounded-3xl border border-border bg-foreground/5" style={{ aspectRatio: "16/7" }}>
@@ -211,15 +211,16 @@ export default function Projects() {
               </div>
             </div>
           </TiltCard>
+          </Link>
 
             <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mt-7">
-              <div className="flex-1">
+              <Link href={`/work/${hero.slug}`} className="block flex-1">
                 <p className="text-xs font-mono tracking-widest text-foreground/40 uppercase mb-2">{hero.category} · {hero.year}</p>
                 <h3 className="text-4xl md:text-5xl font-heading font-bold text-foreground tracking-tight group-hover:text-foreground/70 transition-colors">
                   {hero.title}
                 </h3>
                 <p className="text-foreground/60 font-light text-lg mt-3 max-w-2xl">{hero.shortDescription}</p>
-              </div>
+              </Link>
               <div className="flex items-center gap-3 md:pt-8 shrink-0">
                 {hero.links.demo && (
                   <a
@@ -266,7 +267,7 @@ export default function Projects() {
                 </button>
               ))}
             </div>
-          </Link>
+          </div>
         </motion.div>
 
         {/* ── Divider ── */}
@@ -276,7 +277,6 @@ export default function Projects() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-16">
           {rest.map((project, i) => {
             const index = i + 1; // visual index (02–05)
-            const isHovered = hoveredIndex === i;
             return (
               <motion.div
                 key={project.slug}
@@ -284,12 +284,11 @@ export default function Projects() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.7, delay: (i % 2) * 0.12, ease: [0.16, 1, 0.3, 1] }}
-                onMouseEnter={() => setHoveredIndex(i)}
-                onMouseLeave={() => setHoveredIndex(null)}
                 className={`group flex flex-col ${i % 2 !== 0 ? "md:mt-20" : ""}`}
               >
-                <Link href={`/work/${project.slug}`} className="block">
+                <div>
                   {/* Image */}
+                  <Link href={`/work/${project.slug}`} className="block">
                   <TiltCard>
                     <div className="relative w-full overflow-hidden rounded-2xl border border-border bg-foreground/5 mb-6" style={{ aspectRatio: "4/3" }}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -313,16 +312,17 @@ export default function Projects() {
                       </div>
                     </div>
                   </TiltCard>
+                  </Link>
 
                   {/* Meta row */}
                   <div className="flex items-start justify-between gap-4">
-                    <div className="flex-1 min-w-0">
+                    <Link href={`/work/${project.slug}`} className="block flex-1 min-w-0">
                       <p className="text-xs font-mono tracking-widest text-foreground/40 uppercase mb-1.5">{project.category} · {project.year}</p>
                       <h3 className="text-2xl md:text-3xl font-heading font-bold text-foreground tracking-tight group-hover:text-foreground/65 transition-colors">
                         {project.title}
                       </h3>
                       <p className="text-foreground/55 font-light text-sm mt-2 leading-relaxed">{project.shortDescription}</p>
-                    </div>
+                    </Link>
                     <div className="flex items-center gap-2 shrink-0">
                       {project.links.demo && (
                         <a
@@ -370,7 +370,7 @@ export default function Projects() {
                       </button>
                     ))}
                   </div>
-                </Link>
+                </div>
               </motion.div>
             );
           })}

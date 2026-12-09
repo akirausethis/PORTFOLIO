@@ -118,7 +118,6 @@ export default function CreativePage() {
   const [selectedWork, setSelectedWork] = useState<CreativeWork | null>(null);
   const [mobileOpen, setMobileOpen]     = useState(false);
 
-  useEffect(() => { setActiveSub("all"); }, [activeTab]);
 
   const filtered = creativeWorks.filter((w) => {
     if (activeTab !== "all" && w.category !== activeTab) return false;
@@ -143,7 +142,8 @@ export default function CreativePage() {
   }, []);
 
   // ── Filter Panel (shared between sidebar and mobile drawer) ─────────────────
-  const FilterPanel = () => (
+  // A JSX element rather than a component defined in render, so React does not remount it.
+  const filterPanel = (
     <div className="flex flex-col h-full">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
@@ -178,7 +178,7 @@ export default function CreativePage() {
             return (
               <button
                 key={cat.id}
-                onClick={() => setActiveTab(cat.id)}
+                onClick={() => { setActiveTab(cat.id); setActiveSub("all"); }}
                 className={clsx(
                   "w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[13px] font-medium transition-all duration-150 text-left",
                   isActive
@@ -318,7 +318,7 @@ export default function CreativePage() {
           {/* ── Sidebar (desktop) ── */}
           <aside data-lenis-prevent className="hidden lg:flex flex-col w-64 xl:w-72 shrink-0 sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto [scrollbar-width:none] py-8">
             <div className="rounded-2xl border border-border/60 bg-background/60 backdrop-blur-sm p-5">
-              <FilterPanel />
+              {filterPanel}
             </div>
           </aside>
 
@@ -396,7 +396,7 @@ export default function CreativePage() {
                 <X className="w-4 h-4" />
               </button>
               <div className="mt-2 h-full">
-                <FilterPanel />
+                {filterPanel}
               </div>
             </motion.div>
           </>

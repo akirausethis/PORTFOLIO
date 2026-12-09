@@ -1,13 +1,11 @@
 "use client";
 
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 import {
   Search,
-  Command,
   FileText,
-  ExternalLink,
   Briefcase,
   User,
   Cpu,
@@ -15,14 +13,12 @@ import {
   MessageSquare,
   Copy,
   Check,
-  ArrowRight,
   GraduationCap,
   CornerDownLeft,
   X,
   Workflow,
   Mail,
   Layers,
-  Code2,
   Award,
   Film,
 } from "lucide-react";
@@ -59,6 +55,16 @@ export default function CommandPalette() {
   const listRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
+  // Reset search whenever the palette opens (adjust-state-during-render pattern).
+  const [wasOpen, setWasOpen] = useState(isOpen);
+  if (isOpen !== wasOpen) {
+    setWasOpen(isOpen);
+    if (isOpen) {
+      setQuery("");
+      setSelectedIndex(0);
+    }
+  }
+
   // Listen for Cmd+K / Ctrl+K and custom trigger event
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -86,8 +92,6 @@ export default function CommandPalette() {
   useEffect(() => {
     const lenis = (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis;
     if (isOpen) {
-      setQuery("");
-      setSelectedIndex(0);
       setTimeout(() => inputRef.current?.focus(), 50);
       document.body.style.overflow = "hidden";
       lenis?.stop();
@@ -97,16 +101,16 @@ export default function CommandPalette() {
     }
   }, [isOpen]);
 
-  const copyEmail = () => {
+  const copyEmail = useCallback(() => {
     navigator.clipboard.writeText(EMAIL);
     setCopied(true);
     setTimeout(() => {
       setCopied(false);
       setIsOpen(false);
     }, 1200);
-  };
+  }, []);
 
-  const navigateTo = (url: string) => {
+  const navigateTo = useCallback((url: string) => {
     setIsOpen(false);
     if (url.startsWith("/#") || url.startsWith("#")) {
       const id = url.replace("/#", "").replace("#", "");
@@ -117,16 +121,16 @@ export default function CommandPalette() {
       }
     }
     router.push(url);
-  };
+  }, [router]);
 
-  const filterTech = (tech: string) => {
+  const filterTech = useCallback((tech: string) => {
     setIsOpen(false);
     window.dispatchEvent(new CustomEvent("filter-tech", { detail: tech }));
     const el = document.getElementById("projects");
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
     }
-  };
+  }, []);
 
   const allItems: CommandItem[] = useMemo(() => {
     const navItems: CommandItem[] = [
@@ -363,7 +367,7 @@ export default function CommandPalette() {
     }));
 
     return [...navItems, ...projectItems, ...actionItems, ...techItems];
-  }, [copied]);
+  }, [copied, copyEmail, navigateTo, filterTech]);
 
   // Filter items based on user query
   const filteredItems = useMemo(() => {
@@ -377,10 +381,6 @@ export default function CommandPalette() {
     });
   }, [allItems, query]);
 
-  // Keep selected index within bounds
-  useEffect(() => {
-    setSelectedIndex(0);
-  }, [filteredItems]);
 
   // Handle keyboard navigation inside the palette
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -438,13 +438,19 @@ export default function CommandPalette() {
                 ref={inputRef}
                 type="text"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setSelectedIndex(0);
+                }}
                 placeholder="Type a command or search projects, skills, pages..."
                 className="w-full bg-transparent text-foreground placeholder:text-foreground/35 text-base outline-none font-sans"
               />
               {query && (
                 <button
-                  onClick={() => setQuery("")}
+                  onClick={() => {
+                    setQuery("");
+                    setSelectedIndex(0);
+                  }}
                   className="p-1 rounded-md text-foreground/40 hover:text-foreground"
                 >
                   <X className="w-4 h-4" />

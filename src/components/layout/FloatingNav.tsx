@@ -17,19 +17,16 @@ const navItems = [
 
 export default function FloatingNav() {
   const pathname = usePathname();
-  const [activeSection, setActiveSection] = useState("");
+  const [scrollSection, setScrollSection] = useState("");
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  // Route pages are known from the path; on the home page the active item follows scroll.
+  const activeSection =
+    pathname === "/creative" ? "creative" : pathname === "/promo" ? "promo" : scrollSection;
+
   useEffect(() => {
-    if (pathname === "/creative") {
-      setActiveSection("creative");
-      return;
-    }
-    if (pathname === "/promo") {
-      setActiveSection("promo");
-      return;
-    }
+    if (pathname === "/creative" || pathname === "/promo") return;
 
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 40);
@@ -44,7 +41,7 @@ export default function FloatingNav() {
           if (top <= 200 && bottom >= 200) current = section;
         }
       }
-      setActiveSection(current);
+      setScrollSection(current);
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
@@ -108,7 +105,7 @@ export default function FloatingNav() {
             !isScrolled && "px-3 py-1.5 zz-chamfer-sm border border-foreground/10 bg-surface/70 backdrop-blur-sm"
           )}>
             {navItems.map((item) => {
-              const isActive = activeSection === item.href.replace("/#", "");
+              const isActive = activeSection === item.href.replace(/^\/#?/, "");
               return (
                 <Link
                   key={item.name}
@@ -252,9 +249,9 @@ export default function FloatingNav() {
 
             {/* Nav list */}
             <nav className="flex flex-col divide-y divide-border/50">
-              {navItems.map((item, i) => {
+              {navItems.map((item) => {
                 const Icon = item.icon;
-                const isActive = activeSection === item.href.replace("/#", "");
+                const isActive = activeSection === item.href.replace(/^\/#?/, "");
                 return (
                   <Link
                     key={item.name}

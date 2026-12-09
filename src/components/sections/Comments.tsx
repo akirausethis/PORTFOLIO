@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, CheckCircle2, AlertCircle, Loader2, MessageSquare, User } from "lucide-react";
+import { Send, CheckCircle2, AlertCircle, Loader2, MessageSquare } from "lucide-react";
 
 type Comment = {
   id: string;
@@ -36,7 +36,7 @@ export default function Comments() {
       }
       const data = await res.json();
       setComments(data);
-    } catch (err) {
+    } catch {
       setError("Failed to connect to the server.");
       setComments([]);
     } finally {

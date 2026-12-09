@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { useRef } from "react";
-import { Code2, Cpu, Layers, ArrowUpRight, Film, Sparkles, Palette, Clapperboard } from "lucide-react";
+import { Code2, Cpu, Layers, ArrowUpRight, Film, Palette, Clapperboard } from "lucide-react";
 import { useMode } from "@/components/providers/ModeProvider";
 
 /* ── Code mode data ── */
@@ -254,7 +254,7 @@ export default function About() {
 
         {/* Focus Areas Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 border-t border-border">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="popLayout">
             {focuses.map((item, index) => (
               <motion.div
                 key={`${mode}-${index}`}

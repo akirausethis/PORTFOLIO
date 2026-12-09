@@ -1,21 +1,14 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   Play,
   Pause,
   RotateCcw,
-  Sparkles,
   ArrowUpRight,
-  Code2,
   Terminal,
-  Cpu,
-  Globe,
-  Layers,
   ChevronRight,
-  Monitor,
-  Flame,
   CheckCircle2,
 } from "lucide-react";
 import Link from "next/link";
@@ -106,7 +99,6 @@ export default function PromoMotionGraphicsPage() {
 
   // Determine current active scene
   const currentScene = SCENES.find((s) => currentTime >= s.start && currentTime < s.end) || SCENES[0];
-  const progressPercent = (currentTime / 30) * 100;
 
   return (
     <div className="min-h-screen bg-[#070709] text-white flex flex-col items-center justify-start sm:justify-center p-4 sm:p-6 lg:p-10 pt-10 sm:pt-14 font-sans selection:bg-white selection:text-black">

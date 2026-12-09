@@ -10,11 +10,9 @@ import {
   Rocket,
   CheckCircle2,
   ArrowRight,
-  Sparkles,
   Film,
   TrendingUp,
   Clapperboard,
-  BarChart3,
 } from "lucide-react";
 import Link from "next/link";
 import { useMode } from "@/components/providers/ModeProvider";

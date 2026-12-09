@@ -22,7 +22,7 @@ import {
   SiPrisma,
   SiNodedotjs,
 } from "@icons-pack/react-simple-icons";
-import { ArrowUpRight, Layers } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { projectsData } from "@/data/projects";
 
 type Skill = {
@@ -60,12 +60,6 @@ const skills: Skill[] = [
 
 const categories = ["All", "Frontend", "Backend", "Database", "Tools"] as const;
 type Category = typeof categories[number];
-
-const levelColor: Record<Skill["level"], string> = {
-  Expert:     "bg-foreground text-background",
-  Proficient: "bg-foreground/10 text-foreground/70",
-  Learning:   "bg-foreground/5 text-foreground/40",
-};
 
 const marqueeTop    = [...skills, ...skills, ...skills];
 const marqueeBottom = [...skills].reverse().concat([...skills].reverse()).concat([...skills].reverse());

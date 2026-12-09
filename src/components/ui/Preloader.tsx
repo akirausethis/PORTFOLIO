@@ -49,8 +49,65 @@ export default function Preloader() {
 
   if (phase === "done") return null;
 
-  // Single unified center composition
-  const CenterContent = () => (
+
+  return (
+    <AnimatePresence>
+      <div
+        onClick={triggerSplit}
+        className="fixed inset-0 z-[9999] cursor-pointer overflow-hidden pointer-events-auto"
+        aria-label="Loading screen, click anywhere to skip"
+      >
+        {/* ── TOP SHUTTER (0% to 50% height) ── */}
+        <motion.div
+          initial={{ y: "0%" }}
+          animate={{ y: phase === "splitting" ? "-100%" : "0%" }}
+          transition={{
+            duration: 0.8,
+            ease: [0.76, 0, 0.24, 1],
+          }}
+          style={{
+            clipPath: "polygon(0 0, 100% 0, 100% 50.1%, 0 50.1%)",
+          }}
+          className="absolute inset-0 bg-[#0A0A0B] will-change-transform z-10"
+        >
+          <CenterContent progress={progress} />
+        </motion.div>
+
+        {/* ── BOTTOM SHUTTER (50% to 100% height) ── */}
+        <motion.div
+          initial={{ y: "0%" }}
+          animate={{ y: phase === "splitting" ? "100%" : "0%" }}
+          transition={{
+            duration: 0.8,
+            ease: [0.76, 0, 0.24, 1],
+          }}
+          style={{
+            clipPath: "polygon(0 49.9%, 100% 49.9%, 100% 100%, 0 100%)",
+          }}
+          className="absolute inset-0 bg-[#0A0A0B] will-change-transform z-10"
+        >
+          <CenterContent progress={progress} />
+        </motion.div>
+
+        {/* ── HORIZONTAL SPLIT FLASH LINE ── */}
+        <motion.div
+          initial={{ scaleX: 0, opacity: 0 }}
+          animate={
+            phase === "splitting"
+              ? { scaleX: 1, opacity: [0, 1, 0] }
+              : { scaleX: 0, opacity: 0 }
+          }
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          className="absolute top-1/2 left-0 right-0 -translate-y-1/2 h-[1.5px] bg-[#F4F4EF]/40 z-20 pointer-events-none origin-center"
+        />
+      </div>
+    </AnimatePresence>
+  );
+}
+
+// Single unified center composition (module-level so it isn't recreated each render)
+function CenterContent({ progress }: { progress: number }) {
+  return (
     <div className="relative w-full h-[100dvh] flex flex-col items-center justify-center select-none px-6 overflow-hidden">
       {/* Subtle architectural grid background */}
       <div
@@ -121,59 +178,5 @@ export default function Preloader() {
         Click anywhere to skip
       </p>
     </div>
-  );
-
-  return (
-    <AnimatePresence>
-      <div
-        onClick={triggerSplit}
-        className="fixed inset-0 z-[9999] cursor-pointer overflow-hidden pointer-events-auto"
-        aria-label="Loading screen, click anywhere to skip"
-      >
-        {/* ── TOP SHUTTER (0% to 50% height) ── */}
-        <motion.div
-          initial={{ y: "0%" }}
-          animate={{ y: phase === "splitting" ? "-100%" : "0%" }}
-          transition={{
-            duration: 0.8,
-            ease: [0.76, 0, 0.24, 1],
-          }}
-          style={{
-            clipPath: "polygon(0 0, 100% 0, 100% 50.1%, 0 50.1%)",
-          }}
-          className="absolute inset-0 bg-[#0A0A0B] will-change-transform z-10"
-        >
-          <CenterContent />
-        </motion.div>
-
-        {/* ── BOTTOM SHUTTER (50% to 100% height) ── */}
-        <motion.div
-          initial={{ y: "0%" }}
-          animate={{ y: phase === "splitting" ? "100%" : "0%" }}
-          transition={{
-            duration: 0.8,
-            ease: [0.76, 0, 0.24, 1],
-          }}
-          style={{
-            clipPath: "polygon(0 49.9%, 100% 49.9%, 100% 100%, 0 100%)",
-          }}
-          className="absolute inset-0 bg-[#0A0A0B] will-change-transform z-10"
-        >
-          <CenterContent />
-        </motion.div>
-
-        {/* ── HORIZONTAL SPLIT FLASH LINE ── */}
-        <motion.div
-          initial={{ scaleX: 0, opacity: 0 }}
-          animate={
-            phase === "splitting"
-              ? { scaleX: 1, opacity: [0, 1, 0] }
-              : { scaleX: 0, opacity: 0 }
-          }
-          transition={{ duration: 0.4, ease: "easeOut" }}
-          className="absolute top-1/2 left-0 right-0 -translate-y-1/2 h-[1.5px] bg-[#F4F4EF]/40 z-20 pointer-events-none origin-center"
-        />
-      </div>
-    </AnimatePresence>
   );
 }
