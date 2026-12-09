@@ -331,7 +331,7 @@ export default function HowIWork() {
         >
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-neutral-300 animate-pulse" />
               <span className="text-xs font-mono uppercase tracking-widest text-foreground/40">Ready to collaborate</span>
             </div>
             <AnimatePresence mode="wait">

@@ -16,9 +16,9 @@ type FilterTab = "all" | CreativeCategory;
 
 const CATEGORIES: { id: FilterTab; label: string; dot: string; count: () => number }[] = [
   { id: "all",            label: "All Work",       dot: "bg-foreground",    count: () => creativeWorks.length },
-  { id: "photography",    label: "Photography",    dot: "bg-sky-400",       count: () => creativeWorks.filter(w => w.category === "photography").length },
-  { id: "video-editing",  label: "Video Editing",  dot: "bg-amber-400",     count: () => creativeWorks.filter(w => w.category === "video-editing").length },
-  { id: "motion-editing", label: "Motion Editing", dot: "bg-emerald-400",   count: () => creativeWorks.filter(w => w.category === "motion-editing").length },
+  { id: "photography",    label: "Photography",    dot: "bg-neutral-300",       count: () => creativeWorks.filter(w => w.category === "photography").length },
+  { id: "video-editing",  label: "Video Editing",  dot: "bg-neutral-300",     count: () => creativeWorks.filter(w => w.category === "video-editing").length },
+  { id: "motion-editing", label: "Motion Editing", dot: "bg-neutral-300",   count: () => creativeWorks.filter(w => w.category === "motion-editing").length },
 ];
 
 const SUB_FILTERS: Record<string, { id: string; label: string }[]> = {
@@ -36,15 +36,15 @@ const SUB_FILTERS: Record<string, { id: string; label: string }[]> = {
 };
 
 const CAT_DOT: Record<CreativeCategory, string> = {
-  photography:      "bg-sky-400",
-  "video-editing":  "bg-amber-400",
-  "motion-editing": "bg-emerald-400",
+  photography:      "bg-neutral-300",
+  "video-editing":  "bg-neutral-300",
+  "motion-editing": "bg-neutral-300",
 };
 
 const CAT_OVERLAY: Record<CreativeCategory, string> = {
-  photography:      "from-sky-600/30",
-  "video-editing":  "from-amber-600/30",
-  "motion-editing": "from-emerald-600/30",
+  photography:      "from-neutral-600/30",
+  "video-editing":  "from-neutral-600/30",
+  "motion-editing": "from-neutral-600/30",
 };
 
 function getYoutubeId(link: string) {
@@ -169,7 +169,7 @@ export default function CreativePage() {
       {/* Category section */}
       <div className="mb-6">
         <div className="flex items-center gap-2 mb-3">
-          <span className="w-2 h-2 rounded-full bg-sky-400 shrink-0" />
+          <span className="w-2 h-2 rounded-full bg-neutral-300 shrink-0" />
           <span className="text-[13px] font-semibold">Category</span>
         </div>
         <div className="space-y-0.5 ml-4">
@@ -213,7 +213,7 @@ export default function CreativePage() {
             <div className="h-px bg-border/60 mb-5" />
             <div className="flex items-center gap-2 mb-3">
               <span className={clsx("w-2 h-2 rounded-full shrink-0",
-                activeTab === "video-editing" ? "bg-amber-400" : "bg-emerald-400"
+                activeTab === "video-editing" ? "bg-neutral-300" : "bg-neutral-300"
               )} />
               <span className="text-[13px] font-semibold">
                 {activeTab === "video-editing" ? "Format" : "Style"}
@@ -234,7 +234,7 @@ export default function CreativePage() {
                     )}
                   >
                     <span className={clsx("w-1.5 h-1.5 rounded-full shrink-0 transition-opacity",
-                      activeTab === "video-editing" ? "bg-amber-400" : "bg-emerald-400",
+                      activeTab === "video-editing" ? "bg-neutral-300" : "bg-neutral-300",
                       isActive ? "opacity-100" : "opacity-0"
                     )} />
                     {sub.label}

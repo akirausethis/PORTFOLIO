@@ -24,7 +24,7 @@ const disciplines = [
     description: "Event documentation, street portraits, and campus journalism with natural grading.",
     preview: "/creative/Photography/SaveInta.com_654565344_18115211683579763_7209571235361261907_n.jpg",
     tools: ["Lightroom", "Sony Alpha", "Canon"],
-    accent: "from-amber-500/20 to-orange-500/0",
+    accent: "from-neutral-500/20 to-neutral-500/0",
   },
   {
     icon: Film,
@@ -33,7 +33,7 @@ const disciplines = [
     description: "Anime graphic design, typography hierarchy, and keyframe animations.",
     preview: "/creative/Motion Editing/GFX/GFX - Azusa.jpg",
     tools: ["After Effects", "Photoshop"],
-    accent: "from-indigo-500/20 to-purple-500/0",
+    accent: "from-neutral-500/20 to-neutral-500/0",
   },
   {
     icon: Video,
@@ -42,7 +42,7 @@ const disciplines = [
     description: "Dynamic pacing, music sync, and multi-cam recap videos for campus & tech events.",
     preview: "/creative/Motion Editing/Motion Design/RED CARPET NIGHT/RCN - Photobooth.png",
     tools: ["CapCut", "After Effects", "Premiere"],
-    accent: "from-rose-500/20 to-pink-500/0",
+    accent: "from-neutral-500/20 to-neutral-500/0",
   },
   {
     icon: Palette,
@@ -51,7 +51,7 @@ const disciplines = [
     description: "Head of publication & design at HACKFEST, NPLC, and Red Carpet Night.",
     preview: "/creative/Motion Editing/Motion Design/HACKFEST/HACKFEST - Poster.png",
     tools: ["Photoshop", "Canva", "Illustrator"],
-    accent: "from-emerald-500/20 to-teal-500/0",
+    accent: "from-neutral-500/20 to-neutral-500/0",
   },
 ];
 

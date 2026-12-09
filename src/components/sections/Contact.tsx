@@ -112,7 +112,7 @@ export default function Contact() {
                   </motion.div>
                 )}
                 {success && (
-                  <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex items-center space-x-2 text-green-500 text-sm p-4 bg-green-500/10 rounded-lg">
+                  <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex items-center space-x-2 text-neutral-300 text-sm p-4 bg-neutral-300/10 rounded-lg">
                     <CheckCircle2 className="w-4 h-4" /><span>Message sent successfully! I&apos;ll be in touch soon.</span>
                   </motion.div>
                 )}
@@ -153,7 +153,7 @@ export default function Contact() {
                     <AnimatePresence mode="wait">
                       {copied ? (
                         <motion.span key="check" initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.5, opacity: 0 }} transition={{ duration: 0.15 }}>
-                          <Check className="w-4 h-4 text-emerald-500" />
+                          <Check className="w-4 h-4 text-neutral-300" />
                         </motion.span>
                       ) : (
                         <motion.span key="copy" initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.5, opacity: 0 }} transition={{ duration: 0.15 }}>

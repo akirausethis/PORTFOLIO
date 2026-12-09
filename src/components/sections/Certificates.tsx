@@ -54,7 +54,7 @@ const certificatesData: Certificate[] = [
     pdfUrl: "/certificates/eterna-internship-certificate.pdf",
     verifyUrl: "https://eternaindonesia.com",
     skills: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "CI/CD"],
-    themeColor: "from-emerald-500/10 to-teal-500/5 text-emerald-700 border-emerald-500/20",
+    themeColor: "from-neutral-500/10 to-neutral-500/5 text-neutral-300 border-neutral-500/20",
   },
   {
     id: "ibm-python-101",
@@ -72,7 +72,7 @@ const certificatesData: Certificate[] = [
     verifyUrl:
       "https://courses.skillsbuild.skillsnetwork.site/certificates/4e069175d1804dcdb6189693169d918b",
     skills: ["Python", "Data Science", "Jupyter", "Algorithms"],
-    themeColor: "from-blue-500/10 to-indigo-500/5 text-blue-700 border-blue-500/20",
+    themeColor: "from-neutral-500/10 to-neutral-500/5 text-neutral-300 border-neutral-500/20",
   },
   {
     id: "ibm-data-analysis",
@@ -90,7 +90,7 @@ const certificatesData: Certificate[] = [
     verifyUrl:
       "https://courses.skillsbuild.skillsnetwork.site/certificates/4d8b75fa085047168ca159a60cb2f34b",
     skills: ["Pandas", "NumPy", "Data Wrangling", "Scikit-Learn"],
-    themeColor: "from-blue-500/10 to-indigo-500/5 text-blue-700 border-blue-500/20",
+    themeColor: "from-neutral-500/10 to-neutral-500/5 text-neutral-300 border-neutral-500/20",
   },
   {
     id: "ibm-data-visualization",
@@ -108,7 +108,7 @@ const certificatesData: Certificate[] = [
     verifyUrl:
       "https://courses.skillsbuild.skillsnetwork.site/certificates/02cd3781f8a34e9f9555280af5728170",
     skills: ["Matplotlib", "Seaborn", "Folium", "Visual Analytics"],
-    themeColor: "from-blue-500/10 to-indigo-500/5 text-blue-700 border-blue-500/20",
+    themeColor: "from-neutral-500/10 to-neutral-500/5 text-neutral-300 border-neutral-500/20",
   },
   {
     id: "kaggle-intro-programming",
@@ -125,7 +125,7 @@ const certificatesData: Certificate[] = [
     image: "/certificates/kaggle-intro-programming.jpg",
     verifyUrl: "https://www.kaggle.com/learn",
     skills: ["Python", "Control Flow", "Functions", "Data Types"],
-    themeColor: "from-sky-500/10 to-cyan-500/5 text-sky-700 border-sky-500/20",
+    themeColor: "from-neutral-500/10 to-neutral-500/5 text-neutral-300 border-neutral-500/20",
   },
 ];
 
@@ -239,8 +239,8 @@ export default function Certificates() {
 
                     {/* Verified Badge Overlay */}
                     <div className="absolute top-2.5 left-2.5 z-10">
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-sm border border-black/5 text-[10px] font-semibold text-emerald-700 shadow-xs">
-                        <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-sm border border-black/5 text-[10px] font-semibold text-neutral-300 shadow-xs">
+                        <CheckCircle2 className="w-3 h-3 text-neutral-300" />
                         <span>{cert.issuerShort}</span>
                       </span>
                     </div>
@@ -319,7 +319,7 @@ export default function Certificates() {
               {/* Modal Top Bar */}
               <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-white/10 bg-zinc-900/80">
                 <div className="flex items-center gap-3 min-w-0 pr-4">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-neutral-300/20 text-neutral-300 flex items-center justify-center shrink-0">
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
@@ -393,7 +393,7 @@ export default function Certificates() {
                     title="Copy Credential ID"
                   >
                     {copiedId === activeModalCert.id ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      <Check className="w-3.5 h-3.5 text-neutral-300" />
                     ) : (
                       <Copy className="w-3.5 h-3.5" />
                     )}

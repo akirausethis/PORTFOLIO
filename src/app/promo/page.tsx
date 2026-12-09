@@ -113,8 +113,8 @@ export default function PromoMotionGraphicsPage() {
             <span>Back to Portfolio</span>
           </Link>
           <span className="text-white/20 hidden sm:inline">/</span>
-          <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-emerald-400 font-semibold px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-neutral-300 font-semibold px-3 py-1 rounded-full bg-neutral-300/10 border border-neutral-500/20">
+            <span className="w-1.5 h-1.5 rounded-full bg-neutral-300 animate-pulse" />
             30s Promo Motion Reel
           </span>
         </div>
@@ -196,9 +196,9 @@ export default function PromoMotionGraphicsPage() {
                     initial={{ y: -20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ delay: 0.2 }}
-                    className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-red-500/30 bg-red-500/10 text-red-400 text-[10px] font-mono font-bold tracking-widest uppercase mb-6"
+                    className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-neutral-500/30 bg-neutral-300/10 text-neutral-300 text-[10px] font-mono font-bold tracking-widest uppercase mb-6"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-ping" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-neutral-300 animate-ping" />
                     Problem: Digital Noise
                   </motion.div>
 
@@ -210,7 +210,7 @@ export default function PromoMotionGraphicsPage() {
                   >
                     Tired of
                     <br />
-                    <span className="line-through decoration-red-500/80 decoration-4 text-white/40">
+                    <span className="line-through decoration-neutral-500/80 decoration-4 text-white/40">
                       Cookie-Cutter
                     </span>
                     <br />
@@ -261,7 +261,7 @@ export default function PromoMotionGraphicsPage() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.3 }}
-                    className="text-[11px] font-mono tracking-[0.25em] text-emerald-400 uppercase font-bold mb-2"
+                    className="text-[11px] font-mono tracking-[0.25em] text-neutral-300 uppercase font-bold mb-2"
                   >
                     Meet Kelvin Marcello
                   </motion.span>
@@ -284,7 +284,7 @@ export default function PromoMotionGraphicsPage() {
                     className="bg-white/5 border border-white/10 rounded-2xl p-4 w-full text-left"
                   >
                     <div className="flex items-center gap-2 mb-2 text-white/50 text-[10px] font-mono">
-                      <Terminal className="w-3.5 h-3.5 text-emerald-400" />
+                      <Terminal className="w-3.5 h-3.5 text-neutral-300" />
                       <span>PHILOSOPHY // 01</span>
                     </div>
                     <p className="text-sm font-medium text-white/90 leading-snug">
@@ -332,7 +332,7 @@ export default function PromoMotionGraphicsPage() {
                         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
                       </div>
                       <div className="p-4">
-                        <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-wider font-semibold">
+                        <span className="text-[10px] font-mono text-neutral-300 uppercase tracking-wider font-semibold">
                           AI Academic Engine
                         </span>
                         <h3 className="text-xl font-heading font-black tracking-tight text-white mt-0.5">
@@ -361,7 +361,7 @@ export default function PromoMotionGraphicsPage() {
                         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
                       </div>
                       <div className="p-4">
-                        <span className="text-[10px] font-mono text-amber-400 uppercase tracking-wider font-semibold">
+                        <span className="text-[10px] font-mono text-neutral-300 uppercase tracking-wider font-semibold">
                           Medical-Grade E-Commerce
                         </span>
                         <h3 className="text-xl font-heading font-black tracking-tight text-white mt-0.5">
@@ -390,7 +390,7 @@ export default function PromoMotionGraphicsPage() {
                     Battle-Tested Tech Stack
                   </span>
                   <h2 className="text-3xl font-heading font-black tracking-tight uppercase mb-6">
-                    ENGINEERED TO <span className="text-emerald-400">SCALE</span>
+                    ENGINEERED TO <span className="text-neutral-300">SCALE</span>
                   </h2>
 
                   <div className="grid grid-cols-2 gap-2.5 w-full mb-6">
@@ -420,7 +420,7 @@ export default function PromoMotionGraphicsPage() {
                     </div>
                     <div className="w-px h-6 bg-white/10" />
                     <div>
-                      <div className="text-2xl font-black font-heading text-emerald-400">100%</div>
+                      <div className="text-2xl font-black font-heading text-neutral-300">100%</div>
                       <div className="text-[9px] font-mono uppercase text-white/50">Responsive</div>
                     </div>
                     <div className="w-px h-6 bg-white/10" />
@@ -451,7 +451,7 @@ export default function PromoMotionGraphicsPage() {
                     <img src="/logo-mark.png" alt="Vin" className="w-10 h-10 object-contain invert" />
                   </motion.div>
 
-                  <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-emerald-400 font-bold mb-1">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-neutral-300 font-bold mb-1">
                     Available for Work
                   </span>
 
@@ -479,7 +479,7 @@ export default function PromoMotionGraphicsPage() {
               {/* Bottom Persistent Bar */}
               <div className="relative z-20 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-white/40">
                 <span className="truncate max-w-[180px]">KELVIN MARCELLO</span>
-                <span className="text-emerald-400 font-semibold">{currentScene.title}</span>
+                <span className="text-neutral-300 font-semibold">{currentScene.title}</span>
               </div>
             </div>
 
@@ -580,7 +580,7 @@ export default function PromoMotionGraphicsPage() {
                 >
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className={`text-[11px] font-mono font-bold ${isActive ? "text-emerald-400" : "text-white/40"}`}>
+                      <span className={`text-[11px] font-mono font-bold ${isActive ? "text-neutral-300" : "text-white/40"}`}>
                         {scene.label}
                       </span>
                       <span className="text-xs font-heading font-bold text-white uppercase">
@@ -599,9 +599,9 @@ export default function PromoMotionGraphicsPage() {
           </div>
 
           {/* Export / Production Specs Card */}
-          <div className="p-5 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-300 text-xs font-mono flex items-center justify-between">
+          <div className="p-5 rounded-2xl border border-neutral-500/20 bg-neutral-300/5 text-neutral-300 text-xs font-mono flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-neutral-300" />
               <span>Format: 1080 x 1920 (9:16) · 60 FPS · Mobile First</span>
             </div>
           </div>

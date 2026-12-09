@@ -71,16 +71,16 @@
   --border: rgba(244, 244, 239, 0.12);
   --surface: #131315;
   --surface-elevated: #1B1B1E;
-  --accent: #D4FF1E;      /* acid */
-  --accent-2: #FF3E8A;    /* hot pink */
-  --accent-rgb: 212, 255, 30;
+  --accent: #F4F4EF;      /* paper white */
+  --accent-2: #8C8C87;    /* mid grey */
+  --accent-rgb: 244, 244, 239;
   color-scheme: dark;
 }
-/* Editor mode swaps the lead accent */
+/* Editor mode: same monochrome, slightly cooler grey lead */
 html[data-mode="creative"] .theme-zone {
-  --accent: #FF3E8A;
-  --accent-2: #D4FF1E;
-  --accent-rgb: 255, 62, 138;
+  --accent: #DADAD5;
+  --accent-2: #75756F;
+  --accent-rgb: 218, 218, 213;
 }
 
 .theme-dark {
@@ -161,7 +161,7 @@ body::after {
   z-index: 0;
   background: radial-gradient(
     600px circle at var(--spotlight-x) var(--spotlight-y),
-    rgba(var(--accent-rgb, 212, 255, 30), 0.07) 0%,
+    rgba(var(--accent-rgb, 244, 244, 239), 0.05) 0%,
     transparent 70%
   );
   transition: opacity 0.3s ease;
@@ -251,7 +251,7 @@ h3.font-heading { font-weight: 700; }
 /* Hazard / caution stripes */
 .zz-hazard {
   background-image: repeating-linear-gradient(
-    -45deg, var(--accent) 0 12px, #0A0A0B 12px 24px
+    -45deg, var(--accent-2) 0 12px, #0A0A0B 12px 24px
   );
 }
 .zz-hazard-thin {
@@ -289,18 +289,10 @@ h3.font-heading { font-weight: 700; }
 }
 .zz-btn:hover { transform: translate(-2px, -2px); filter: brightness(1.08); }
 .zz-btn:active { transform: translate(1px, 1px); }
+/* Wrap a .zz-btn in this: the drop-shadow follows the clipped shape and sits behind it */
 .zz-btn-shadow {
-  position: relative;
-  isolation: isolate;
-}
-.zz-btn-shadow::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  transform: translate(6px, 6px);
-  background: var(--foreground);
-  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
-  z-index: -1;
+  display: inline-flex;
+  filter: drop-shadow(6px 6px 0 var(--accent-2));
 }
 .zz-btn-ghost {
   display: inline-flex;
@@ -381,5 +373,5 @@ section h2.font-heading::selection { color: #0A0A0B; }
 .theme-zone a.bg-foreground.text-background:hover,
 .theme-zone button.bg-foreground.text-background:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 4px 4px 0 var(--foreground);
+  box-shadow: 4px 4px 0 var(--accent-2);
 }

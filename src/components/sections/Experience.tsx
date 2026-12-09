@@ -295,8 +295,8 @@ export default function Experience() {
                           {experiences[activeIndex].type}
                         </span>
                         {experiences[activeIndex].isCurrent && (
-                          <span className="flex items-center gap-1.5 text-xs text-emerald-600 font-semibold">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse inline-block" />
+                          <span className="flex items-center gap-1.5 text-xs text-neutral-300 font-semibold">
+                            <span className="w-1.5 h-1.5 rounded-full bg-neutral-300 animate-pulse inline-block" />
                             Active
                           </span>
                         )}

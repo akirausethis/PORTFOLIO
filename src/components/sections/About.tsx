@@ -123,7 +123,7 @@ export default function About() {
               <div className="relative rounded-[28px] bg-background border border-border p-3 sm:p-3.5 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)]">
                 <div className="flex items-center justify-between px-2 pb-3 pt-1">
                   <span className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/50">
-                    <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-neutral-300 animate-pulse" />
                     Portrait — 001
                   </span>
                   <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/40">SBY, ID</span>

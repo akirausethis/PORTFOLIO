@@ -39,7 +39,7 @@ export default function DisclaimerModal({ isOpen, onClose, onConfirm }: Disclaim
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             className="relative w-full max-w-md bg-background border border-border p-8 shadow-2xl flex flex-col items-center text-center"
           >
-            <div className="w-16 h-16 bg-red-500/10 text-red-500 rounded-full flex items-center justify-center mb-6">
+            <div className="w-16 h-16 bg-neutral-300/10 text-neutral-300 rounded-full flex items-center justify-center mb-6">
               <AlertTriangle className="w-8 h-8" />
             </div>
             

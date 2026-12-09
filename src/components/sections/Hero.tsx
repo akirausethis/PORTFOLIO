@@ -143,7 +143,7 @@ export default function Hero() {
                 WIB
               </span>
             </div>
-            <div className="flex sm:hidden zz-tag !bg-emerald-400">
+            <div className="flex sm:hidden zz-tag !bg-neutral-300">
               <span className="w-1.5 h-1.5 rounded-full bg-ink zz-blink" />
               Available
             </div>
@@ -173,7 +173,7 @@ export default function Hero() {
             ))}
           </div>
 
-          <div className="hidden sm:flex ml-auto zz-tag !bg-emerald-400 !text-[11px] !px-3 !py-1">
+          <div className="hidden sm:flex ml-auto zz-tag !bg-neutral-300 !text-[11px] !px-3 !py-1">
             <span className="w-1.5 h-1.5 rounded-full bg-ink zz-blink" />
             Available for Work
           </div>
@@ -218,9 +218,9 @@ export default function Hero() {
                   className="relative block"
                 >
                   {/* Offset accent shadow copy */}
-                  <span aria-hidden className="absolute left-[6px] top-[6px] text-accent select-none">Marcello</span>
+                  <span aria-hidden className="absolute left-[6px] top-[6px] text-accent-2 select-none">Marcello</span>
                   <span className="relative zz-outline">Marcello</span>
-                  <span className="relative text-accent">.</span>
+                  <span className="relative text-accent-2">.</span>
                 </motion.span>
               </h1>
             </div>
@@ -272,13 +272,15 @@ export default function Hero() {
               className="flex flex-col sm:flex-row items-center gap-4 mb-7 w-full max-w-[480px] sm:max-w-none"
             >
               <Magnetic>
+                <span className="zz-btn-shadow w-full sm:w-auto">
                 <a
                   href={mode === "code" ? "#projects" : "/creative"}
-                  className="zz-btn zz-btn-shadow group text-[15px] sm:text-[17px] font-heading px-9 py-4 w-full sm:w-auto"
+                  className="zz-btn group text-[15px] sm:text-[17px] font-heading px-9 py-4 w-full sm:w-auto"
                 >
                   <span>{mode === "code" ? "Explore Engineering" : "Watch Creative Reel"}</span>
                   <ArrowUpRight className="w-5 h-5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" strokeWidth={2.5} />
                 </a>
+                </span>
               </Magnetic>
 
               <div className="flex items-center justify-center gap-3">
@@ -303,8 +305,8 @@ export default function Hero() {
                 >
                   {copied ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
-                      <span className="text-emerald-400">Copied!</span>
+                      <Check className="w-3.5 h-3.5 text-neutral-300" />
+                      <span className="text-neutral-300">Copied!</span>
                     </>
                   ) : (
                     <>
@@ -427,7 +429,7 @@ export default function Hero() {
                 initial={{ opacity: 0, scale: 1.4, rotate: -14 }}
                 animate={{ opacity: 1, scale: 1, rotate: -6 }}
                 transition={{ type: "spring", stiffness: 300, damping: 18, delay: 0.7 }}
-                className="absolute z-30 top-6 -left-2 sm:-left-6 bg-foreground text-ink px-3 py-1.5 font-heading font-black italic uppercase text-sm sm:text-base tracking-wide shadow-[4px_4px_0_var(--accent)]"
+                className="absolute z-30 top-6 -left-2 sm:-left-6 bg-foreground text-ink px-3 py-1.5 font-heading font-black italic uppercase text-sm sm:text-base tracking-wide shadow-[4px_4px_0_var(--accent-2)]"
               >
                 Profile // KM-01
               </motion.div>
@@ -468,7 +470,7 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.85, ease }}
-                className="hidden md:flex absolute z-30 -bottom-2 right-0 lg:-right-6 items-center gap-3 p-3 pr-5 bg-foreground text-ink zz-chamfer-tr shadow-[6px_6px_0_var(--accent)]"
+                className="hidden md:flex absolute z-30 -bottom-2 right-0 lg:-right-6 items-center gap-3 p-3 pr-5 bg-foreground text-ink zz-chamfer-tr shadow-[6px_6px_0_var(--accent-2)]"
               >
                 <Sparkles className="w-5 h-5" strokeWidth={2.5} />
                 <div>

@@ -210,7 +210,7 @@ export default function Comments() {
                   {success && (
                     <motion.div
                       initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                      className="flex items-start gap-3 text-emerald-600 text-sm p-4 bg-emerald-500/8 rounded-2xl border border-emerald-500/15"
+                      className="flex items-start gap-3 text-neutral-300 text-sm p-4 bg-neutral-300/8 rounded-2xl border border-neutral-500/15"
                     >
                       <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
                       <span className="leading-relaxed">Comment posted! Thanks for sharing your thoughts.</span>

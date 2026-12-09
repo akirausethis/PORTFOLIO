@@ -131,7 +131,7 @@ function CenterContent({ progress }: { progress: number }) {
       />
 
       {/* Center ambient glow behind the logo */}
-      <div className="absolute w-[280px] h-[280px] sm:w-[420px] sm:h-[420px] rounded-full bg-[#D4FF1E]/[0.06] blur-3xl pointer-events-none" />
+      <div className="absolute w-[280px] h-[280px] sm:w-[420px] sm:h-[420px] rounded-full bg-white/[0.04] blur-3xl pointer-events-none" />
 
       {/* Main Centered Stack */}
       <div className="relative z-10 flex flex-col items-center max-w-full">
@@ -155,14 +155,14 @@ function CenterContent({ progress }: { progress: number }) {
 
         {/* Brand Title: vinworkspace */}
         <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl tracking-tight text-[#F4F4EF] mb-5 sm:mb-6 leading-none">
-          <span className="font-black text-[#D4FF1E]">vin</span>
+          <span className="font-black text-[#F4F4EF]">vin</span>
           <span className="font-light text-[#F4F4EF]/80">workspace</span>
         </h1>
 
         {/* Animated Progress Bar */}
         <div className="w-44 sm:w-60 h-[2.5px] bg-[#F4F4EF]/10 rounded-full overflow-hidden mb-4 sm:mb-5">
           <div
-            className="h-full bg-[#D4FF1E] rounded-full transition-all duration-75 ease-out"
+            className="h-full bg-[#F4F4EF] rounded-full transition-all duration-75 ease-out"
             style={{ width: `${Math.min(100, progress)}%` }}
           />
         </div>

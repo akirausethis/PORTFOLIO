@@ -59,7 +59,7 @@ export default function Footer() {
                 Full Stack Developer & AI Integrator. Building things that matter from Surabaya, Indonesia.
               </p>
               <div className="flex items-center gap-2 mt-6">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-neutral-300 animate-pulse" />
                 <span className="text-[12px] font-semibold text-foreground/40 tracking-wide">
                   Available for internship · Full-time
                 </span>

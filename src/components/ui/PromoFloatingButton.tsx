@@ -28,7 +28,7 @@ export default function PromoFloatingButton() {
       >
         {/* Pulsing ring indicator */}
         <span className="relative flex h-5 w-5 items-center justify-center">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-neutral-300 opacity-60" />
           <span className="relative inline-flex rounded-full h-4 w-4 bg-background text-foreground items-center justify-center">
             <Play className="w-2 h-2 fill-foreground ml-0.5" />
           </span>
