@@ -71,7 +71,7 @@ export default function FloatingNav() {
           className={clsx(
             "pointer-events-auto flex items-center justify-between transition-all duration-500",
             isScrolled && !isMobileMenuOpen
-              ? "px-3 sm:px-4 py-2 lg:py-2.5 bg-background/85 backdrop-blur-xl border border-border/80 shadow-[0_8px_30px_rgb(0,0,0,0.04)] rounded-full lg:w-auto w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] lg:gap-10"
+              ? "px-3 sm:px-4 py-2 lg:py-2.5 bg-background/90 backdrop-blur-xl border-b-2 border-accent zz-chamfer shadow-[0_8px_30px_rgb(0,0,0,0.5)] lg:w-auto w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] lg:gap-10"
               : "px-4 sm:px-6 md:px-12 w-full max-w-[1400px] bg-transparent border-transparent"
           )}
         >
@@ -79,7 +79,7 @@ export default function FloatingNav() {
           <Link
             href="/#home"
             className={clsx(
-              "font-heading font-extrabold tracking-tight shrink-0 relative z-50 group flex items-center gap-2 sm:gap-2.5 min-w-0",
+              "font-heading font-black italic uppercase tracking-tight shrink-0 relative z-50 group flex items-center gap-2 sm:gap-2.5 min-w-0",
               isScrolled && !isMobileMenuOpen ? "text-lg sm:text-xl pl-1 sm:pl-2" : "text-xl sm:text-2xl"
             )}
           >
@@ -88,24 +88,24 @@ export default function FloatingNav() {
               src="/logo-mark.png"
               alt="vinworkspace logo"
               className={clsx(
-                "w-auto object-contain transition-all duration-300 group-hover:scale-105 shrink-0",
+                "invert w-auto object-contain transition-all duration-300 group-hover:scale-105 shrink-0",
                 isScrolled && !isMobileMenuOpen ? "h-5 sm:h-6" : "h-5 sm:h-7"
               )}
             />
             <span className="truncate">
-              <span className="text-foreground group-hover:opacity-70 transition-opacity duration-200">vin</span>
+              <span className="text-accent group-hover:opacity-80 transition-opacity duration-200">vin</span>
               <span className={clsx(
                 "text-foreground/40 group-hover:text-foreground transition-colors duration-200",
                 "hidden sm:inline" // Hide "workspace" on mobile screens so it never overflows or pushes the burger menu off screen
               )}>workspace</span>
-              <span className="text-foreground/30">.</span>
+              <span className="text-accent">.</span>
             </span>
           </Link>
 
           {/* ── Desktop Center Nav ── */}
           <nav className={clsx(
             "hidden lg:flex items-center gap-1.5 transition-all duration-500",
-            !isScrolled && "px-4 py-2 rounded-full border border-border/60 bg-background/50 backdrop-blur-sm"
+            !isScrolled && "px-3 py-1.5 zz-chamfer-sm border border-foreground/10 bg-surface/70 backdrop-blur-sm"
           )}>
             {navItems.map((item) => {
               const isActive = activeSection === item.href.replace("/#", "");
@@ -114,10 +114,10 @@ export default function FloatingNav() {
                   key={item.name}
                   href={item.href}
                   className={clsx(
-                    "relative px-4 py-1.5 rounded-full text-[13px] font-semibold tracking-wide transition-all duration-200",
+                    "relative px-4 py-1.5 font-heading italic uppercase text-[15px] font-bold tracking-wider transition-all duration-200",
                     isActive
-                      ? "text-background"
-                      : "text-foreground/60 hover:text-foreground hover:bg-foreground/5"
+                      ? "text-ink"
+                      : "text-foreground/60 hover:text-accent"
                   )}
                 >
                   <span className="relative z-10">{item.name}</span>
@@ -125,7 +125,7 @@ export default function FloatingNav() {
                   {isActive && (
                     <motion.div
                       layoutId="nav-pill"
-                      className="absolute inset-0 bg-foreground rounded-full"
+                      className="absolute inset-0 bg-accent -skew-x-12"
                       transition={{ type: "spring", stiffness: 500, damping: 35 }}
                     />
                   )}
@@ -139,7 +139,7 @@ export default function FloatingNav() {
             <button
               onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
               className={clsx(
-                "group flex items-center gap-2 border border-border/70 rounded-full font-mono text-foreground/50 hover:text-foreground hover:border-foreground/30 hover:bg-foreground/5 transition-all duration-300",
+                "group flex items-center gap-2 border border-foreground/15 zz-chamfer-sm font-mono text-foreground/50 hover:text-foreground hover:border-foreground/30 hover:bg-foreground/5 transition-all duration-300",
                 isScrolled && !isMobileMenuOpen ? "px-3 py-1.5 text-xs" : "px-3.5 py-2 text-xs"
               )}
               title="Open Command Palette (Cmd + K)"
@@ -152,8 +152,8 @@ export default function FloatingNav() {
             <Link
               href="/#contact"
               className={clsx(
-                "group flex items-center gap-2 font-medium bg-foreground text-background rounded-full hover:bg-foreground/85 transition-all duration-300 active:scale-95",
-                isScrolled && !isMobileMenuOpen ? "px-4 py-2 text-[13px]" : "px-5 py-2.5 text-[14px]"
+                "zz-btn group font-heading",
+                isScrolled && !isMobileMenuOpen ? "px-5 py-2 text-[14px]" : "px-6 py-2.5 text-[15px]"
               )}
             >
               <span>Let&apos;s Talk</span>
@@ -235,7 +235,7 @@ export default function FloatingNav() {
                 className="group relative flex items-center justify-between p-4 rounded-2xl border border-border bg-foreground/[0.03] hover:border-foreground/30 hover:bg-foreground/[0.06] transition-all duration-300"
               >
                 <div className="flex items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-foreground text-background flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 bg-accent text-ink flex items-center justify-center shrink-0">
                     <Sparkles className="w-5 h-5" />
                   </div>
                   <div>
@@ -268,7 +268,7 @@ export default function FloatingNav() {
                     <div className={clsx(
                       "w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border transition-all duration-300",
                       isActive
-                        ? "bg-foreground text-background border-foreground"
+                        ? "bg-accent text-ink border-accent"
                         : "border-border text-foreground/40 group-hover:border-foreground/30 group-hover:text-foreground"
                     )}>
                       <Icon className="w-5 h-5" strokeWidth={1.5} />
@@ -297,7 +297,7 @@ export default function FloatingNav() {
               <Link
                 href="/#contact"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="group inline-flex items-center justify-center gap-3 text-lg font-medium px-8 py-5 bg-foreground text-background rounded-2xl hover:bg-foreground/85 transition-all duration-300 active:scale-[0.98] w-full"
+                className="zz-btn group font-heading text-xl px-8 py-5 w-full"
               >
                 <span>Let&apos;s Talk</span>
                 <ArrowUpRight className="w-5 h-5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

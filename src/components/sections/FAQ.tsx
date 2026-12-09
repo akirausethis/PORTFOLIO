@@ -105,7 +105,7 @@ export default function FAQ() {
             transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
-            <div className="rounded-2xl sm:rounded-3xl border border-border bg-white/80 backdrop-blur-sm shadow-[0_8px_30px_rgb(0,0,0,0.03)] divide-y divide-border overflow-hidden">
+            <div className="rounded-2xl sm:rounded-3xl border border-border bg-surface/80 backdrop-blur-sm divide-y divide-border overflow-hidden">
               {faqs.map((item, idx) => {
                 const isOpen = openIndex === idx;
                 return (

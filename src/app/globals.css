@@ -7,10 +7,19 @@
   --color-border: var(--border);
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
-  --color-accent: #2563EB;
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-ink: #0A0A0B;
+
+  /* Angular, chamfer-friendly corners site-wide */
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
+  --radius-3xl: 10px;
   
   --font-sans: var(--font-inter);
-  --font-heading: var(--font-space-grotesk);
+  --font-heading: var(--font-display);
 
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
@@ -19,6 +28,7 @@
   --animate-marquee-left: marquee-left 40s linear infinite;
   --animate-marquee-right: marquee-right 40s linear infinite;
   --animate-marquee: marquee 30s linear infinite;
+  --animate-tape: marquee 22s linear infinite;
 
   @keyframes marquee-left {
     0% { transform: translateX(0); }
@@ -54,6 +64,25 @@
   --surface-elevated: #EEEEEE;
 }
 
+.theme-zone {
+  --background: #0A0A0B;
+  --foreground: #F4F4EF;
+  --muted: #9A9A94;
+  --border: rgba(244, 244, 239, 0.12);
+  --surface: #131315;
+  --surface-elevated: #1B1B1E;
+  --accent: #D4FF1E;      /* acid */
+  --accent-2: #FF3E8A;    /* hot pink */
+  --accent-rgb: 212, 255, 30;
+  color-scheme: dark;
+}
+/* Editor mode swaps the lead accent */
+html[data-mode="creative"] .theme-zone {
+  --accent: #FF3E8A;
+  --accent-2: #D4FF1E;
+  --accent-rgb: 255, 62, 138;
+}
+
 .theme-dark {
   --background: #111111;
   --foreground: #FAFAFA;
@@ -67,15 +96,20 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   transition: background-color 0.8s ease, color 0.8s ease;
+  background-image:
+    radial-gradient(rgba(244, 244, 239, 0.07) 1px, transparent 1.2px);
+  background-size: 22px 22px;
   font-family: var(--font-sans), sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
-  border-color: var(--border);
-  transition: border-color 0.8s ease;
+/* In the base layer so Tailwind border-colour utilities can override it */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
 }
 
 /* Hide scrollbar for cleaner look */
@@ -108,10 +142,10 @@ body::after {
   inset: 0;
   z-index: 9999;
   pointer-events: none;
-  opacity: 0.028;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.9) 0px, rgba(0,0,0,0.9) 1px, transparent 1px, transparent 3px), url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
   background-repeat: repeat;
-  background-size: 128px 128px;
+  background-size: auto, 128px 128px;
 }
 
 /* ── Spotlight cursor variable (set via JS) ──────────────────────────────── */
@@ -127,7 +161,7 @@ body::after {
   z-index: 0;
   background: radial-gradient(
     600px circle at var(--spotlight-x) var(--spotlight-y),
-    rgba(0, 0, 0, 0.04) 0%,
+    rgba(var(--accent-rgb, 212, 255, 30), 0.07) 0%,
     transparent 70%
   );
   transition: opacity 0.3s ease;
@@ -139,8 +173,10 @@ body::after {
   font-size: clamp(6rem, 12vw, 14rem);
   font-weight: 900;
   letter-spacing: -0.05em;
-  color: var(--foreground);
-  opacity: 0.022;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
+  opacity: 0.18;
+  font-style: italic;
   user-select: none;
   pointer-events: none;
   line-height: 1;
@@ -178,4 +214,172 @@ body::after {
   top: 0;
   bottom: 0;
   width: 1px;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ZONE THEME — urban street-poster layer
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+::selection { background: var(--accent); color: #0A0A0B; }
+
+/* Display type: heavy, slanted, uppercase */
+.font-heading {
+  text-transform: uppercase;
+  font-style: italic;
+  letter-spacing: -0.005em;
+}
+h1.font-heading,
+h2.font-heading { font-weight: 800 !important; line-height: 0.95 !important; }
+h3.font-heading { font-weight: 700; }
+
+/* Components layer: Tailwind utilities (hidden, sm:flex, …) can still override these */
+@layer components {
+/* Halftone dot field */
+.zz-halftone {
+  background-image: radial-gradient(currentColor 1.3px, transparent 1.6px);
+  background-size: 9px 9px;
+}
+/* Fading halftone (dots shrink across the element) */
+.zz-halftone-fade {
+  background-image: radial-gradient(currentColor 1.6px, transparent 1.9px);
+  background-size: 10px 10px;
+  -webkit-mask-image: linear-gradient(115deg, black 10%, transparent 75%);
+          mask-image: linear-gradient(115deg, black 10%, transparent 75%);
+}
+
+/* Hazard / caution stripes */
+.zz-hazard {
+  background-image: repeating-linear-gradient(
+    -45deg, var(--accent) 0 12px, #0A0A0B 12px 24px
+  );
+}
+.zz-hazard-thin {
+  background-image: repeating-linear-gradient(
+    -45deg, currentColor 0 2px, transparent 2px 7px
+  );
+}
+
+/* Chamfered (cut-corner) shapes */
+.zz-chamfer {
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+.zz-chamfer-sm {
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+.zz-chamfer-tr {
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+
+/* Acid button: slanted block with hard offset shadow */
+.zz-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: var(--accent);
+  color: #0A0A0B;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+  transition: transform 0.18s ease, filter 0.18s ease, background-color 0.3s ease;
+}
+.zz-btn:hover { transform: translate(-2px, -2px); filter: brightness(1.08); }
+.zz-btn:active { transform: translate(1px, 1px); }
+.zz-btn-shadow {
+  position: relative;
+  isolation: isolate;
+}
+.zz-btn-shadow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(6px, 6px);
+  background: var(--foreground);
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+  z-index: -1;
+}
+.zz-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1.5px solid rgba(244, 244, 239, 0.28);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transition: all 0.2s ease;
+}
+.zz-btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Sticker label */
+.zz-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.55rem;
+  background: var(--accent);
+  color: #0A0A0B;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 800;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.zz-tag-outline {
+  background: transparent;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+/* Outline display text */
+.zz-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--foreground);
+}
+.zz-outline-accent {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--accent);
+}
+
+/* Glitchy RGB split on hover */
+.zz-glitch { position: relative; }
+.zz-glitch:hover {
+  animation: zz-glitch 0.35s steps(2, end) 2;
+}
+@keyframes zz-glitch {
+  0%   { text-shadow: 3px 0 var(--accent-2), -3px 0 var(--accent); transform: translate(0); }
+  33%  { text-shadow: -3px 0 var(--accent-2), 3px 0 var(--accent); transform: translate(-2px, 1px); }
+  66%  { text-shadow: 2px 1px var(--accent-2), -2px -1px var(--accent); transform: translate(2px, -1px); }
+  100% { text-shadow: none; transform: translate(0); }
+}
+
+/* Blinking REC dot */
+@keyframes zz-blink { 50% { opacity: 0.15; } }
+.zz-blink { animation: zz-blink 1.1s steps(1, end) infinite; }
+
+}
+
+/* Section headings get an acid tick before the eyebrow mono labels */
+section h2.font-heading::selection { color: #0A0A0B; }
+
+@media (prefers-reduced-motion: reduce) {
+  .zz-glitch:hover, .zz-blink { animation: none; }
+}
+
+/* Primary solid buttons across every section become acid blocks */
+.theme-zone a.bg-foreground.text-background,
+.theme-zone button.bg-foreground.text-background {
+  background-color: var(--accent);
+  color: #0A0A0B;
+  font-weight: 700;
+  transition: background-color 0.4s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+.theme-zone a.bg-foreground.text-background:hover,
+.theme-zone button.bg-foreground.text-background:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--foreground);
 }

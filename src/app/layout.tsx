@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/components/providers/LenisProvider";
 import FloatingNav from "@/components/layout/FloatingNav";
@@ -14,9 +14,11 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const display = Barlow_Condensed({
+  variable: "--font-display",
   subsets: ["latin"],
+  weight: ["500", "600", "700", "800", "900"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -74,8 +76,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} antialiased scroll-smooth`} suppressHydrationWarning>
-      <body className="theme-light min-h-screen flex flex-col overflow-x-hidden selection:bg-accent/20 selection:text-accent">
+    <html lang="en" className={`${inter.variable} ${display.variable} antialiased scroll-smooth`} suppressHydrationWarning>
+      <body className="theme-zone min-h-screen flex flex-col overflow-x-hidden">
         <LenisProvider>
           <Preloader />
           <FloatingNav />

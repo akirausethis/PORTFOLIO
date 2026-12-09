@@ -227,7 +227,7 @@ export default function Certificates() {
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.3 }}
                 onClick={() => setActiveModalCert(cert)}
-                className="group relative rounded-2xl border border-border bg-white p-4 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] hover:border-foreground/30 transition-all duration-300 cursor-pointer"
+                className="group relative rounded-2xl border border-border bg-surface p-4 flex flex-col justify-between hover:shadow-[6px_6px_0_var(--accent)] hover:border-accent hover:-translate-x-1 hover:-translate-y-1 transition-all duration-300 cursor-pointer"
               >
                 <div>
                   {/* Thumbnail Preview with Subtle Hover Action */}

@@ -112,8 +112,8 @@ export default function Packages() {
               className={clsx(
                 "relative rounded-3xl p-6 sm:p-8 flex flex-col justify-between overflow-hidden transition-all duration-300",
                 pkg.featured
-                  ? "bg-white border-2 border-foreground shadow-[0_20px_50px_rgba(0,0,0,0.06)] lg:-translate-y-2"
-                  : "bg-white/85 border border-border shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:border-foreground/30"
+                  ? "bg-surface-elevated border-2 border-accent shadow-[8px_8px_0_var(--accent)] lg:-translate-y-2"
+                  : "bg-surface border border-border hover:border-accent hover:shadow-[6px_6px_0_var(--accent)]"
               )}
             >
               {/* Subtle Corner Dot Matrix Pattern (Matches reference card top-right texture) */}
@@ -122,7 +122,7 @@ export default function Packages() {
                 className="pointer-events-none absolute top-0 right-0 w-44 h-44 opacity-[0.14]"
                 style={{
                   backgroundImage:
-                    "radial-gradient(#111111 1.25px, transparent 1.25px)",
+                    "radial-gradient(var(--accent) 1.25px, transparent 1.25px)",
                   backgroundSize: "12px 12px",
                   maskImage:
                     "radial-gradient(circle at top right, black 20%, transparent 75%)",
