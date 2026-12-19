@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { ArrowLeft, Play, X, ExternalLink, ImageIcon, SlidersHorizontal } from "lucide-react";
+import { ArrowLeft, Play, X, ExternalLink, ImageIcon, SlidersHorizontal, ChevronLeft, ChevronRight } from "lucide-react";
 import {
   creativeWorks,
   categoryLabels,
@@ -59,11 +59,13 @@ function GalleryCard({ work, index, onClick }: { work: CreativeWork; index: numb
 
   return (
     <motion.button
+      type="button"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: Math.min(index * 0.03, 0.5), duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
       onClick={onClick}
-      className="group relative overflow-hidden rounded-xl bg-foreground/[0.04] w-full text-left focus:outline-none"
+      data-cursor={isVideo ? "PLAY VIDEO" : "INSPECT"}
+      className="group relative overflow-hidden zz-chamfer-sm bg-foreground/[0.04] border border-transparent hover:border-accent/50 w-full text-left transition-colors cursor-pointer"
     >
       {!isVideo ? (
         // eslint-disable-next-line @next/next/no-img-element
@@ -87,24 +89,23 @@ function GalleryCard({ work, index, onClick }: { work: CreativeWork; index: numb
 
       {/* Hover overlay */}
       <div className={clsx(
-        "absolute inset-0 bg-gradient-to-t to-transparent transition-opacity duration-500 pointer-events-none",
-        `from-black/80 via-black/5 ${CAT_OVERLAY[work.category]}`,
-        "opacity-0 group-hover:opacity-100"
+        "zz-hover-reveal absolute inset-0 bg-gradient-to-t to-transparent pointer-events-none",
+        `from-black/85 via-black/15 ${CAT_OVERLAY[work.category]}`
       )} />
 
       {/* Info */}
-      <div className="absolute bottom-0 left-0 right-0 p-3.5 translate-y-1 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none">
+      <div className="zz-hover-reveal absolute bottom-0 left-0 right-0 p-3.5 pointer-events-none">
         <div className="flex items-center gap-1.5 mb-0.5">
           <span className={clsx("w-1.5 h-1.5 rounded-full shrink-0", CAT_DOT[work.category])} />
-          <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-white/55">{categoryLabels[work.category]}</span>
+          <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-white/65">{categoryLabels[work.category]}</span>
         </div>
         <p className="font-semibold text-[14px] leading-snug text-white line-clamp-1">{work.title}</p>
-        {work.tools && <p className="text-white/40 text-[11px] mt-0.5">{work.tools.join(" · ")}</p>}
+        {work.tools && <p className="text-white/50 text-[11px] mt-0.5">{work.tools.join(" · ")}</p>}
       </div>
 
       {/* Year badge */}
-      <div className="absolute top-2.5 right-2.5 pointer-events-none">
-        <span className="text-[10px] font-mono text-transparent group-hover:text-white/40 transition-colors duration-300 bg-black/30 backdrop-blur-sm px-2 py-0.5 rounded-full">
+      <div className="zz-hover-reveal absolute top-2.5 right-2.5 pointer-events-none">
+        <span className="text-[10px] font-mono font-bold text-foreground bg-ink/85 border border-foreground/20 backdrop-blur-sm px-2 py-0.5">
           {work.year}
         </span>
       </div>
@@ -119,27 +120,58 @@ export default function CreativePage() {
   const [mobileOpen, setMobileOpen]     = useState(false);
 
 
-  const filtered = creativeWorks.filter((w) => {
-    if (activeTab !== "all" && w.category !== activeTab) return false;
-    if (activeSub !== "all" && w.subcategory !== activeSub) return false;
-    return true;
-  });
+  const filtered = useMemo(
+    () =>
+      creativeWorks.filter((w) => {
+        if (activeTab !== "all" && w.category !== activeTab) return false;
+        if (activeSub !== "all" && w.subcategory !== activeSub) return false;
+        return true;
+      }),
+    [activeTab, activeSub]
+  );
 
   const hasSubs  = activeTab !== "all" && !!SUB_FILTERS[activeTab];
   const subItems = hasSubs ? SUB_FILTERS[activeTab] : [];
 
+  const selectedIndex = selectedWork ? filtered.findIndex((w) => w.id === selectedWork.id) : -1;
+
+  const stepLightbox = useCallback(
+    (delta: number) => {
+      setSelectedWork((curr) => {
+        if (!curr || filtered.length <= 1) return curr;
+        const idx = filtered.findIndex((w) => w.id === curr.id);
+        if (idx < 0) return curr;
+        const next = (idx + delta + filtered.length) % filtered.length;
+        return filtered[next];
+      });
+    },
+    [filtered]
+  );
+
   useEffect(() => {
-    document.body.style.overflow = (selectedWork || mobileOpen) ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    const lenis = (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis;
+    if (selectedWork || mobileOpen) {
+      document.body.style.overflow = "hidden";
+      lenis?.stop();
+    } else {
+      document.body.style.overflow = "";
+      lenis?.start();
+    }
+    return () => {
+      document.body.style.overflow = "";
+      lenis?.start();
+    };
   }, [selectedWork, mobileOpen]);
 
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if (e.key === "Escape") { setSelectedWork(null); setMobileOpen(false); }
+      if (selectedWork && e.key === "ArrowRight") stepLightbox(1);
+      if (selectedWork && e.key === "ArrowLeft") stepLightbox(-1);
     };
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
-  }, []);
+  }, [selectedWork, stepLightbox]);
 
   // ── Filter Panel (shared between sidebar and mobile drawer) ─────────────────
   // A JSX element rather than a component defined in render, so React does not remount it.
@@ -403,26 +435,66 @@ export default function CreativePage() {
         )}
       </AnimatePresence>
 
-      {/* ── Lightbox ── */}
+      {/* ── Lightbox with Prev / Next Keyboard & Click Controls ── */}
       <AnimatePresence>
         {selectedWork && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedWork.title}
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
-            className="fixed inset-0 z-[200] flex items-center justify-center bg-background/90 backdrop-blur-2xl"
+            className="fixed inset-0 z-[200] flex items-center justify-center bg-black/92 backdrop-blur-2xl"
             onClick={() => setSelectedWork(null)}
           >
-            <button onClick={() => setSelectedWork(null)} className="absolute top-5 right-5 z-20 w-9 h-9 flex items-center justify-center rounded-full border border-border bg-background text-foreground/50 hover:text-foreground transition-all">
-              <X className="w-4 h-4" />
-            </button>
+            {/* Top controls: counter + close */}
+            <div className="absolute top-5 left-5 right-5 z-20 flex items-center justify-between pointer-events-none">
+              <span className="pointer-events-auto zz-tag">
+                {String(selectedIndex + 1).padStart(2, "0")} / {String(filtered.length).padStart(2, "0")}
+              </span>
+              <button
+                type="button"
+                onClick={() => setSelectedWork(null)}
+                aria-label="Close lightbox"
+                className="pointer-events-auto w-10 h-10 flex items-center justify-center zz-chamfer-sm border border-foreground/20 bg-surface text-foreground/70 hover:bg-accent hover:text-ink hover:border-accent transition-all cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Prev / Next arrows on desktop */}
+            {filtered.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={(e) => { e.stopPropagation(); stepLightbox(-1); }}
+                  aria-label="Previous piece"
+                  title="Previous (Left Arrow)"
+                  className="hidden md:flex fixed left-5 top-1/2 -translate-y-1/2 z-30 w-11 h-11 items-center justify-center zz-chamfer-sm border border-foreground/20 bg-surface/95 text-foreground hover:bg-accent hover:text-ink hover:border-accent transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-5 h-5 pointer-events-none" />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => { e.stopPropagation(); stepLightbox(1); }}
+                  aria-label="Next piece"
+                  title="Next (Right Arrow)"
+                  className="hidden md:flex fixed right-5 top-1/2 -translate-y-1/2 z-30 w-11 h-11 items-center justify-center zz-chamfer-sm border border-foreground/20 bg-surface/95 text-foreground hover:bg-accent hover:text-ink hover:border-accent transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-5 h-5 pointer-events-none" />
+                </button>
+              </>
+            )}
 
             <motion.div
+              key={selectedWork.id}
               initial={{ scale: 0.97, y: 12 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.97, y: 12 }}
               transition={{ type: "spring", damping: 28, stiffness: 340 }}
-              className="w-full max-w-5xl mx-4 md:mx-16 max-h-[92vh] overflow-auto [scrollbar-width:none]"
+              data-lenis-prevent
+              className="w-full max-w-5xl mx-4 md:mx-20 max-h-[86vh] overflow-auto overscroll-contain [scrollbar-width:none]"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="rounded-2xl overflow-hidden bg-foreground/5 border border-border/40">
+              <div className="zz-chamfer-sm overflow-hidden bg-surface border border-foreground/15">
                 {selectedWork.link ? (
                   <div className="aspect-video">
                     <iframe
@@ -436,7 +508,7 @@ export default function CreativePage() {
                 ) : (
                   <div className="flex items-center justify-center p-4 min-h-[20vh]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={selectedWork.image} alt={selectedWork.title} className="max-w-full max-h-[72vh] w-auto h-auto object-contain" />
+                    <img src={selectedWork.image} alt={selectedWork.title} className="max-w-full max-h-[68vh] w-auto h-auto object-contain" />
                   </div>
                 )}
               </div>
@@ -445,20 +517,46 @@ export default function CreativePage() {
                 <div>
                   <div className="flex items-center gap-2 mb-1.5">
                     <span className={clsx("w-1.5 h-1.5 rounded-full", CAT_DOT[selectedWork.category])} />
-                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-foreground/35">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-accent/80">
                       {categoryLabels[selectedWork.category]} · {selectedWork.year}
                     </span>
                   </div>
                   <h3 className="text-2xl md:text-3xl font-heading font-bold tracking-tight">{selectedWork.title}</h3>
-                  {selectedWork.tools && <p className="text-foreground/40 text-sm mt-1.5">{selectedWork.tools.join(" · ")}</p>}
+                  {selectedWork.tools && <p className="text-foreground/45 font-mono text-xs mt-1.5">{selectedWork.tools.join(" · ")}</p>}
                 </div>
-                {selectedWork.link && (
-                  <a href={selectedWork.link} target="_blank" rel="noopener noreferrer"
-                    className="shrink-0 inline-flex items-center gap-2 text-[12px] font-semibold border border-border rounded-full px-4 py-2 text-foreground/50 hover:text-foreground hover:bg-foreground/5 transition-all">
-                    <ExternalLink className="w-3.5 h-3.5" />
-                    Watch on YouTube
-                  </a>
-                )}
+                <div className="flex items-center gap-2 shrink-0">
+                  {filtered.length > 1 && (
+                    <div className="flex md:hidden items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => stepLightbox(-1)}
+                        aria-label="Previous piece"
+                        className="px-3 py-2 zz-chamfer-sm border border-border bg-surface text-foreground/80 text-xs font-mono cursor-pointer"
+                      >
+                        Prev
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => stepLightbox(1)}
+                        aria-label="Next piece"
+                        className="px-3 py-2 zz-chamfer-sm border border-border bg-surface text-foreground/80 text-xs font-mono cursor-pointer"
+                      >
+                        Next
+                      </button>
+                    </div>
+                  )}
+                  {selectedWork.link && (
+                    <a
+                      href={selectedWork.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider font-bold zz-chamfer-sm border border-foreground/20 px-4 py-2 text-foreground/80 hover:bg-accent hover:text-ink hover:border-accent transition-all"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      YouTube
+                    </a>
+                  )}
+                </div>
               </div>
             </motion.div>
           </motion.div>

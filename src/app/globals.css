@@ -83,6 +83,23 @@ html[data-mode="creative"] .theme-zone {
   --accent-rgb: 218, 218, 213;
 }
 
+/* Optional Studio Signal accents (selectable via ⌘K or Footer — Monochrome remains default) */
+html[data-accent="volt"] .theme-zone {
+  --accent: #D9FF00;
+  --accent-2: #8EA800;
+  --accent-rgb: 217, 255, 0;
+}
+html[data-accent="crimson"] .theme-zone {
+  --accent: #FF453A;
+  --accent-2: #A61F18;
+  --accent-rgb: 255, 69, 58;
+}
+html[data-accent="cyan"] .theme-zone {
+  --accent: #38BDF8;
+  --accent-2: #0369A1;
+  --accent-rgb: 56, 189, 248;
+}
+
 .theme-dark {
   --background: #111111;
   --foreground: #FAFAFA;
@@ -358,8 +375,68 @@ h3.font-heading { font-weight: 700; }
 /* Section headings get an acid tick before the eyebrow mono labels */
 section h2.font-heading::selection { color: #0A0A0B; }
 
+/* In-page anchor targets clear the floating header */
+section[id],
+:target {
+  scroll-margin-top: 6rem;
+}
+
+/* Accessible keyboard focus indicator with high contrast against dark ink */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Native CSS Scroll-Driven Progress Indicator (with JS fallback in ReadingProgress.tsx) */
+@keyframes zz-grow-scroll {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .zz-scroll-progress {
+      animation: zz-grow-scroll auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* Hover-revealed overlays must also appear on keyboard focus and touch devices */
+.zz-hover-reveal {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.group:hover .zz-hover-reveal,
+.group:focus-within .zz-hover-reveal {
+  opacity: 1;
+}
+@media (hover: none) {
+  .zz-hover-reveal {
+    opacity: 1;
+  }
+}
+
+/* Hide scrollbars cleanly where used on horizontal chip strips */
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar,
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .zz-glitch:hover, .zz-blink { animation: none; }
+  .zz-glitch:hover,
+  .zz-blink,
+  .animate-marquee,
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-tape {
+    animation: none;
+  }
 }
 
 /* Primary solid buttons across every section become acid blocks */

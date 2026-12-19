@@ -2,12 +2,17 @@ import type { Metadata } from "next";
 import { Inter, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/components/providers/LenisProvider";
+import { ModeProvider } from "@/components/providers/ModeProvider";
 import FloatingNav from "@/components/layout/FloatingNav";
 import Footer from "@/components/layout/Footer";
 import ScrollToTop from "@/components/ui/ScrollToTop";
 import CommandPalette from "@/components/ui/CommandPalette";
 import Preloader from "@/components/ui/Preloader";
 import PromoFloatingButton from "@/components/ui/PromoFloatingButton";
+import ReadingProgress from "@/components/ui/ReadingProgress";
+import StudioToast from "@/components/ui/StudioToast";
+import StudioCursor from "@/components/ui/StudioCursor";
+import SectionTelemetryRail from "@/components/ui/SectionTelemetryRail";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -78,17 +83,29 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${display.variable} antialiased scroll-smooth`} suppressHydrationWarning>
       <body className="theme-zone min-h-screen flex flex-col overflow-x-hidden">
-        <LenisProvider>
-          <Preloader />
-          <FloatingNav />
-          <main className="flex-1 w-full relative">
-            {children}
-          </main>
-          <Footer />
-          <ScrollToTop />
-          <PromoFloatingButton />
-          <CommandPalette />
-        </LenisProvider>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[300] zz-btn px-4 py-2 text-xs font-mono"
+        >
+          Skip to content
+        </a>
+        <ModeProvider>
+          <LenisProvider>
+            <Preloader />
+            <ReadingProgress />
+            <FloatingNav />
+            <main id="main-content" className="flex-1 w-full relative">
+              {children}
+            </main>
+            <Footer />
+            <SectionTelemetryRail />
+            <ScrollToTop />
+            <PromoFloatingButton />
+            <CommandPalette />
+            <StudioToast />
+            <StudioCursor />
+          </LenisProvider>
+        </ModeProvider>
       </body>
     </html>
   );

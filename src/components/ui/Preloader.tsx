@@ -4,23 +4,58 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Preloader() {
-  const [phase, setPhase] = useState<"loading" | "splitting" | "done">("loading");
+  const [phase, setPhase] = useState<"checking" | "loading" | "splitting" | "done">("checking");
   const [progress, setProgress] = useState(0);
   const hasTriggeredRef = useRef(false);
 
   const triggerSplit = useCallback(() => {
     if (hasTriggeredRef.current) return;
     hasTriggeredRef.current = true;
+    try {
+      sessionStorage.setItem("vin_preloaded", "1");
+    } catch {
+      // ignore storage errors
+    }
     setPhase("splitting");
   }, []);
 
-  // Smooth progress from 0% to 100%
+  // Only show preloader once per browser session, and skip immediately if user prefers reduced motion
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let alreadyShown = false;
+    try {
+      alreadyShown = sessionStorage.getItem("vin_preloaded") === "1";
+    } catch {
+      alreadyShown = false;
+    }
+
+    if (reduced || alreadyShown) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setPhase("done");
+    } else {
+      setPhase("loading");
+    }
+  }, []);
+
+  // Allow Escape or Space to skip immediately
+  useEffect(() => {
+    if (phase !== "loading") return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" || e.key === " " || e.key === "Enter") {
+        triggerSplit();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [phase, triggerSplit]);
+
+  // Crisp, punchy progress ramp (~0.85s total)
   useEffect(() => {
     if (phase !== "loading") return;
 
     let current = 0;
     const interval = setInterval(() => {
-      const step = current < 30 ? 4 : current < 70 ? 3 : current < 90 ? 2 : 1.5;
+      const step = current < 40 ? 7 : current < 80 ? 5 : 3.5;
       current += step;
 
       if (current >= 100) {
@@ -29,11 +64,11 @@ export default function Preloader() {
         clearInterval(interval);
         setTimeout(() => {
           triggerSplit();
-        }, 150);
+        }, 90);
       } else {
         setProgress(current);
       }
-    }, 25);
+    }, 20);
 
     return () => clearInterval(interval);
   }, [phase, triggerSplit]);
@@ -43,47 +78,41 @@ export default function Preloader() {
     if (phase !== "splitting") return;
     const doneTimeout = setTimeout(() => {
       setPhase("done");
-    }, 850);
+    }, 760);
     return () => clearTimeout(doneTimeout);
   }, [phase]);
 
-  if (phase === "done") return null;
-
+  if (phase === "checking" || phase === "done") return null;
 
   return (
     <AnimatePresence>
       <div
         onClick={triggerSplit}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") triggerSplit();
+        }}
         className="fixed inset-0 z-[9999] cursor-pointer overflow-hidden pointer-events-auto"
         aria-label="Loading screen, click anywhere to skip"
       >
-        {/* ── TOP SHUTTER (0% to 50% height) ── */}
+        {/* ── TOP SHUTTER ── */}
         <motion.div
           initial={{ y: "0%" }}
           animate={{ y: phase === "splitting" ? "-100%" : "0%" }}
-          transition={{
-            duration: 0.8,
-            ease: [0.76, 0, 0.24, 1],
-          }}
-          style={{
-            clipPath: "polygon(0 0, 100% 0, 100% 50.1%, 0 50.1%)",
-          }}
+          transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
+          style={{ clipPath: "polygon(0 0, 100% 0, 100% 50.15%, 0 50.15%)" }}
           className="absolute inset-0 bg-[#0A0A0B] will-change-transform z-10"
         >
           <CenterContent progress={progress} />
         </motion.div>
 
-        {/* ── BOTTOM SHUTTER (50% to 100% height) ── */}
+        {/* ── BOTTOM SHUTTER ── */}
         <motion.div
           initial={{ y: "0%" }}
           animate={{ y: phase === "splitting" ? "100%" : "0%" }}
-          transition={{
-            duration: 0.8,
-            ease: [0.76, 0, 0.24, 1],
-          }}
-          style={{
-            clipPath: "polygon(0 49.9%, 100% 49.9%, 100% 100%, 0 100%)",
-          }}
+          transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
+          style={{ clipPath: "polygon(0 49.85%, 100% 49.85%, 100% 100%, 0 100%)" }}
           className="absolute inset-0 bg-[#0A0A0B] will-change-transform z-10"
         >
           <CenterContent progress={progress} />
@@ -97,85 +126,87 @@ export default function Preloader() {
               ? { scaleX: 1, opacity: [0, 1, 0] }
               : { scaleX: 0, opacity: 0 }
           }
-          transition={{ duration: 0.4, ease: "easeOut" }}
-          className="absolute top-1/2 left-0 right-0 -translate-y-1/2 h-[1.5px] bg-[#F4F4EF]/40 z-20 pointer-events-none origin-center"
+          transition={{ duration: 0.35, ease: "easeOut" }}
+          className="absolute top-1/2 left-0 right-0 -translate-y-1/2 h-[2px] bg-accent z-20 pointer-events-none origin-center"
         />
       </div>
     </AnimatePresence>
   );
 }
 
-// Single unified center composition (module-level so it isn't recreated each render)
 function CenterContent({ progress }: { progress: number }) {
+  const pct = String(Math.round(Math.min(100, progress))).padStart(3, "0");
+
   return (
     <div className="relative w-full h-[100dvh] flex flex-col items-center justify-center select-none px-6 overflow-hidden">
-      {/* Subtle architectural grid background */}
+      {/* Subtle grid background */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-[0.4]"
+        className="absolute inset-0 pointer-events-none opacity-[0.45]"
         style={{
           backgroundImage: `
             linear-gradient(to right, rgba(244, 244, 239, 0.05) 1px, transparent 1px),
             linear-gradient(to bottom, rgba(244, 244, 239, 0.05) 1px, transparent 1px)
           `,
-          backgroundSize: "56px 56px",
+          backgroundSize: "52px 52px",
         }}
       />
 
-      {/* Soft radial vignette / spotlight */}
+      {/* Soft radial vignette */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, transparent 20%, rgba(10, 10, 11, 0.9) 80%)",
+            "radial-gradient(circle at 50% 50%, transparent 18%, rgba(10, 10, 11, 0.92) 80%)",
         }}
       />
 
-      {/* Center ambient glow behind the logo */}
-      <div className="absolute w-[280px] h-[280px] sm:w-[420px] sm:h-[420px] rounded-full bg-white/[0.04] blur-3xl pointer-events-none" />
+      {/* Corner registration marks */}
+      <span className="absolute top-6 left-6 w-5 h-5 border-t-2 border-l-2 border-foreground/25" />
+      <span className="absolute top-6 right-6 w-5 h-5 border-t-2 border-r-2 border-foreground/25" />
+      <span className="absolute bottom-6 left-6 w-5 h-5 border-b-2 border-l-2 border-foreground/25" />
+      <span className="absolute bottom-6 right-6 w-5 h-5 border-b-2 border-r-2 border-foreground/25" />
 
       {/* Main Centered Stack */}
       <div className="relative z-10 flex flex-col items-center max-w-full">
-        {/* Animated W Logo Mark */}
-        <div className="relative mb-4 sm:mb-6 flex items-center justify-center">
-          <motion.div
-            animate={{ y: [0, -4, 0] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            className="flex items-center justify-center"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/logo-mark.png"
-              alt="vinworkspace logo"
-              loading="eager"
-              decoding="sync"
-              className="invert w-[140px] sm:w-[190px] md:w-[220px] max-w-[65vw] h-auto object-contain drop-shadow-[0_10px_25px_rgba(0,0,0,0.06)]"
-            />
-          </motion.div>
-        </div>
+        <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-foreground/45 mb-5 flex items-center gap-2">
+          <span className="w-1.5 h-1.5 bg-accent zz-blink" />
+          INIT // VINWORKSPACE STUDIO
+        </span>
 
-        {/* Brand Title: vinworkspace */}
-        <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl tracking-tight text-[#F4F4EF] mb-5 sm:mb-6 leading-none">
-          <span className="font-black text-[#F4F4EF]">vin</span>
-          <span className="font-light text-[#F4F4EF]/80">workspace</span>
-        </h1>
-
-        {/* Animated Progress Bar */}
-        <div className="w-44 sm:w-60 h-[2.5px] bg-[#F4F4EF]/10 rounded-full overflow-hidden mb-4 sm:mb-5">
-          <div
-            className="h-full bg-[#F4F4EF] rounded-full transition-all duration-75 ease-out"
-            style={{ width: `${Math.min(100, progress)}%` }}
+        <div className="relative mb-5 flex items-center justify-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo-mark.png"
+            alt="vinworkspace logo"
+            loading="eager"
+            decoding="sync"
+            className="invert w-[128px] sm:w-[170px] md:w-[200px] max-w-[60vw] h-auto object-contain"
           />
         </div>
 
-        {/* Subtitle Tagline: BUILD • DESIGN • AUTOMATE */}
-        <p className="text-[9px] sm:text-xs font-sans font-medium tracking-[0.3em] sm:tracking-[0.38em] uppercase text-[#F4F4EF]/60 text-center pl-[0.3em] sm:pl-[0.38em]">
-          BUILD &nbsp;•&nbsp; DESIGN &nbsp;•&nbsp; AUTOMATE
-        </p>
+        <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl tracking-tight text-foreground mb-5 leading-none">
+          <span className="font-black text-accent">vin</span>
+          <span className="font-light text-foreground/80">workspace</span>
+          <span className="text-accent">.</span>
+        </h1>
+
+        {/* Progress Bar + Live Counter */}
+        <div className="w-56 sm:w-72 flex flex-col gap-2 mb-4">
+          <div className="w-full h-[3px] bg-foreground/10 overflow-hidden">
+            <div
+              className="h-full bg-accent transition-all duration-75 ease-out"
+              style={{ width: `${Math.min(100, progress)}%` }}
+            />
+          </div>
+          <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.2em] uppercase text-foreground/45 tabular-nums">
+            <span>DEV • MOTION • GFX</span>
+            <span className="text-accent font-bold">{pct}%</span>
+          </div>
+        </div>
       </div>
 
-      {/* Bottom "Tap to skip" prompt */}
-      <p className="absolute bottom-6 sm:bottom-10 text-[11px] sm:text-xs font-sans text-[#F4F4EF]/35 tracking-wider hover:text-[#F4F4EF]/60 transition-colors">
-        Click anywhere to skip
+      <p className="absolute bottom-7 sm:bottom-10 text-[10px] font-mono uppercase tracking-[0.25em] text-foreground/35">
+        Click or press ESC to skip
       </p>
     </div>
   );

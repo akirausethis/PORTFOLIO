@@ -1,10 +1,9 @@
 import { getProjectBySlug, projectsData } from "@/data/projects";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import SourceCodeButton from "@/components/ui/SourceCodeButton";
-import ReadingProgress from "@/components/ui/ReadingProgress";
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -40,9 +39,12 @@ export default async function ProjectDetailPage({ params }: Props) {
     notFound();
   }
 
+  const currentIndex = projectsData.findIndex((p) => p.slug === slug);
+  const prevProject = projectsData[(currentIndex - 1 + projectsData.length) % projectsData.length];
+  const nextProject = projectsData[(currentIndex + 1) % projectsData.length];
+
   return (
-    <article className="min-h-screen bg-background text-foreground pb-32 font-sans selection:bg-foreground selection:text-background">
-      <ReadingProgress />
+    <article className="min-h-screen bg-background text-foreground pb-28 font-sans selection:bg-accent selection:text-ink">
       
       {/* Back Button */}
       <div className="w-full pt-32 lg:pt-40 pb-8">
@@ -190,6 +192,50 @@ export default async function ProjectDetailPage({ params }: Props) {
             </div>
           </div>
         </section>
+
+        {/* ── Next / Previous Case Study Navigation ── */}
+        <nav
+          aria-label="Case study pagination"
+          className="mt-28 pt-12 border-t border-border grid grid-cols-1 md:grid-cols-2 gap-5"
+        >
+          <Link
+            href={`/work/${prevProject.slug}`}
+            data-cursor="PREV"
+            className="group p-6 sm:p-8 zz-chamfer border border-border bg-surface/60 hover:border-accent hover:shadow-[6px_6px_0_var(--accent-2)] transition-all flex flex-col justify-between gap-4"
+          >
+            <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-foreground/45 group-hover:text-accent transition-colors">
+              <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
+              <span>Previous Case Study</span>
+            </span>
+            <div>
+              <p className="font-heading text-2xl sm:text-3xl font-bold text-foreground group-hover:text-accent transition-colors">
+                {prevProject.title}
+              </p>
+              <p className="text-xs font-mono text-foreground/45 mt-1 uppercase tracking-wider">
+                {prevProject.category} · {prevProject.year}
+              </p>
+            </div>
+          </Link>
+
+          <Link
+            href={`/work/${nextProject.slug}`}
+            data-cursor="NEXT"
+            className="group p-6 sm:p-8 zz-chamfer border border-border bg-surface/60 hover:border-accent hover:shadow-[6px_6px_0_var(--accent-2)] transition-all flex flex-col justify-between gap-4 md:items-end md:text-right"
+          >
+            <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-foreground/45 group-hover:text-accent transition-colors">
+              <span>Next Case Study</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </span>
+            <div>
+              <p className="font-heading text-2xl sm:text-3xl font-bold text-foreground group-hover:text-accent transition-colors">
+                {nextProject.title}
+              </p>
+              <p className="text-xs font-mono text-foreground/45 mt-1 uppercase tracking-wider">
+                {nextProject.category} · {nextProject.year}
+              </p>
+            </div>
+          </Link>
+        </nav>
 
       </div>
     </article>

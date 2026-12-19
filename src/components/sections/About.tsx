@@ -280,18 +280,6 @@ export default function About() {
         </div>
 
       </div>
-
-      {/* Section number marker */}
-      <div className="hidden xl:flex absolute right-8 lg:right-12 top-0 flex-col items-center">
-        <div className="w-px h-24 bg-border mb-6" />
-        <span className="text-3xl font-heading font-medium mb-6 tracking-tight text-foreground/20">02</span>
-        <span
-          className="text-[10px] font-semibold tracking-[0.2em] text-foreground/40 uppercase"
-          style={{ writingMode: "vertical-rl" }}
-        >
-          About
-        </span>
-      </div>
     </section>
   );
 }

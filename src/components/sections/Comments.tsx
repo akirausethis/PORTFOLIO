@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Send, CheckCircle2, AlertCircle, Loader2, MessageSquare } from "lucide-react";
+import { emitStudioToast } from "@/components/providers/ModeProvider";
 
 type Comment = {
   id: string;
@@ -85,6 +86,10 @@ export default function Comments() {
       setEmail("");
       setContent("");
       setSuccess(true);
+      emitStudioToast({
+        tag: "GUESTBOOK // POSTED",
+        message: "Thanks for signing the guestbook!",
+      });
       
       // Hide success message after 5 seconds
       setTimeout(() => setSuccess(false), 5000);
@@ -210,7 +215,7 @@ export default function Comments() {
                   {success && (
                     <motion.div
                       initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                      className="flex items-start gap-3 text-neutral-300 text-sm p-4 bg-neutral-300/8 rounded-2xl border border-neutral-500/15"
+                      className="flex items-start gap-3 text-accent text-sm p-4 bg-accent/10 zz-chamfer-sm border border-accent/35"
                     >
                       <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
                       <span className="leading-relaxed">Comment posted! Thanks for sharing your thoughts.</span>

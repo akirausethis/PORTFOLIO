@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowUpRight, Camera, Palette, Video, Film, Sparkles, Layers } from "lucide-react";
+import { ArrowUpRight, Camera, Palette, Video, Film, Sparkles, Layers, Pause, Play } from "lucide-react";
 
 const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
 
@@ -68,6 +69,8 @@ const showcaseArtwork = [
 ];
 
 export default function Creative() {
+  const [rollPaused, setRollPaused] = useState(false);
+
   return (
     <section
       id="creative"
@@ -242,18 +245,32 @@ export default function Creative() {
         >
           <div className="flex items-center justify-between mb-4 px-2">
             <div className="flex items-center gap-2">
-              <Layers className="w-4 h-4 text-foreground/60" />
-              <span className="text-xs font-mono uppercase tracking-wider text-foreground/70 font-semibold">
+              <Layers className="w-4 h-4 text-accent" />
+              <span className="text-xs font-mono uppercase tracking-wider text-foreground/75 font-bold">
                 Live Studio Roll
               </span>
             </div>
-            <span className="text-[11px] font-mono text-foreground/40 hidden sm:inline">
-              GFX • Motion • Photography • Editorial
-            </span>
+            <div className="flex items-center gap-3">
+              <span className="text-[11px] font-mono text-foreground/40 hidden sm:inline">
+                GFX • Motion • Photography • Editorial
+              </span>
+              <button
+                type="button"
+                onClick={() => setRollPaused((p) => !p)}
+                aria-label={rollPaused ? "Play studio gallery roll" : "Pause studio gallery roll"}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-border bg-background/80 hover:border-accent hover:text-accent text-[10px] font-mono uppercase tracking-wider text-foreground/60 transition-colors cursor-pointer"
+              >
+                {rollPaused ? <Play className="w-3 h-3 fill-current" /> : <Pause className="w-3 h-3" />}
+                <span>{rollPaused ? "Play" : "Pause"}</span>
+              </button>
+            </div>
           </div>
 
-          <div className="relative overflow-hidden w-full">
-            <div className="flex gap-4 animate-marquee whitespace-nowrap">
+          <div className="relative overflow-hidden w-full group/roll">
+            <div
+              className="flex gap-4 animate-marquee whitespace-nowrap group-hover/roll:[animation-play-state:paused]"
+              style={rollPaused ? { animationPlayState: "paused" } : undefined}
+            >
               {[...showcaseArtwork, ...showcaseArtwork].map((art, i) => (
                 <div
                   key={`${art.title}-${i}`}
@@ -306,7 +323,8 @@ export default function Creative() {
           <div className="relative z-10 shrink-0">
             <Link
               href="/creative"
-              className="group inline-flex items-center gap-3 px-7 py-4 rounded-full bg-background text-foreground font-semibold text-sm hover:bg-background/90 transition-all duration-300 shadow-md active:scale-95"
+              data-cursor="OPEN STUDIO"
+              className="group inline-flex items-center gap-3 px-7 py-4 zz-chamfer-sm bg-background text-foreground font-heading font-bold uppercase tracking-wider text-sm hover:bg-background/90 transition-all duration-300 shadow-md active:scale-95"
             >
               <span>Enter Creative Studio</span>
               <ArrowUpRight className="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

@@ -21,9 +21,17 @@ import {
   Layers,
   Award,
   Film,
+  Palette,
+  Repeat,
 } from "lucide-react";
 import { SiGithub } from "@icons-pack/react-simple-icons";
 import { projectsData } from "@/data/projects";
+import {
+  ACCENT_PRESETS,
+  type AccentSignal,
+  emitStudioToast,
+  useMode,
+} from "@/components/providers/ModeProvider";
 
 const LinkedInIcon = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -37,7 +45,7 @@ type CommandItem = {
   id: string;
   title: string;
   subtitle?: string;
-  category: "Navigation" | "Projects" | "Quick Actions" | "Technologies";
+  category: "Navigation" | "Projects" | "Quick Actions" | "Studio Controls" | "Technologies";
   icon: React.ComponentType<{ className?: string }>;
   action: () => void;
   keywords?: string[];
@@ -54,6 +62,7 @@ export default function CommandPalette() {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
+  const { mode, toggleMode, accent, setAccent } = useMode();
 
   // Reset search whenever the palette opens (adjust-state-during-render pattern).
   const [wasOpen, setWasOpen] = useState(isOpen);
@@ -104,10 +113,14 @@ export default function CommandPalette() {
   const copyEmail = useCallback(() => {
     navigator.clipboard.writeText(EMAIL);
     setCopied(true);
+    emitStudioToast({
+      tag: "COPIED // EMAIL",
+      message: `${EMAIL} copied to clipboard`,
+    });
     setTimeout(() => {
       setCopied(false);
       setIsOpen(false);
-    }, 1200);
+    }, 900);
   }, []);
 
   const navigateTo = useCallback((url: string) => {
@@ -116,7 +129,9 @@ export default function CommandPalette() {
       const id = url.replace("/#", "").replace("#", "");
       const el = document.getElementById(id);
       if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
+        const lenis = (window as unknown as { __lenis?: { scrollTo: (t: HTMLElement) => void } }).__lenis;
+        if (lenis) lenis.scrollTo(el);
+        else el.scrollIntoView({ behavior: "smooth" });
         return;
       }
     }
@@ -126,9 +141,15 @@ export default function CommandPalette() {
   const filterTech = useCallback((tech: string) => {
     setIsOpen(false);
     window.dispatchEvent(new CustomEvent("filter-tech", { detail: tech }));
+    emitStudioToast({
+      tag: "FILTER // TECH",
+      message: `Highlighting projects built with ${tech}`,
+    });
     const el = document.getElementById("projects");
     if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+      const lenis = (window as unknown as { __lenis?: { scrollTo: (t: HTMLElement) => void } }).__lenis;
+      if (lenis) lenis.scrollTo(el);
+      else el.scrollIntoView({ behavior: "smooth" });
     }
   }, []);
 
@@ -294,6 +315,7 @@ export default function CommandPalette() {
         icon: FileText,
         action: () => {
           setIsOpen(false);
+          emitStudioToast({ tag: "CV // DEV", message: "Downloading Full-Stack Developer CV (PDF)" });
           const link = document.createElement("a");
           link.href = "/CV-Developer.pdf";
           link.download = "Kelvin_Marcello_Developer_CV.pdf";
@@ -311,6 +333,7 @@ export default function CommandPalette() {
         icon: Film,
         action: () => {
           setIsOpen(false);
+          emitStudioToast({ tag: "CV // EDITOR", message: "Downloading Video Editor & GFX CV (PDF)" });
           const link = document.createElement("a");
           link.href = "/CV-Video-Editor.pdf";
           link.download = "Kelvin_Marcello_Editor_CV.pdf";
@@ -366,8 +389,40 @@ export default function CommandPalette() {
       badge: "Filter",
     }));
 
-    return [...navItems, ...projectItems, ...actionItems, ...techItems];
-  }, [copied, copyEmail, navigateTo, filterTech]);
+    const studioItems: CommandItem[] = [
+      {
+        id: "studio-toggle-mode",
+        title:
+          mode === "code"
+            ? "Switch to Video Editor & GFX Mode"
+            : "Switch to Software Engineer Mode",
+        subtitle: `Currently active: ${mode === "code" ? "Software Engineer" : "Video Editor & GFX"}`,
+        category: "Studio Controls",
+        icon: Repeat,
+        action: () => {
+          toggleMode();
+          setIsOpen(false);
+        },
+        keywords: ["mode", "switch", "editor", "developer", "code", "creative", "persona"],
+        badge: mode === "code" ? "→ Editor" : "→ Dev",
+      },
+      ...(["mono", "volt", "crimson", "cyan"] as AccentSignal[]).map((key) => ({
+        id: `studio-accent-${key}`,
+        title: `Signal Accent: ${ACCENT_PRESETS[key].name}`,
+        subtitle: ACCENT_PRESETS[key].desc,
+        category: "Studio Controls" as const,
+        icon: Palette,
+        action: () => {
+          setAccent(key);
+          setIsOpen(false);
+        },
+        keywords: ["theme", "color", "accent", "signal", key, ACCENT_PRESETS[key].name.toLowerCase()],
+        badge: accent === key ? "Active" : ACCENT_PRESETS[key].tag,
+      })),
+    ];
+
+    return [...studioItems, ...navItems, ...projectItems, ...actionItems, ...techItems];
+  }, [copied, copyEmail, navigateTo, filterTech, mode, toggleMode, accent, setAccent]);
 
   // Filter items based on user query
   const filteredItems = useMemo(() => {
@@ -382,8 +437,16 @@ export default function CommandPalette() {
   }, [allItems, query]);
 
 
+  // Scroll selected keyboard item cleanly into view
+  useEffect(() => {
+    if (!isOpen || !listRef.current) return;
+    const activeBtn = listRef.current.querySelector<HTMLElement>("[data-selected='true']");
+    activeBtn?.scrollIntoView({ block: "nearest" });
+  }, [selectedIndex, isOpen]);
+
   // Handle keyboard navigation inside the palette
   const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (filteredItems.length === 0) return;
     if (e.key === "ArrowDown") {
       e.preventDefault();
       setSelectedIndex((prev) => (prev + 1) % filteredItems.length);
@@ -424,11 +487,14 @@ export default function CommandPalette() {
 
           {/* Modal Container */}
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Command palette"
             initial={{ opacity: 0, scale: 0.96, y: -10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: -10 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-2xl bg-surface border border-border rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] overflow-hidden flex flex-col max-h-[75vh] z-10"
+            className="relative w-full max-w-2xl bg-surface border border-foreground/20 zz-chamfer shadow-[12px_12px_0_rgba(0,0,0,0.8)] overflow-hidden flex flex-col max-h-[75vh] z-10"
             onKeyDown={handleKeyDown}
           >
             {/* Search Input Bar */}
@@ -490,19 +556,21 @@ export default function CommandPalette() {
                         return (
                           <button
                             key={item.id}
+                            type="button"
+                            data-selected={isSelected ? "true" : undefined}
                             onClick={item.action}
                             onMouseEnter={() => setSelectedIndex(globalIndex)}
-                            className={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-left transition-all duration-150 ${
+                            className={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 zz-chamfer-sm text-left transition-all duration-150 cursor-pointer ${
                               isSelected
-                                ? "bg-foreground text-background shadow-sm"
+                                ? "bg-accent text-ink shadow-sm"
                                 : "text-foreground hover:bg-foreground/5"
                             }`}
                           >
                             <div className="flex items-center gap-3 min-w-0">
                               <div
-                                className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border transition-colors ${
+                                className={`w-8 h-8 flex items-center justify-center shrink-0 border transition-colors ${
                                   isSelected
-                                    ? "bg-background text-foreground border-transparent"
+                                    ? "bg-ink text-accent border-transparent"
                                     : "bg-foreground/5 text-foreground/50 border-border"
                                 }`}
                               >
@@ -511,7 +579,7 @@ export default function CommandPalette() {
                               <div className="min-w-0">
                                 <p
                                   className={`text-sm font-semibold truncate ${
-                                    isSelected ? "text-background" : "text-foreground"
+                                    isSelected ? "text-ink" : "text-foreground"
                                   }`}
                                 >
                                   {item.title}
@@ -519,7 +587,7 @@ export default function CommandPalette() {
                                 {item.subtitle && (
                                   <p
                                     className={`text-xs truncate ${
-                                      isSelected ? "text-background/70" : "text-foreground/45"
+                                      isSelected ? "text-ink/75" : "text-foreground/45"
                                     }`}
                                   >
                                     {item.subtitle}
@@ -531,17 +599,17 @@ export default function CommandPalette() {
                             <div className="flex items-center gap-2 shrink-0">
                               {item.badge && (
                                 <span
-                                  className={`text-[10px] font-mono px-2 py-0.5 rounded-md uppercase font-semibold ${
+                                  className={`text-[10px] font-mono px-2 py-0.5 uppercase font-bold ${
                                     isSelected
-                                      ? "bg-background/20 text-background"
-                                      : "bg-foreground/5 text-foreground/40 border border-border"
+                                      ? "bg-ink/20 text-ink"
+                                      : "bg-foreground/5 text-foreground/50 border border-border"
                                   }`}
                                 >
                                   {item.badge}
                                 </span>
                               )}
                               {isSelected && (
-                                <CornerDownLeft className="w-3.5 h-3.5 text-background/60" />
+                                <CornerDownLeft className="w-3.5 h-3.5 text-ink/70" />
                               )}
                             </div>
                           </button>

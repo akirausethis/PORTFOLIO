@@ -1,13 +1,14 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink, Filter, X } from "lucide-react";
 import { SiGithub } from "@icons-pack/react-simple-icons";
 import { projectsData } from "@/data/projects";
 import DisclaimerModal from "@/components/ui/DisclaimerModal";
 import TiltCard from "@/components/ui/TiltCard";
+import { emitStudioToast } from "@/components/providers/ModeProvider";
 
 export default function Projects() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -37,7 +38,16 @@ export default function Projects() {
     if (selectedRepo) window.open(selectedRepo, "_blank");
   };
 
-  // Filter projects by selected tech if any
+  const toggleTech = (tech: string | null) => {
+    setSelectedTech(tech);
+    if (tech) {
+      emitStudioToast({
+        tag: "FILTER // PROJECTS",
+        message: `Filtered projects built with ${tech}`,
+      });
+    }
+  };
+
   const displayedProjects = useMemo(() => {
     if (!selectedTech) return projectsData;
     return projectsData.filter((p) => {
@@ -54,11 +64,18 @@ export default function Projects() {
   const hero = displayedProjects[0] || projectsData[0];
   const rest = displayedProjects.slice(1);
 
-  // Most common technologies across all projects for quick filtering
-  const featuredTechs = ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL", "Firebase"];
+  const featuredTechs = [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Node.js",
+    "PostgreSQL",
+    "Firebase",
+  ];
 
   return (
-    <section id="projects" className="py-32 w-full bg-background border-t border-border">
+    <section id="projects" className="py-28 md:py-32 w-full bg-background border-t border-border">
       <DisclaimerModal
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
@@ -66,19 +83,15 @@ export default function Projects() {
       />
 
       <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-
         {/* ── Section header ── */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
-            <span className="inline-flex items-center gap-2 text-xs tracking-[0.18em] uppercase text-foreground/50 font-semibold border border-border rounded-full px-4 py-2 mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-foreground/40 inline-block" />
-              Selected Work
-            </span>
+            <span className="zz-tag mb-6">04 // Selected Work</span>
             <h2 className="text-5xl md:text-6xl lg:text-7xl font-heading font-medium tracking-tight text-foreground leading-[1.05]">
               Featured<br />
               <span className="text-foreground/25">Projects</span>
@@ -89,34 +102,35 @@ export default function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="text-base text-foreground/50 font-light max-w-xs text-right hidden md:block"
+            className="text-base text-foreground/55 font-light max-w-xs md:text-right"
           >
-            {projectsData.length} projects — click any to read the full case study.
+            {projectsData.length} shipped case studies — click any build to inspect architecture and outcomes.
           </motion.p>
         </div>
 
-        {/* ── Technology Filter Bar (Interactive Skills Linker) ── */}
+        {/* ── Technology Filter Bar ── */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-wrap items-center gap-2 mb-12 p-3 sm:p-4 rounded-2xl border border-border bg-foreground/[0.015]"
+          transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-wrap items-center gap-2 mb-12 p-3 sm:p-4 zz-chamfer-sm border border-border bg-surface/60"
         >
-          <span className="text-xs font-mono uppercase tracking-widest text-foreground/40 mr-1.5 flex items-center gap-1.5 pl-1">
-            <Filter className="w-3.5 h-3.5" />
+          <span className="text-[11px] font-mono uppercase tracking-widest text-foreground/45 mr-1.5 flex items-center gap-1.5 pl-1">
+            <Filter className="w-3.5 h-3.5 text-accent" />
             <span>Filter Tech:</span>
           </span>
 
           <button
-            onClick={() => setSelectedTech(null)}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
+            type="button"
+            onClick={() => toggleTech(null)}
+            className={`px-3.5 py-1.5 zz-chamfer-sm text-xs font-mono uppercase tracking-wider transition-all cursor-pointer border ${
               selectedTech === null
-                ? "bg-foreground text-background font-semibold shadow-sm"
-                : "border border-border text-foreground/60 hover:text-foreground hover:border-foreground/30 bg-background"
+                ? "bg-accent text-ink border-accent font-bold shadow-[3px_3px_0_var(--accent-2)]"
+                : "border-border text-foreground/60 hover:text-foreground hover:border-foreground/40 bg-background"
             }`}
           >
-            All Projects ({projectsData.length})
+            All ({projectsData.length})
           </button>
 
           {featuredTechs.map((tech) => {
@@ -134,17 +148,18 @@ export default function Projects() {
 
             return (
               <button
+                type="button"
                 key={tech}
-                onClick={() => setSelectedTech(isSelected ? null : tech)}
-                className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 ${
+                onClick={() => toggleTech(isSelected ? null : tech)}
+                className={`px-3 py-1.5 zz-chamfer-sm text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer border ${
                   isSelected
-                    ? "bg-foreground text-background font-semibold shadow-sm"
-                    : "border border-border text-foreground/60 hover:text-foreground hover:border-foreground/30 bg-background"
+                    ? "bg-accent text-ink border-accent font-bold shadow-[3px_3px_0_var(--accent-2)]"
+                    : "border-border text-foreground/60 hover:text-foreground hover:border-foreground/40 bg-background"
                 }`}
               >
                 <span>{tech}</span>
-                <span className={`text-[10px] font-mono ${isSelected ? "text-background/70" : "text-foreground/40"}`}>
-                  {count}
+                <span className={`text-[10px] ${isSelected ? "text-ink/70" : "text-foreground/35"}`}>
+                  [{count}]
                 </span>
               </button>
             );
@@ -152,83 +167,109 @@ export default function Projects() {
 
           {selectedTech && (
             <button
-              onClick={() => setSelectedTech(null)}
-              className="ml-auto flex items-center gap-1 text-xs text-foreground/50 hover:text-foreground font-mono px-2 py-1"
+              type="button"
+              onClick={() => toggleTech(null)}
+              className="ml-auto flex items-center gap-1 text-xs text-accent hover:underline font-mono uppercase tracking-wider px-2 py-1 cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
-              <span>Reset filter</span>
+              <span>Reset</span>
             </button>
           )}
         </motion.div>
 
         {/* ── Active Filter Feedback Notice ── */}
-        {selectedTech && (
-          <div className="mb-6 flex items-center justify-between px-4 py-2 rounded-xl bg-foreground/5 border border-border text-xs font-mono text-foreground/70">
-            <span>
-              Showing {displayedProjects.length} {displayedProjects.length === 1 ? "project" : "projects"} built with <strong className="text-foreground">{selectedTech}</strong>
-            </span>
-            <button
-              onClick={() => setSelectedTech(null)}
-              className="text-foreground/40 hover:text-foreground underline"
+        <AnimatePresence>
+          {selectedTech && (
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              className="mb-8 flex items-center justify-between px-4 py-2.5 zz-chamfer-sm bg-accent/10 border border-accent/30 text-xs font-mono text-foreground/85"
             >
-              Show all
-            </button>
-          </div>
-        )}
+              <span>
+                Showing <strong className="text-accent">{displayedProjects.length}</strong>{" "}
+                {displayedProjects.length === 1 ? "project" : "projects"} built with{" "}
+                <strong className="text-accent">{selectedTech}</strong>
+              </span>
+              <button
+                type="button"
+                onClick={() => toggleTech(null)}
+                className="text-foreground/60 hover:text-accent underline uppercase tracking-wider cursor-pointer"
+              >
+                Show all
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* ── HERO card (first project, full-width) ── */}
         <motion.div
           key={hero.slug}
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 32 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="group mb-12"
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="group mb-14"
         >
           <div>
-          <Link href={`/work/${hero.slug}`} className="block">
-            <TiltCard>
-              <div className="relative w-full overflow-hidden rounded-3xl border border-border bg-foreground/5" style={{ aspectRatio: "16/7" }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={hero.images[0] || "/placeholder.jpg"}
-                  alt={hero.title}
-                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
-                  onError={(e) => {
-                  (e.target as HTMLImageElement).src =
-                    `data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' viewBox='0 0 800 400'%3E%3Crect fill='%23f5f5f5' width='800' height='400'/%3E%3C/svg%3E`;
-                }}
-              />
-              {/* Hover overlay */}
-              <div className="absolute inset-0 bg-background/60 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center">
-                <span className="flex items-center gap-2 text-sm font-medium tracking-widest uppercase border border-foreground text-foreground px-6 py-3 rounded-full bg-background/80">
-                  View Case Study <ArrowUpRight className="w-4 h-4" />
-                </span>
-              </div>
-              {/* Index badge */}
-              <div className="absolute top-6 left-6 w-10 h-10 rounded-full bg-background/90 border border-border flex items-center justify-center text-xs font-mono text-foreground/60">
-                01
-              </div>
-            </div>
-          </TiltCard>
-          </Link>
+            <Link href={`/work/${hero.slug}`} className="block" data-cursor="CASE STUDY">
+              <TiltCard>
+                <div
+                  className="relative w-full overflow-hidden zz-chamfer border border-foreground/15 bg-surface shadow-[8px_8px_0_rgba(0,0,0,0.45)] group-hover:border-accent/60 transition-colors duration-300"
+                  style={{ aspectRatio: "16/8" }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={hero.images[0] || "/placeholder.jpg"}
+                    alt={hero.title}
+                    className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src =
+                        `data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' viewBox='0 0 800 400'%3E%3Crect fill='%23131315' width='800' height='400'/%3E%3C/svg%3E`;
+                    }}
+                  />
+                  {/* Hover & focus overlay */}
+                  <div className="zz-hover-reveal absolute inset-0 bg-ink/55 backdrop-blur-[2px] flex items-center justify-center">
+                    <span className="zz-btn px-7 py-3 text-sm font-heading">
+                      <span>View Case Study</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </span>
+                  </div>
+                  {/* Top-left file stamp */}
+                  <div className="absolute top-4 left-4 sm:top-6 sm:left-6 flex items-center gap-2 z-10">
+                    <span className="zz-tag">FILE // 01</span>
+                    {hero.links.demo && (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-ink/85 border border-foreground/20 text-[10px] font-mono uppercase tracking-wider text-foreground">
+                        <span className="w-1.5 h-1.5 rounded-full bg-accent zz-blink" />
+                        LIVE
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </TiltCard>
+            </Link>
 
             <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mt-7">
               <Link href={`/work/${hero.slug}`} className="block flex-1">
-                <p className="text-xs font-mono tracking-widest text-foreground/40 uppercase mb-2">{hero.category} · {hero.year}</p>
-                <h3 className="text-4xl md:text-5xl font-heading font-bold text-foreground tracking-tight group-hover:text-foreground/70 transition-colors">
+                <p className="text-xs font-mono tracking-[0.18em] text-accent/70 uppercase mb-2">
+                  {hero.category} · {hero.year} · {hero.role}
+                </p>
+                <h3 className="text-4xl md:text-5xl font-heading font-bold text-foreground tracking-tight group-hover:text-accent transition-colors">
                   {hero.title}
                 </h3>
-                <p className="text-foreground/60 font-light text-lg mt-3 max-w-2xl">{hero.shortDescription}</p>
+                <p className="text-foreground/65 font-light text-base sm:text-lg mt-3 max-w-2xl leading-relaxed">
+                  {hero.shortDescription}
+                </p>
               </Link>
-              <div className="flex items-center gap-3 md:pt-8 shrink-0">
+              <div className="flex items-center gap-2.5 md:pt-7 shrink-0">
                 {hero.links.demo && (
                   <a
                     href={hero.links.demo}
                     target="_blank"
                     rel="noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-foreground text-background text-xs font-semibold hover:bg-foreground/85 transition-all shadow-sm relative z-10"
+                    data-cursor="LIVE DEMO"
+                    className="zz-btn font-heading text-xs px-5 py-2.5 relative z-10"
                   >
                     <span>Live Demo</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -236,9 +277,12 @@ export default function Projects() {
                 )}
                 {hero.links.github && (
                   <button
+                    type="button"
                     onClick={(e) => handleSourceCodeClick(e, hero.links.github as string)}
-                    className="p-3 border border-border rounded-full hover:bg-foreground hover:text-background transition-colors relative z-10"
+                    data-cursor="SOURCE"
+                    className="p-3 zz-chamfer-sm border border-foreground/20 bg-surface hover:bg-accent hover:text-ink hover:border-accent transition-colors relative z-10 cursor-pointer"
                     title="View Source Code"
+                    aria-label={`View ${hero.title} source code`}
                   >
                     <SiGithub className="w-4 h-4" />
                   </button>
@@ -247,19 +291,20 @@ export default function Projects() {
             </div>
 
             {/* Tech tags */}
-            <div className="flex flex-wrap gap-2 mt-4 relative z-10">
+            <div className="flex flex-wrap gap-2 mt-5 relative z-10">
               {[...(hero.technologies.frontend ?? []), ...(hero.technologies.backend ?? [])].map((t) => (
                 <button
+                  type="button"
                   key={t}
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
-                    setSelectedTech(selectedTech?.toLowerCase() === t.toLowerCase() ? null : t);
+                    toggleTech(selectedTech?.toLowerCase() === t.toLowerCase() ? null : t);
                   }}
-                  className={`text-xs px-3 py-1.5 rounded-full border transition-all ${
+                  className={`text-[11px] font-mono uppercase tracking-wider px-3 py-1 border transition-all cursor-pointer ${
                     selectedTech?.toLowerCase() === t.toLowerCase()
-                      ? "bg-foreground text-background border-foreground font-semibold"
-                      : "border-border text-foreground/55 font-medium hover:border-foreground/40 hover:text-foreground hover:bg-foreground/5"
+                      ? "bg-accent text-ink border-accent font-bold"
+                      : "border-border text-foreground/60 hover:border-accent/60 hover:text-accent bg-surface/60"
                   }`}
                   title={`Filter projects by ${t}`}
                 >
@@ -271,57 +316,70 @@ export default function Projects() {
         </motion.div>
 
         {/* ── Divider ── */}
-        <div className="border-t border-border mb-12" />
+        {rest.length > 0 && <div className="border-t border-border mb-14" />}
 
         {/* ── Grid: remaining projects ── */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-16">
           {rest.map((project, i) => {
-            const index = i + 1; // visual index (02–05)
+            const index = i + 1;
             return (
               <motion.div
                 key={project.slug}
-                initial={{ opacity: 0, y: 40 }}
+                initial={{ opacity: 0, y: 36 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.7, delay: (i % 2) * 0.12, ease: [0.16, 1, 0.3, 1] }}
-                className={`group flex flex-col ${i % 2 !== 0 ? "md:mt-20" : ""}`}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.65, delay: (i % 2) * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                className={`group flex flex-col ${i % 2 !== 0 ? "md:mt-16" : ""}`}
               >
                 <div>
-                  {/* Image */}
-                  <Link href={`/work/${project.slug}`} className="block">
-                  <TiltCard>
-                    <div className="relative w-full overflow-hidden rounded-2xl border border-border bg-foreground/5 mb-6" style={{ aspectRatio: "4/3" }}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={project.images[0] || "/placeholder.jpg"}
-                        alt={project.title}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src =
-                            `data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' viewBox='0 0 800 600'%3E%3Crect fill='%23f5f5f5' width='800' height='600'/%3E%3C/svg%3E`;
-                        }}
-                      />
-                      <div className="absolute inset-0 bg-background/50 opacity-0 group-hover:opacity-100 transition-all duration-400 flex items-center justify-center">
-                        <span className="flex items-center gap-2 text-xs font-medium tracking-widest uppercase border border-foreground text-foreground px-5 py-2.5 rounded-full bg-background/80">
-                          Case Study <ArrowUpRight className="w-3.5 h-3.5" />
-                        </span>
+                  <Link href={`/work/${project.slug}`} className="block" data-cursor="CASE STUDY">
+                    <TiltCard>
+                      <div
+                        className="relative w-full overflow-hidden zz-chamfer border border-foreground/15 bg-surface mb-6 shadow-[6px_6px_0_rgba(0,0,0,0.4)] group-hover:border-accent/60 transition-colors duration-300"
+                        style={{ aspectRatio: "4/3" }}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={project.images[0] || "/placeholder.jpg"}
+                          alt={project.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          onError={(e) => {
+                            (e.target as HTMLImageElement).src =
+                              `data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' viewBox='0 0 800 600'%3E%3Crect fill='%23131315' width='800' height='600'/%3E%3C/svg%3E`;
+                          }}
+                        />
+                        <div className="zz-hover-reveal absolute inset-0 bg-ink/55 backdrop-blur-[2px] flex items-center justify-center">
+                          <span className="zz-btn px-5 py-2.5 text-xs font-heading">
+                            <span>Case Study</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </span>
+                        </div>
+                        <div className="absolute top-4 left-4 flex items-center gap-2 z-10">
+                          <span className="zz-tag">{String(index + 1).padStart(2, "0")}</span>
+                          {project.links.demo && (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-ink/85 border border-foreground/20 text-[9px] font-mono uppercase tracking-wider text-foreground">
+                              <span className="w-1.5 h-1.5 rounded-full bg-accent zz-blink" />
+                              LIVE
+                            </span>
+                          )}
+                        </div>
                       </div>
-                      {/* Index badge */}
-                      <div className="absolute top-4 left-4 w-9 h-9 rounded-full bg-background/90 border border-border flex items-center justify-center text-xs font-mono text-foreground/50">
-                        {String(index + 1).padStart(2, "0")}
-                      </div>
-                    </div>
-                  </TiltCard>
+                    </TiltCard>
                   </Link>
 
                   {/* Meta row */}
                   <div className="flex items-start justify-between gap-4">
                     <Link href={`/work/${project.slug}`} className="block flex-1 min-w-0">
-                      <p className="text-xs font-mono tracking-widest text-foreground/40 uppercase mb-1.5">{project.category} · {project.year}</p>
-                      <h3 className="text-2xl md:text-3xl font-heading font-bold text-foreground tracking-tight group-hover:text-foreground/65 transition-colors">
+                      <p className="text-[11px] font-mono tracking-[0.18em] text-foreground/45 uppercase mb-1.5">
+                        {project.category} · {project.year}
+                      </p>
+                      <h3 className="text-2xl md:text-3xl font-heading font-bold text-foreground tracking-tight group-hover:text-accent transition-colors">
                         {project.title}
                       </h3>
-                      <p className="text-foreground/55 font-light text-sm mt-2 leading-relaxed">{project.shortDescription}</p>
+                      <p className="text-foreground/60 font-light text-sm mt-2 leading-relaxed">
+                        {project.shortDescription}
+                      </p>
                     </Link>
                     <div className="flex items-center gap-2 shrink-0">
                       {project.links.demo && (
@@ -330,7 +388,8 @@ export default function Projects() {
                           target="_blank"
                           rel="noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-foreground text-background text-xs font-medium hover:bg-foreground/85 transition-all relative z-10"
+                          data-cursor="LIVE DEMO"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 zz-chamfer-sm bg-accent text-ink text-xs font-mono font-bold uppercase hover:brightness-110 transition-all relative z-10"
                           title="View Live Demo"
                         >
                           <span>Demo</span>
@@ -339,9 +398,12 @@ export default function Projects() {
                       )}
                       {project.links.github && (
                         <button
+                          type="button"
                           onClick={(e) => handleSourceCodeClick(e, project.links.github as string)}
-                          className="p-2.5 border border-border rounded-full hover:bg-foreground hover:text-background transition-colors relative z-10"
+                          data-cursor="SOURCE"
+                          className="p-2.5 zz-chamfer-sm border border-border hover:bg-accent hover:text-ink hover:border-accent transition-colors relative z-10 cursor-pointer"
                           title="View Source Code"
+                          aria-label={`View ${project.title} source code`}
                         >
                           <SiGithub className="w-3.5 h-3.5" />
                         </button>
@@ -349,20 +411,21 @@ export default function Projects() {
                     </div>
                   </div>
 
-                  {/* Tech tags (interactive filter trigger) */}
+                  {/* Tech tags */}
                   <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-border/60">
                     {[...(project.technologies.frontend ?? []), ...(project.technologies.backend ?? [])].map((t) => (
                       <button
+                        type="button"
                         key={t}
                         onClick={(e) => {
                           e.preventDefault();
                           e.stopPropagation();
-                          setSelectedTech(selectedTech?.toLowerCase() === t.toLowerCase() ? null : t);
+                          toggleTech(selectedTech?.toLowerCase() === t.toLowerCase() ? null : t);
                         }}
-                        className={`text-[11px] px-2.5 py-1 rounded-full border transition-all ${
+                        className={`text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 border transition-all cursor-pointer ${
                           selectedTech?.toLowerCase() === t.toLowerCase()
-                            ? "bg-foreground text-background border-foreground font-semibold"
-                            : "border-border text-foreground/50 font-medium hover:border-foreground/40 hover:text-foreground hover:bg-foreground/5"
+                            ? "bg-accent text-ink border-accent font-bold"
+                            : "border-border text-foreground/55 hover:border-accent/60 hover:text-accent bg-surface/50"
                         }`}
                         title={`Filter projects by ${t}`}
                       >
@@ -375,7 +438,6 @@ export default function Projects() {
             );
           })}
         </div>
-
       </div>
     </section>
   );

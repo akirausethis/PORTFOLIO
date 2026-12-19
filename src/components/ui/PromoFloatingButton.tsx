@@ -8,39 +8,39 @@ import { motion } from "framer-motion";
 export default function PromoFloatingButton() {
   const pathname = usePathname();
 
-  // Do not render on /promo page itself
   if (pathname === "/promo") {
     return null;
   }
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.8, y: 10 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
+      initial={{ opacity: 0, x: -16, y: 8 }}
+      animate={{ opacity: 1, x: 0, y: 0 }}
       transition={{ duration: 0.4, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed bottom-6 left-6 z-50 group flex items-center"
+      className="fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-[75] flex items-center"
     >
       <Link
         href="/promo"
-        className="group relative flex items-center gap-2.5 pl-3.5 pr-4 py-2.5 rounded-full bg-foreground text-background shadow-[0_10px_30px_rgba(0,0,0,0.18)] hover:scale-105 active:scale-95 transition-all duration-300 border border-foreground/10"
+        data-cursor="PLAY 30S REEL"
+        className="group relative flex items-center h-11 px-2.5 zz-chamfer-sm bg-surface/95 backdrop-blur-xl text-foreground border border-foreground/20 hover:border-accent shadow-[4px_4px_0_rgba(0,0,0,0.75)] hover:shadow-[4px_4px_0_var(--accent-2)] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-250"
         title="Watch 30s Promo Motion Reel"
         aria-label="Watch 30s Promo Video"
       >
-        {/* Pulsing ring indicator */}
-        <span className="relative flex h-5 w-5 items-center justify-center">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-neutral-300 opacity-60" />
-          <span className="relative inline-flex rounded-full h-4 w-4 bg-background text-foreground items-center justify-center">
-            <Play className="w-2 h-2 fill-foreground ml-0.5" />
-          </span>
+        <span className="relative flex h-6 w-6 items-center justify-center bg-accent text-ink shrink-0">
+          <Play className="w-2.5 h-2.5 fill-ink ml-0.5" />
+          <span
+            aria-hidden="true"
+            className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 bg-foreground zz-blink"
+          />
         </span>
 
-        {/* Text Label */}
-        <div className="flex flex-col text-left">
-          <span className="text-[11px] font-heading font-bold leading-none tracking-tight">
+        {/* Smoothly expands on hover/focus so it never blocks Hero or Footer text at rest */}
+        <div className="flex flex-col text-left overflow-hidden max-w-0 opacity-0 group-hover:max-w-[110px] group-hover:opacity-100 group-hover:pl-2.5 group-hover:pr-1 group-focus-visible:max-w-[110px] group-focus-visible:opacity-100 group-focus-visible:pl-2.5 group-focus-visible:pr-1 transition-all duration-300 ease-out whitespace-nowrap">
+          <span className="text-xs font-heading font-black italic uppercase leading-none tracking-wider text-foreground group-hover:text-accent transition-colors">
             Promo Reel
           </span>
-          <span className="text-[9px] font-mono text-background/60 tracking-wider uppercase leading-none mt-0.5">
-            30s Video
+          <span className="text-[9px] font-mono text-foreground/55 tracking-[0.16em] uppercase leading-none mt-0.5">
+            30s Cut
           </span>
         </div>
       </Link>

@@ -14,10 +14,12 @@ import {
   Film,
   Mail,
   Palette,
+  Pause,
+  Play,
 } from "lucide-react";
 import { SiGithub, SiNextdotjs, SiReact, SiTypescript } from "@icons-pack/react-simple-icons";
 import Magnetic from "@/components/ui/Magnetic";
-import { useMode } from "@/components/providers/ModeProvider";
+import { emitStudioToast, useMode } from "@/components/providers/ModeProvider";
 
 const codeStack = [
   "Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4",
@@ -42,6 +44,7 @@ export default function Hero() {
   const { mode, setMode } = useMode();
   const [copied, setCopied] = useState(false);
   const [surabayaTime, setSurabayaTime] = useState<string>("");
+  const [tapePaused, setTapePaused] = useState(false);
 
   // Live Surabaya clock
   useEffect(() => {
@@ -81,6 +84,10 @@ export default function Hero() {
   const copyEmail = () => {
     navigator.clipboard.writeText("akirabusinessinq@gmail.com");
     setCopied(true);
+    emitStudioToast({
+      tag: "COPIED // EMAIL",
+      message: "akirabusinessinq@gmail.com copied to clipboard",
+    });
     setTimeout(() => setCopied(false), 2400);
   };
 
@@ -157,13 +164,15 @@ export default function Hero() {
             ] as const).map(({ key, label, Icon }) => (
               <button
                 key={key}
+                type="button"
+                aria-pressed={mode === key}
                 onClick={() => setMode(key)}
-                className={`relative flex items-center justify-center gap-2 w-[140px] sm:w-[160px] py-1.5 text-[11px] font-heading font-extrabold uppercase tracking-wider transition-colors duration-300 ${
-                  mode === key ? "text-ink" : "text-foreground/55 hover:text-foreground"
+                className={`relative flex items-center justify-center gap-2 w-[140px] sm:w-[160px] py-1.5 text-[11px] font-heading font-extrabold uppercase tracking-wider transition-colors duration-150 cursor-pointer ${
+                  mode === key ? "!text-ink" : "text-foreground/60 hover:text-foreground"
                 }`}
               >
                 {mode === key && (
-                  <motion.div layoutId="hero-mode-pill" className="absolute inset-0 bg-accent" transition={{ type: "spring", stiffness: 420, damping: 32 }} />
+                  <motion.div layoutId="hero-mode-pill" className="absolute inset-0 bg-accent" transition={{ type: "spring", stiffness: 550, damping: 38 }} />
                 )}
                 <span className="relative z-10 skew-x-12 flex items-center gap-2">
                   <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -275,6 +284,7 @@ export default function Hero() {
                 <span className="zz-btn-shadow w-full sm:w-auto">
                 <a
                   href={mode === "code" ? "#projects" : "/creative"}
+                  data-cursor={mode === "code" ? "VIEW WORK" : "OPEN STUDIO"}
                   className="zz-btn group text-[15px] sm:text-[17px] font-heading px-9 py-4 w-full sm:w-auto"
                 >
                   <span>{mode === "code" ? "Explore Engineering" : "Watch Creative Reel"}</span>
@@ -288,6 +298,16 @@ export default function Hero() {
                   href={mode === "code" ? "/CV-Developer.pdf" : "/CV-Video-Editor.pdf"}
                   target="_blank"
                   download={mode === "code" ? "Kelvin_Marcello_Developer_CV.pdf" : "Kelvin_Marcello_Editor_CV.pdf"}
+                  onClick={() =>
+                    emitStudioToast({
+                      tag: mode === "code" ? "CV // DEV" : "CV // EDITOR",
+                      message:
+                        mode === "code"
+                          ? "Downloading Full-Stack Developer CV (PDF)"
+                          : "Downloading Video Editor & Motion GFX CV (PDF)",
+                    })
+                  }
+                  data-cursor={mode === "code" ? "DEV CV" : "EDITOR CV"}
                   title={mode === "code" ? "Download Kelvin Marcello - Full-Stack Developer CV (PDF)" : "Download Kelvin Marcello - Video Editor & Motion Graphics CV (PDF)"}
                   className="zz-btn-ghost zz-chamfer-sm group text-[12px] font-mono px-5 py-3.5 text-foreground"
                 >
@@ -299,14 +319,16 @@ export default function Hero() {
                 </a>
 
                 <button
+                  type="button"
                   onClick={copyEmail}
-                  className="zz-btn-ghost zz-chamfer-sm text-[12px] font-mono px-5 py-3.5 text-foreground/80"
+                  data-cursor="COPY EMAIL"
+                  className="zz-btn-ghost zz-chamfer-sm text-[12px] font-mono px-5 py-3.5 text-foreground/80 cursor-pointer"
                   title="Copy email to clipboard"
                 >
                   {copied ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-neutral-300" />
-                      <span className="text-neutral-300">Copied!</span>
+                      <Check className="w-3.5 h-3.5 text-accent" />
+                      <span className="text-accent">Copied!</span>
                     </>
                   ) : (
                     <>
@@ -487,12 +509,24 @@ export default function Hero() {
       <motion.div style={{ opacity: fadeOut }} className="relative z-10 mt-10 -mx-[5%] w-[110%] -rotate-[1.5deg]">
         <div className="h-2 zz-hazard" />
         <div className="flex items-stretch bg-accent text-ink overflow-hidden transition-colors duration-500">
-          <div className="shrink-0 flex items-center gap-2 bg-ink text-accent pl-[6%] pr-5 py-3 font-mono text-[11px] font-bold tracking-[0.25em] uppercase">
+          <div className="shrink-0 flex items-center gap-2.5 bg-ink text-accent pl-[6%] pr-4 py-3 font-mono text-[11px] font-bold tracking-[0.25em] uppercase">
             <span className="w-2 h-2 bg-accent zz-blink" />
-            {mode === "code" ? "Tech Radar" : "Creative Arsenal"}
+            <span>{mode === "code" ? "Tech Radar" : "Creative Arsenal"}</span>
+            <button
+              type="button"
+              onClick={() => setTapePaused((p) => !p)}
+              aria-label={tapePaused ? "Play skill ticker" : "Pause skill ticker"}
+              title={tapePaused ? "Resume marquee" : "Pause marquee"}
+              className="ml-1 p-1 border border-accent/30 hover:bg-accent hover:text-ink transition-colors cursor-pointer"
+            >
+              {tapePaused ? <Play className="w-3 h-3 fill-current" /> : <Pause className="w-3 h-3" />}
+            </button>
           </div>
           <div className="flex-1 overflow-hidden group">
-            <div className="flex animate-tape whitespace-nowrap py-3 group-hover:[animation-play-state:paused]">
+            <div
+              className="flex animate-tape whitespace-nowrap py-3 group-hover:[animation-play-state:paused]"
+              style={tapePaused ? { animationPlayState: "paused" } : undefined}
+            >
               {[...activeMarquee, ...activeMarquee].map((item, idx) => (
                 <span key={idx} className="inline-flex items-center gap-5 mx-5 font-heading font-black italic uppercase text-lg sm:text-xl tracking-wide">
                   {item}

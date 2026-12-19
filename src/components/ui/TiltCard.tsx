@@ -11,29 +11,27 @@ interface TiltCardProps {
 export default function TiltCard({ children, className }: TiltCardProps) {
   const ref = useRef<HTMLDivElement>(null);
 
-  const x = useSpring(0, { stiffness: 400, damping: 30 });
-  const y = useSpring(0, { stiffness: 400, damping: 30 });
+  const x = useSpring(0, { stiffness: 380, damping: 28 });
+  const y = useSpring(0, { stiffness: 380, damping: 28 });
 
-  const rotateX = useTransform(y, [-0.5, 0.5], ["5deg", "-5deg"]);
-  const rotateY = useTransform(x, [-0.5, 0.5], ["-5deg", "5deg"]);
+  const rotateX = useTransform(y, [-0.5, 0.5], ["4.5deg", "-4.5deg"]);
+  const rotateY = useTransform(x, [-0.5, 0.5], ["-4.5deg", "4.5deg"]);
 
   const [isHovered, setIsHovered] = useState(false);
 
   const handleMouseMove = useCallback(
     (e: React.MouseEvent) => {
-      if (!ref.current) return;
-      const rect = ref.current.getBoundingClientRect();
-      const width = rect.width;
-      const height = rect.height;
-      
+      const el = ref.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
       const mouseX = e.clientX - rect.left;
       const mouseY = e.clientY - rect.top;
 
-      const xPct = mouseX / width - 0.5;
-      const yPct = mouseY / height - 0.5;
+      x.set(mouseX / rect.width - 0.5);
+      y.set(mouseY / rect.height - 0.5);
 
-      x.set(xPct);
-      y.set(yPct);
+      el.style.setProperty("--sheen-x", `${(mouseX / rect.width) * 100}%`);
+      el.style.setProperty("--sheen-y", `${(mouseY / rect.height) * 100}%`);
     },
     [x, y]
   );
@@ -53,12 +51,22 @@ export default function TiltCard({ children, className }: TiltCardProps) {
       style={{
         rotateX: isHovered ? rotateX : 0,
         rotateY: isHovered ? rotateY : 0,
-        perspective: 1000,
+        perspective: 1100,
         transformStyle: "preserve-3d",
       }}
-      className={className}
+      className={`relative group/tilt ${className ?? ""}`}
     >
       {children}
+      {/* Subtle pointer-tracked studio specular sheen */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-20 rounded-[inherit] transition-opacity duration-300"
+        style={{
+          opacity: isHovered ? 1 : 0,
+          background:
+            "radial-gradient(360px circle at var(--sheen-x, 50%) var(--sheen-y, 50%), rgba(var(--accent-rgb, 244, 244, 239), 0.14), transparent 65%)",
+        }}
+      />
     </motion.div>
   );
 }
