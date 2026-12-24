@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Barlow_Condensed } from "next/font/google";
+import {
+  Plus_Jakarta_Sans,
+  Bricolage_Grotesque,
+  Instrument_Serif,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/components/providers/LenisProvider";
 import { ModeProvider } from "@/components/providers/ModeProvider";
@@ -25,16 +30,32 @@ export const viewport: Viewport = {
 // Blocking FOUC-prevention script: applies saved color-scheme & signal accent before first paint
 const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("color-scheme");var m=document.querySelector('meta[name="color-scheme"]');if(s==="light"||s==="dark"){document.documentElement.dataset.theme=s;if(m)m.content=s;}else{delete document.documentElement.dataset.theme;if(m)m.content="light dark";}var a=localStorage.getItem("vin_accent");if(a==="mono"||a==="volt"||a==="crimson"||a==="cyan"){document.documentElement.dataset.accent=a;}}catch(e){}})();`;
 
-const inter = Inter({
+const sans = Plus_Jakarta_Sans({
   variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const display = Barlow_Condensed({
+const display = Bricolage_Grotesque({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800", "900"],
+  weight: ["500", "600", "700", "800"],
+  display: "swap",
+});
+
+const serif = Instrument_Serif({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: "400",
   style: ["normal", "italic"],
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  variable: "--font-mono-code",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -92,11 +113,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${display.variable} antialiased scroll-smooth`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${sans.variable} ${display.variable} ${serif.variable} ${mono.variable} antialiased scroll-smooth`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="theme-zone min-h-screen flex flex-col overflow-x-hidden">
+      <body className="theme-zone min-h-screen flex flex-col overflow-x-clip">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[300] zz-btn px-4 py-2 text-xs font-mono"

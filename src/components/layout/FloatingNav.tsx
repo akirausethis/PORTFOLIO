@@ -43,7 +43,12 @@ export default function FloatingNav() {
     if (pathname === "/promo") return;
 
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      const y = Math.max(
+        window.scrollY,
+        document.documentElement.scrollTop,
+        document.body.scrollTop
+      );
+      setIsScrolled(y > 40);
       if (pathname !== "/") return;
 
       const sections = navItems
@@ -60,8 +65,12 @@ export default function FloatingNav() {
       setScrollSection(current);
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
+    document.addEventListener("scroll", handleScroll, { passive: true, capture: true });
     handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      document.removeEventListener("scroll", handleScroll, true);
+    };
   }, [pathname]);
 
   // Lock page & Lenis scroll while mobile drawer is open, and dismiss on Escape
@@ -110,7 +119,7 @@ export default function FloatingNav() {
           <Link
             href="/#home"
             className={clsx(
-              "font-heading font-black italic uppercase tracking-tight shrink-0 relative z-50 group flex items-center gap-2 sm:gap-2.5 min-w-0",
+              "font-heading font-extrabold tracking-tight shrink-0 relative z-50 group flex items-center gap-2 sm:gap-2.5 min-w-0",
               isScrolled && !isMobileMenuOpen ? "text-lg sm:text-xl pl-1 sm:pl-2" : "text-xl sm:text-2xl"
             )}
           >
@@ -124,7 +133,7 @@ export default function FloatingNav() {
               )}
             />
             <span className="truncate">
-              <span className="text-accent group-hover:opacity-80 transition-opacity duration-200">vin</span>
+              <span className="text-foreground group-hover:opacity-80 transition-opacity duration-200">vin</span>
               <span
                 className={clsx(
                   "text-foreground/45 group-hover:text-foreground transition-colors duration-200",
@@ -133,7 +142,7 @@ export default function FloatingNav() {
               >
                 workspace
               </span>
-              <span className="text-accent">.</span>
+              <span style={{ color: "var(--hero-pop)" }}>.</span>
             </span>
           </Link>
 
@@ -141,8 +150,8 @@ export default function FloatingNav() {
           <nav
             aria-label="Primary"
             className={clsx(
-              "hidden lg:flex items-center gap-1 transition-all duration-500",
-              !isScrolled && "px-3 py-1.5 zz-chamfer-sm border border-foreground/12 bg-surface/80 backdrop-blur-md"
+              "hidden lg:flex items-center gap-1 transition-all duration-300",
+              !isScrolled && "px-2 py-1.5 rounded-full border border-foreground/12 bg-surface/80 backdrop-blur-md"
             )}
           >
             {navItems.map((item) => {
@@ -153,15 +162,15 @@ export default function FloatingNav() {
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
                   className={clsx(
-                    "relative isolate px-4 py-1.5 font-heading italic uppercase text-[15px] font-bold tracking-wider transition-colors duration-150",
-                    isActive ? "!text-ink" : "text-foreground/65 hover:text-accent"
+                    "relative isolate px-4 py-1.5 rounded-full text-[13.5px] font-semibold tracking-tight transition-colors duration-150",
+                    isActive ? "!text-ink" : "text-foreground/65 hover:text-foreground"
                   )}
                 >
                   <span className="relative z-10">{item.name}</span>
                   {isActive && (
                     <motion.div
                       layoutId="nav-pill"
-                      className="absolute inset-0 z-0 bg-accent -skew-x-12"
+                      className="absolute inset-0 z-0 rounded-full bg-accent"
                       transition={{ type: "spring", stiffness: 500, damping: 35 }}
                     />
                   )}
@@ -201,7 +210,7 @@ export default function FloatingNav() {
               onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
               data-cursor="SEARCH"
               className={clsx(
-                "group flex items-center gap-2 border border-foreground/15 zz-chamfer-sm font-mono text-foreground/55 hover:text-foreground hover:border-accent/60 hover:bg-foreground/5 transition-all duration-300 cursor-pointer",
+                "group flex items-center gap-2 border border-foreground/15 bg-surface/85 backdrop-blur-md zz-chamfer-sm font-mono text-foreground/65 hover:text-foreground hover:border-accent/60 hover:bg-surface transition-all duration-200 cursor-pointer",
                 isScrolled && !isMobileMenuOpen ? "px-2.5 py-1.5 text-xs" : "px-3.5 py-2 text-xs"
               )}
               title="Open Command Palette (Cmd + K)"
@@ -216,8 +225,8 @@ export default function FloatingNav() {
               href="/#contact"
               data-cursor="CONTACT"
               className={clsx(
-                "zz-btn group font-heading",
-                isScrolled && !isMobileMenuOpen ? "px-5 py-1.5 text-[14px]" : "px-6 py-2.5 text-[15px]"
+                "group inline-flex items-center gap-1.5 rounded-full bg-accent text-ink font-semibold tracking-tight hover:opacity-90 transition-all duration-200",
+                isScrolled && !isMobileMenuOpen ? "px-4 py-1.5 text-[13px]" : "px-5 py-2 text-[13.5px]"
               )}
             >
               <span>Let&apos;s Talk</span>

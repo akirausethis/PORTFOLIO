@@ -41,16 +41,16 @@ export default function StudioToast() {
     <div
       aria-live="polite"
       aria-atomic="true"
-      className="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-[260] pointer-events-none px-4 w-full max-w-md flex justify-center"
+      className="fixed top-[72px] sm:top-[84px] right-4 sm:right-8 z-[260] pointer-events-none max-w-[calc(100vw-2rem)] sm:max-w-sm flex justify-end"
     >
       <AnimatePresence mode="wait">
         {toast && (
           <motion.div
             key={toast.id}
             role="status"
-            initial={{ opacity: 0, y: 18, scale: 0.96 }}
+            initial={{ opacity: 0, y: -12, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.97 }}
+            exit={{ opacity: 0, y: -8, scale: 0.97 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             className="pointer-events-auto relative overflow-hidden zz-chamfer-sm bg-surface/95 backdrop-blur-xl border border-foreground/20 zz-shadow-hard pl-3.5 pr-2.5 py-2.5 flex items-center gap-3 max-w-full"
           >
