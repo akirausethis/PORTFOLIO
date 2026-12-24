@@ -62,7 +62,15 @@ export default function StudioCursor() {
 
     const onLeave = () => setVisible(false);
     const onDown = () => setPressed(true);
-    const onUp = () => setPressed(false);
+    const onUp = (e: PointerEvent) => {
+      setPressed(false);
+      // Re-read data-cursor after click handlers update React state (e.g. mode flip button)
+      requestAnimationFrame(() => {
+        const el = document.elementFromPoint(e.clientX, e.clientY) as HTMLElement | null;
+        const tagged = el?.closest<HTMLElement>("[data-cursor]");
+        setCursorLabel(tagged?.dataset.cursor || null);
+      });
+    };
     const onScroll = () => {
       setCursorLabel(null);
       setIsInteractive(false);

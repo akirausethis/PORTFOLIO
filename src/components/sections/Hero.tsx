@@ -5,6 +5,7 @@ import {
   useMotionValue,
   useSpring,
   useTransform,
+  useReducedMotion,
   AnimatePresence,
 } from "framer-motion";
 import { useRef, useState, useEffect, useCallback } from "react";
@@ -28,6 +29,7 @@ import { projectsData } from "@/data/projects";
 import { emitStudioToast, useMode } from "@/components/providers/ModeProvider";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
+const IMPACT_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315] as const;
 
 type ShowcaseDrop = {
   id: string;
@@ -94,10 +96,26 @@ const CREATIVE_CAPABILITIES = [
 export default function Hero() {
   const containerRef = useRef<HTMLElement>(null);
   const router = useRouter();
+  const prefersReducedMotion = useReducedMotion();
   const { mode, setMode, toggleMode } = useMode();
   const [copied, setCopied] = useState(false);
   const [surabayaTime, setSurabayaTime] = useState<string>("");
   const [dropIndex, setDropIndex] = useState(0);
+
+  // Track every persona flip synchronously during render (no useEffect setState!)
+  const [prevMode, setPrevMode] = useState(mode);
+  const [flipCount, setFlipCount] = useState(0);
+  if (mode !== prevMode) {
+    setPrevMode(mode);
+    setFlipCount((c) => c + 1);
+    setDropIndex(0);
+  }
+
+  // Forward 180deg spin parity: even turns = facing LEFT (Dev), odd turns = facing RIGHT (Editor)
+  const spinTurns =
+    flipCount % 2 === (mode === "creative" ? 1 : 0) ? flipCount : flipCount + 1;
+  const targetRotateY = prefersReducedMotion ? (mode === "creative" ? 180 : 0) : spinTurns * 180;
+  const isMirrored = spinTurns % 2 === 1;
 
   const drops = mode === "code" ? CODE_DROPS : CREATIVE_DROPS;
   const activeDrop = drops[dropIndex % drops.length];
@@ -129,12 +147,10 @@ export default function Hero() {
   const backTypeY = useTransform(smoothY, [-0.5, 0.5], [9, -9]);
   const portalX = useTransform(smoothX, [-0.5, 0.5], [-7, 7]);
   const portalY = useTransform(smoothY, [-0.5, 0.5], [-5, 5]);
-  const portraitX = useTransform(smoothX, [-0.5, 0.5], [-13, 13]);
-  const portraitY = useTransform(smoothY, [-0.5, 0.5], [-8, 8]);
   const frontSerifX = useTransform(smoothX, [-0.5, 0.5], [-20, 20]);
   const frontSerifY = useTransform(smoothY, [-0.5, 0.5], [-9, 9]);
-  const portalRotateY = useTransform(smoothX, [-0.5, 0.5], [-5, 5]);
-  const portalRotateX = useTransform(smoothY, [-0.5, 0.5], [4, -4]);
+  const stageTiltY = useTransform(smoothX, [-0.5, 0.5], [-6, 6]);
+  const stageTiltX = useTransform(smoothY, [-0.5, 0.5], [5, -5]);
 
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<HTMLElement>) => {
@@ -197,6 +213,8 @@ export default function Hero() {
       ? "SOFTWARE ENGINEER  •  FULL-STACK  •  NEXT.JS 16  •  SURABAYA  •  "
       : "VIDEO EDITOR  •  MOTION GRAPHICS  •  GFX & POSTERS  •  CSYMEDIA  •  ";
 
+  const recoilDir = mode === "creative" ? 1 : -1;
+
   return (
     <section
       id="home"
@@ -211,9 +229,25 @@ export default function Hero() {
         className="absolute inset-0 pointer-events-none select-none z-0 transition-[background] duration-500"
         style={{
           background:
-            "radial-gradient(circle 540px at 50% 47%, color-mix(in oklab, var(--hero-pop) 13%, transparent), transparent 72%)",
+            "radial-gradient(circle 540px at 50% 47%, color-mix(in oklab, var(--hero-pop) 14%, transparent), transparent 72%)",
         }}
       />
+
+      {/* Full-canvas subtle aperture flash bloom on persona flip */}
+      {!prefersReducedMotion && flipCount > 0 && (
+        <motion.div
+          key={`flash-${flipCount}`}
+          aria-hidden="true"
+          initial={{ opacity: 0.24, scale: 0.6 }}
+          animate={{ opacity: 0, scale: 1.45 }}
+          transition={{ duration: 0.55, ease: EASE }}
+          className="pointer-events-none absolute inset-0 z-0"
+          style={{
+            background:
+              "radial-gradient(circle 420px at 50% 46%, var(--hero-pop), transparent 70%)",
+          }}
+        />
+      )}
 
       {/* Semantic H1 for screen readers & SEO */}
       <h1 className="sr-only">
@@ -256,10 +290,7 @@ export default function Hero() {
                   key={key}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => {
-                    setMode(key);
-                    setDropIndex(0);
-                  }}
+                  onClick={() => setMode(key)}
                   className={`relative flex items-center justify-center gap-2 w-[150px] sm:w-[164px] py-2 rounded-full text-xs font-semibold tracking-tight transition-colors duration-150 cursor-pointer ${
                     active ? "!text-ink" : "text-foreground/60 hover:text-foreground"
                   }`}
@@ -323,10 +354,10 @@ export default function Hero() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={mode}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.24 }}
+                  initial={{ opacity: 0, x: -12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 12 }}
+                  transition={{ duration: 0.24, ease: EASE }}
                 >
                   <p className="font-heading font-bold text-2xl xl:text-[26px] leading-[1.08] tracking-tight text-foreground">
                     {mode === "code" ? "Full-Stack" : "Video Editor"}
@@ -343,62 +374,83 @@ export default function Hero() {
               <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-foreground/45 mb-2">
                 Core Craft
               </p>
-              <div className="divide-y divide-border/60 border-y border-border/60">
-                {(mode === "code" ? CODE_CAPABILITIES : CREATIVE_CAPABILITIES).map((cap) => (
-                  <button
-                    key={cap.num}
-                    type="button"
-                    onClick={() =>
-                      handleCapabilityClick("filter" in cap ? cap.filter : undefined)
-                    }
-                    data-cursor={mode === "code" ? "FILTER" : "STUDIO"}
-                    className="group w-full flex items-center justify-between py-2.5 text-left transition-colors cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2.5 min-w-0">
-                      <span className="font-mono text-[10px] text-foreground/35 group-hover:text-foreground transition-colors">
-                        {cap.num}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`caps-${mode}`}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.22, ease: EASE }}
+                  className="divide-y divide-border/60 border-y border-border/60"
+                >
+                  {(mode === "code" ? CODE_CAPABILITIES : CREATIVE_CAPABILITIES).map((cap, idx) => (
+                    <motion.button
+                      key={cap.num}
+                      type="button"
+                      initial={flipCount > 0 ? { opacity: 0, x: -10 } : false}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: idx * 0.045, duration: 0.25, ease: EASE }}
+                      onClick={() =>
+                        handleCapabilityClick("filter" in cap ? cap.filter : undefined)
+                      }
+                      data-cursor={mode === "code" ? "FILTER" : "STUDIO"}
+                      className="group w-full flex items-center justify-between py-2.5 text-left transition-colors cursor-pointer"
+                    >
+                      <span className="flex items-center gap-2.5 min-w-0">
+                        <span className="font-mono text-[10px] text-foreground/35 group-hover:text-foreground transition-colors">
+                          {cap.num}
+                        </span>
+                        <span className="text-[13px] font-medium text-foreground/75 group-hover:text-foreground truncate transition-colors">
+                          {cap.label}
+                        </span>
                       </span>
-                      <span className="text-[13px] font-medium text-foreground/75 group-hover:text-foreground truncate transition-colors">
-                        {cap.label}
-                      </span>
-                    </span>
-                    <ChevronRight className="w-3.5 h-3.5 text-foreground/30 group-hover:text-foreground group-hover:translate-x-0.5 transition-all shrink-0" />
-                  </button>
-                ))}
-              </div>
+                      <ChevronRight className="w-3.5 h-3.5 text-foreground/30 group-hover:text-foreground group-hover:translate-x-0.5 transition-all shrink-0" />
+                    </motion.button>
+                  ))}
+                </motion.div>
+              </AnimatePresence>
             </div>
 
             {/* Clean Typographic Metric Pair */}
-            <div className="grid grid-cols-2 gap-4 pt-1">
-              <div>
-                <p className="font-heading font-extrabold text-3xl xl:text-4xl tracking-tight text-foreground leading-none">
-                  {mode === "code" ? "15+" : "50+"}
-                </p>
-                <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-foreground/45 mt-1.5">
-                  {mode === "code" ? "Shipped Builds" : "Videos & GFX"}
-                </p>
-              </div>
-              <div className="border-l border-border/70 pl-4">
-                <p
-                  className="font-heading font-extrabold text-3xl xl:text-4xl tracking-tight leading-none transition-colors duration-300"
-                  style={{ color: "var(--hero-pop)" }}
-                >
-                  {mode === "code" ? "02" : "CSY"}
-                </p>
-                <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-foreground/45 mt-1.5">
-                  {mode === "code" ? "Dual Crafts" : "Media Editor"}
-                </p>
-              </div>
-            </div>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`metrics-${mode}`}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.24, ease: EASE }}
+                className="grid grid-cols-2 gap-4 pt-1"
+              >
+                <div>
+                  <p className="font-heading font-extrabold text-3xl xl:text-4xl tracking-tight text-foreground leading-none">
+                    {mode === "code" ? "15+" : "50+"}
+                  </p>
+                  <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-foreground/45 mt-1.5">
+                    {mode === "code" ? "Shipped Builds" : "Videos & GFX"}
+                  </p>
+                </div>
+                <div className="border-l border-border/70 pl-4">
+                  <p
+                    className="font-heading font-extrabold text-3xl xl:text-4xl tracking-tight leading-none transition-colors duration-300"
+                    style={{ color: "var(--hero-pop)" }}
+                  >
+                    {mode === "code" ? "02" : "CSY"}
+                  </p>
+                  <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-foreground/45 mt-1.5">
+                    {mode === "code" ? "Dual Crafts" : "Media Editor"}
+                  </p>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </motion.aside>
 
-          {/* ── CENTER STAGE: Sculptural 3D-Layered Cover ── */}
+          {/* ── CENTER STAGE: Sculptural 3D-Flip Editorial Cover ── */}
           <div className="lg:col-span-6 relative flex flex-col items-center justify-center select-none py-1">
             <div
               className="relative w-full flex flex-col items-center justify-center"
-              style={{ perspective: "1000px" }}
+              style={{ perspective: "1200px" }}
             >
-              {/* LAYER 1 (Back): Giant Sculptural Grotesque "Kelvin" */}
+              {/* LAYER 1 (Back): Giant Sculptural Grotesque "Kelvin" with kinetic recoil */}
               <motion.div
                 aria-hidden="true"
                 style={{ x: backTypeX, y: backTypeY }}
@@ -407,35 +459,106 @@ export default function Hero() {
                 transition={{ duration: 0.8, delay: 0.08, ease: EASE }}
                 className="pointer-events-none absolute top-[5%] sm:top-[6%] inset-x-0 flex justify-center z-0"
               >
-                <span
+                <motion.span
+                  key={`kelvin-recoil-${flipCount}`}
+                  initial={
+                    !prefersReducedMotion && flipCount > 0
+                      ? { x: recoilDir * 28, skewX: recoilDir * -6, opacity: 0.65 }
+                      : false
+                  }
+                  animate={{ x: 0, skewX: 0, opacity: 1 }}
+                  transition={{ type: "spring", stiffness: 260, damping: 20 }}
                   className="font-heading font-extrabold text-foreground tracking-[-0.055em] leading-[0.84]"
                   style={{ fontSize: "clamp(4.6rem, 10.5vw, 9.6rem)" }}
                 >
                   Kelvin
-                </span>
+                </motion.span>
               </motion.div>
 
-              {/* LAYER 2 + 3: Chromatic Pop Portal + Offset Dashed Orbit + Orbital Ring + 3D Pop-Out Portrait */}
+              {/* LAYER 2 + 3: Shockwave Burst + Kinetic Orbital Ring + 3D Coin-Flip Portrait Portal */}
               <motion.div
-                style={{ rotateX: portalRotateX, rotateY: portalRotateY }}
+                style={{
+                  rotateX: prefersReducedMotion ? 0 : stageTiltX,
+                  rotateY: prefersReducedMotion ? 0 : stageTiltY,
+                  transformStyle: "preserve-3d",
+                }}
                 className="relative flex items-center justify-center mt-4 sm:mt-5"
               >
-                {/* Offset dashed wireframe ring for subtle sculptural depth */}
+                {/* KINETIC IMPACT WAVE: Dual expanding shockwave rings + 8 After Effects radial ticks */}
+                {!prefersReducedMotion && flipCount > 0 && (
+                  <div
+                    key={`impact-${flipCount}`}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 flex items-center justify-center z-[6]"
+                  >
+                    {/* Primary crisp chromatic shockwave */}
+                    <motion.span
+                      initial={{ scale: 0.72, opacity: 0.95 }}
+                      animate={{ scale: 1.72, opacity: 0 }}
+                      transition={{ duration: 0.56, ease: EASE }}
+                      className={`absolute w-[260px] h-[260px] sm:w-[310px] sm:h-[310px] border-2 ${
+                        mode === "code" ? "rounded-full" : "rounded-[40px]"
+                      }`}
+                      style={{ borderColor: "var(--hero-pop)" }}
+                    />
+
+                    {/* Secondary echo ring */}
+                    <motion.span
+                      initial={{ scale: 0.85, opacity: 0.6 }}
+                      animate={{ scale: 2.05, opacity: 0 }}
+                      transition={{ duration: 0.72, delay: 0.06, ease: EASE }}
+                      className="absolute w-[260px] h-[260px] sm:w-[310px] sm:h-[310px] rounded-full border border-dashed"
+                      style={{ borderColor: "var(--hero-pop)" }}
+                    />
+
+                    {/* 8 Radial Motion-Graphics Speed Ticks */}
+                    {IMPACT_ANGLES.map((deg) => (
+                      <div
+                        key={deg}
+                        className="absolute flex items-center justify-center"
+                        style={{ transform: `rotate(${deg}deg)` }}
+                      >
+                        <motion.span
+                          initial={{ y: -135, scaleY: 0.35, opacity: 0 }}
+                          animate={{ y: -205, scaleY: [0.35, 1.4, 0], opacity: [0, 1, 0] }}
+                          transition={{ duration: 0.44, ease: EASE }}
+                          className="block w-[2px] h-5 rounded-full"
+                          style={{ backgroundColor: "var(--hero-pop)" }}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* Offset dashed wireframe ring that punches & rotates on flip */}
                 <motion.div
                   aria-hidden="true"
                   style={{ x: backTypeX, y: backTypeY }}
-                  className={`pointer-events-none absolute w-[260px] h-[260px] sm:w-[310px] sm:h-[310px] lg:w-[330px] lg:h-[330px] translate-x-4 translate-y-3 border border-dashed border-foreground/18 transition-[border-radius] duration-300 z-[2] ${
+                  animate={
+                    prefersReducedMotion
+                      ? undefined
+                      : { rotate: flipCount * -45, scale: [1, 1.08, 1] }
+                  }
+                  transition={{ duration: 0.55, ease: EASE }}
+                  className={`pointer-events-none absolute w-[260px] h-[260px] sm:w-[310px] sm:h-[310px] lg:w-[330px] lg:h-[330px] translate-x-4 translate-y-3 border border-dashed border-foreground/20 transition-[border-radius] duration-300 z-[2] ${
                     mode === "code" ? "rounded-full" : "rounded-[42px]"
                   }`}
                 />
 
-                {/* Rotating Orbital Editorial Ring */}
+                {/* Rotating Orbital Editorial Ring with kinetic whip-spin impulse on flip */}
                 <motion.div
                   aria-hidden="true"
                   style={{ x: portalX, y: portalY }}
                   initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.85, delay: 0.16, ease: EASE }}
+                  animate={{
+                    opacity: 1,
+                    scale: 1,
+                    rotate: prefersReducedMotion ? 0 : flipCount * 110,
+                  }}
+                  transition={{
+                    opacity: { duration: 0.85, delay: 0.16, ease: EASE },
+                    rotate: { type: "spring", stiffness: 115, damping: 16, mass: 0.8 },
+                  }}
                   className="pointer-events-none absolute w-[310px] h-[310px] sm:w-[375px] sm:h-[375px] lg:w-[400px] lg:h-[400px] z-[5] flex items-center justify-center"
                 >
                   <svg
@@ -460,68 +583,131 @@ export default function Hero() {
                   </svg>
                 </motion.div>
 
-                {/* Interactive Centerpiece Portrait (click to morph persona) */}
-                <button
+                {/* Interactive Centerpiece Trigger (tactile shutter press + 3D coin flip!) */}
+                <motion.button
                   type="button"
-                  onClick={() => {
-                    toggleMode();
-                    setDropIndex(0);
-                  }}
+                  onClick={toggleMode}
+                  whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
+                  whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
+                  transition={{ type: "spring", stiffness: 420, damping: 24 }}
                   data-cursor={mode === "code" ? "FLIP → EDITOR" : "FLIP → DEV"}
-                  aria-label={`Switch portfolio mode to ${mode === "code" ? "Editor" : "Software Engineer"}`}
+                  aria-label={`Flip portfolio mode to ${mode === "code" ? "Editor" : "Software Engineer"}`}
                   className="group relative w-[230px] h-[298px] sm:w-[270px] sm:h-[350px] lg:w-[288px] lg:h-[374px] flex items-end justify-center cursor-pointer focus-visible:outline-offset-8"
+                  style={{ perspective: "1100px" }}
                 >
-                  {/* Chromatic Pop Portal */}
+                  {/* 3D SPINNING PORTAL + PORTRAIT STAGE (rotates 180° in real 3D space so Kelvin turns to face the active side!) */}
                   <motion.div
-                    style={{ x: portalX, y: portalY }}
-                    initial={{ opacity: 0, scale: 0.84 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.75, delay: 0.12, ease: EASE }}
-                    className={`absolute inset-x-0 bottom-0 h-[250px] sm:h-[292px] lg:h-[312px] z-10 overflow-hidden transition-[border-radius,background-color,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025] ring-1 ring-inset ring-black/10 ${
-                      mode === "code" ? "rounded-full" : "rounded-[36px]"
-                    }`}
-                    aria-hidden="true"
+                    key="portal-3d-rig"
+                    animate={{
+                      rotateY: targetRotateY,
+                      scale: !prefersReducedMotion && flipCount > 0 ? [1, 0.84, 1.06, 1] : 1,
+                    }}
+                    transition={{
+                      rotateY: prefersReducedMotion
+                        ? { duration: 0.01 }
+                        : { type: "spring", stiffness: 250, damping: 20, mass: 0.78 },
+                      scale: { duration: 0.46, times: [0, 0.25, 0.72, 1], ease: EASE },
+                    }}
+                    className="relative w-full h-full flex items-end justify-center"
+                    style={{ transformStyle: "preserve-3d" }}
                   >
+                    {/* Chromatic Pop Portal (Circular Blueprint in Dev ↔ Rounded Cinema Viewfinder in Editor) */}
                     <div
-                      className="absolute inset-0 transition-colors duration-300"
-                      style={{ backgroundColor: "var(--hero-pop)" }}
-                    />
+                      className={`absolute inset-x-0 bottom-0 h-[250px] sm:h-[292px] lg:h-[312px] z-10 overflow-hidden transition-[border-radius,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ring-1 ring-inset ring-black/10 ${
+                        mode === "code" ? "rounded-full" : "rounded-[34px]"
+                      }`}
+                      aria-hidden="true"
+                    >
+                      <div
+                        className="absolute inset-0 transition-colors duration-300"
+                        style={{ backgroundColor: "var(--hero-pop)" }}
+                      />
+
+                      {/* Studio gel radial highlight */}
+                      <div
+                        className="absolute inset-0 pointer-events-none"
+                        style={{
+                          background:
+                            "radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.30) 0%, transparent 62%)",
+                        }}
+                      />
+
+                      {/* Mode-distinct interior studio texture (un-mirrored so text reads cleanly!) */}
+                      <div
+                        className="absolute inset-0 pointer-events-none"
+                        style={{ transform: isMirrored ? "scaleX(-1)" : "none" }}
+                      >
+                        {mode === "code" ? (
+                          /* Dev Mode: crisp architectural blueprint coordinate grid */
+                          <div
+                            className="absolute inset-0 opacity-[0.18]"
+                            style={{
+                              backgroundImage:
+                                "linear-gradient(to right, rgba(255,255,255,0.65) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.65) 1px, transparent 1px)",
+                              backgroundSize: "28px 28px",
+                            }}
+                          />
+                        ) : (
+                          /* Editor Mode: cinema camera viewfinder crop brackets + live REC 24FPS HUD */
+                          <>
+                            <span className="absolute top-4 left-4 w-5 h-5 border-t-2 border-l-2 border-white/55" />
+                            <span className="absolute top-4 right-4 w-5 h-5 border-t-2 border-r-2 border-white/55" />
+                            <span className="absolute bottom-5 left-4 w-5 h-5 border-b-2 border-l-2 border-white/55" />
+                            <span className="absolute bottom-5 right-4 w-5 h-5 border-b-2 border-r-2 border-white/55" />
+                            <span className="absolute top-[36%] left-3.5 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/25 backdrop-blur-xs text-[9px] font-mono font-bold tracking-[0.18em] text-white/95 uppercase">
+                              <span className="w-1.5 h-1.5 rounded-full bg-red-400 zz-blink" />
+                              REC 24
+                            </span>
+                          </>
+                        )}
+                      </div>
+
+                      {/* Split-second cinema shutter highlight sweep on flip */}
+                      {!prefersReducedMotion && flipCount > 0 && (
+                        <motion.div
+                          key={`shutter-${flipCount}`}
+                          initial={{ opacity: 0.9 }}
+                          animate={{ opacity: 0 }}
+                          transition={{ duration: 0.35, ease: "easeOut" }}
+                          className="absolute inset-0 bg-white mix-blend-overlay pointer-events-none"
+                        />
+                      )}
+                    </div>
+
+                    {/* 3D Pop-Out Cutout Portrait (physically flips Left ↔ Right during the 180° 3D turn!) */}
                     <div
-                      className="absolute inset-0 pointer-events-none"
-                      style={{
-                        background:
-                          "radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.28) 0%, transparent 62%)",
-                      }}
-                    />
+                      className={`relative z-20 w-full h-full overflow-hidden flex items-end justify-center transition-[border-radius] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                        mode === "code" ? "rounded-b-full" : "rounded-b-[34px]"
+                      }`}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="/hero-portrait.png"
+                        alt="Kelvin Marcello"
+                        className={`w-[86%] h-[96%] object-contain object-bottom pointer-events-none drop-shadow-[0_14px_24px_rgba(0,0,0,0.28)] transition-[filter,transform] duration-300 ease-out group-hover:scale-[1.03] ${
+                          mode === "code" ? "contrast-[1.08]" : "contrast-[1.15] brightness-[1.03]"
+                        }`}
+                      />
+                    </div>
                   </motion.div>
 
-                  {/* 3D Pop-Out Cutout Portrait */}
-                  <motion.div
-                    style={{ x: portraitX, y: portraitY }}
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.18, ease: EASE }}
-                    className={`relative z-20 w-full h-full overflow-hidden flex items-end justify-center transition-[border-radius] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                      mode === "code" ? "rounded-b-full" : "rounded-b-[36px]"
-                    }`}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/hero-portrait.png"
-                      alt="Kelvin Marcello"
-                      className="w-[86%] h-[96%] object-contain object-bottom pointer-events-none contrast-[1.08] drop-shadow-[0_14px_24px_rgba(0,0,0,0.28)] transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                    />
-                  </motion.div>
-
-                  {/* Subtle Interactive Flip Pill perched on portal edge */}
-                  <span
+                  {/* Interactive Flip Dial Pill perched cleanly on lower-right rim (never covering "Kelvin"!) */}
+                  <motion.span
+                    key={`badge-${mode}-${flipCount}`}
                     aria-hidden="true"
-                    className="hidden sm:inline-flex items-center gap-1.5 absolute z-30 top-[22%] -right-5 px-2.5 py-1 rounded-full bg-surface/95 backdrop-blur-md border border-border text-[10px] font-mono font-semibold text-foreground/75 shadow-sm group-hover:border-foreground/50 group-hover:text-foreground transition-all"
+                    initial={
+                      !prefersReducedMotion && flipCount > 0
+                        ? { scale: 1.28, rotate: -14 }
+                        : false
+                    }
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{ type: "spring", stiffness: 360, damping: 18 }}
+                    className="hidden sm:inline-flex items-center gap-1.5 absolute z-30 bottom-[28%] -right-7 px-2.5 py-1 rounded-full bg-surface/95 backdrop-blur-md border border-border text-[10px] font-mono font-bold text-foreground/85 shadow-md group-hover:border-foreground/60 transition-colors"
                   >
                     <RefreshCw className="w-2.5 h-2.5 group-hover:rotate-180 transition-transform duration-500" />
                     <span>{mode === "code" ? "01/DEV" : "02/EDIT"}</span>
-                  </span>
-                </button>
+                  </motion.span>
+                </motion.button>
               </motion.div>
 
               {/* LAYER 3.5: Hairline Outline Weave of "Kelvin" across Portrait */}
@@ -533,7 +719,15 @@ export default function Hero() {
                 transition={{ duration: 0.9, delay: 0.28 }}
                 className="pointer-events-none absolute top-[5%] sm:top-[6%] inset-x-0 flex justify-center z-[25]"
               >
-                <span
+                <motion.span
+                  key={`kelvin-outline-${flipCount}`}
+                  initial={
+                    !prefersReducedMotion && flipCount > 0
+                      ? { x: recoilDir * 28, skewX: recoilDir * -6 }
+                      : false
+                  }
+                  animate={{ x: 0, skewX: 0 }}
+                  transition={{ type: "spring", stiffness: 260, damping: 20 }}
                   className="font-heading font-extrabold text-transparent tracking-[-0.055em] leading-[0.84] opacity-25"
                   style={{
                     fontSize: "clamp(4.6rem, 10.5vw, 9.6rem)",
@@ -541,10 +735,10 @@ export default function Hero() {
                   }}
                 >
                   Kelvin
-                </span>
+                </motion.span>
               </motion.div>
 
-              {/* LAYER 4 (Front): Sweeping Sculpted Serif "Marcello." */}
+              {/* LAYER 4 (Front): Sweeping Sculpted Serif "Marcello." with opposite kinetic counter-recoil */}
               <motion.div
                 aria-hidden="true"
                 style={{ x: frontSerifX, y: frontSerifY }}
@@ -553,13 +747,21 @@ export default function Hero() {
                 transition={{ duration: 0.8, delay: 0.24, ease: EASE }}
                 className="pointer-events-none relative z-30 -mt-9 sm:-mt-12 lg:-mt-14 text-center"
               >
-                <span
+                <motion.span
+                  key={`marcello-recoil-${flipCount}`}
+                  initial={
+                    !prefersReducedMotion && flipCount > 0
+                      ? { x: recoilDir * -30, scale: 1.05 }
+                      : false
+                  }
+                  animate={{ x: 0, scale: 1 }}
+                  transition={{ type: "spring", stiffness: 250, damping: 19 }}
                   className="font-serif-display italic font-normal text-foreground hero-serif-knockout tracking-[-0.025em] leading-[0.86] block"
                   style={{ fontSize: "clamp(3.9rem, 8.8vw, 8.2rem)" }}
                 >
                   Marcello
                   <span style={{ color: "var(--hero-pop)" }}>.</span>
-                </span>
+                </motion.span>
               </motion.div>
             </div>
           </div>
@@ -609,10 +811,10 @@ export default function Hero() {
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={`${mode}-${activeDrop.id}`}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.24, ease: EASE }}
+                    initial={{ opacity: 0, y: 12, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -12, scale: 0.97 }}
+                    transition={{ duration: 0.26, ease: EASE }}
                   >
                     <Link
                       href={activeDrop.href}
