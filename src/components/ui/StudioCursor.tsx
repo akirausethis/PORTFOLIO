@@ -15,6 +15,7 @@ export default function StudioCursor() {
   const [pressed, setPressed] = useState(false);
   const [cursorLabel, setCursorLabel] = useState<string | null>(null);
   const [isInteractive, setIsInteractive] = useState(false);
+  const [nearRightEdge, setNearRightEdge] = useState(false);
 
   const rawX = useMotionValue(-100);
   const rawY = useMotionValue(-100);
@@ -46,6 +47,7 @@ export default function StudioCursor() {
       rawX.set(e.clientX);
       rawY.set(e.clientY);
       if (!visible) setVisible(true);
+      setNearRightEdge(e.clientX > window.innerWidth - 150);
 
       const target = e.target as HTMLElement | null;
       const tagged = target?.closest<HTMLElement>("[data-cursor]");
@@ -107,10 +109,12 @@ export default function StudioCursor() {
         />
       </motion.div>
 
-      {/* Contextual action pill (offset cleanly bottom-right of cursor) */}
+      {/* Contextual action pill (flips left automatically near right viewport edge) */}
       <motion.div
         style={{ x: ringX, y: ringY }}
-        className="fixed top-0 left-0 translate-x-4 translate-y-4 will-change-transform"
+        className={`fixed top-0 left-0 translate-y-4 will-change-transform ${
+          nearRightEdge ? "-translate-x-[calc(100%+16px)]" : "translate-x-4"
+        }`}
       >
         <AnimatePresence>
           {visible && cursorLabel && (
