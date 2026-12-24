@@ -101,7 +101,10 @@ export default function PromoMotionGraphicsPage() {
   const currentScene = SCENES.find((s) => currentTime >= s.start && currentTime < s.end) || SCENES[0];
 
   return (
-    <div className="min-h-screen bg-[#070709] text-white flex flex-col items-center justify-start sm:justify-center p-4 sm:p-6 lg:p-10 pt-10 sm:pt-14 font-sans selection:bg-white selection:text-black">
+    <div
+      style={{ colorScheme: "dark" }}
+      className="min-h-screen bg-[#070709] text-white flex flex-col items-center justify-start sm:justify-center p-4 sm:p-6 lg:p-10 pt-10 sm:pt-14 font-sans selection:bg-white selection:text-black"
+    >
       {/* Top Header / Context */}
       <header className="w-full max-w-5xl flex flex-wrap items-center justify-between gap-4 mb-8 sm:mb-10 pb-5 border-b border-white/10">
         <div className="flex items-center gap-3">

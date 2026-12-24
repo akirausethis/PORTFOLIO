@@ -263,16 +263,16 @@ export default function Certificates() {
                       className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
 
-                    {/* High-Contrast Verified Badge Overlay (fixed white-on-white contrast bug) */}
+                    {/* High-Contrast Verified Badge Overlay (always crisp on light/white certificates) */}
                     <div className="absolute top-2.5 left-2.5 z-10">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-ink/90 backdrop-blur-md border border-accent/35 text-[10px] font-mono uppercase tracking-wider font-bold text-accent shadow-md">
-                        <CheckCircle2 className="w-3 h-3 text-accent shrink-0" />
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#0A0A0B]/90 backdrop-blur-md border border-[#F4F4EF]/25 text-[10px] font-mono uppercase tracking-wider font-bold text-[#F4F4EF] shadow-md">
+                        <CheckCircle2 className="w-3 h-3 text-emerald-400 shrink-0" />
                         <span>{cert.issuerShort}</span>
                       </span>
                     </div>
 
                     {/* Hover & Focus Zoom Icon */}
-                    <div className="zz-hover-reveal absolute inset-0 bg-ink/55 flex items-center justify-center">
+                    <div className="zz-hover-reveal absolute inset-0 bg-black/55 flex items-center justify-center">
                       <span className="p-2.5 bg-accent text-ink shadow-md zz-chamfer-sm flex items-center gap-1.5 text-[10px] font-mono font-extrabold uppercase tracking-wider">
                         <Maximize2 className="w-3.5 h-3.5" />
                         <span>Inspect</span>
@@ -337,7 +337,7 @@ export default function Certificates() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setActiveModalCert(null)}
-              className="absolute inset-0 bg-black/88 backdrop-blur-md cursor-pointer"
+              className="absolute inset-0 bg-[var(--scrim)] backdrop-blur-md cursor-pointer"
             />
 
             {/* Modal Dialog */}
@@ -347,7 +347,7 @@ export default function Certificates() {
               exit={{ opacity: 0, scale: 0.96, y: 16 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
               data-lenis-prevent
-              className="relative w-full max-w-4xl bg-surface text-foreground zz-chamfer overflow-hidden shadow-[12px_12px_0_rgba(0,0,0,0.85)] border border-foreground/20 z-10 flex flex-col max-h-[92vh]"
+              className="relative w-full max-w-4xl bg-surface text-foreground zz-chamfer overflow-hidden zz-shadow-modal border border-foreground/20 z-10 flex flex-col max-h-[92vh]"
             >
               {/* Modal Top Bar */}
               <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-border bg-surface-elevated">
@@ -435,7 +435,7 @@ export default function Certificates() {
               {/* Modal Image Viewport */}
               <div
                 data-lenis-prevent
-                className="overflow-auto overscroll-contain p-4 sm:p-6 flex items-center justify-center bg-ink/80"
+                className="overflow-auto overscroll-contain p-4 sm:p-6 flex items-center justify-center bg-foreground/[0.06]"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img

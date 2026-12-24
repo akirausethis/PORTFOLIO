@@ -23,6 +23,9 @@ import {
   Film,
   Palette,
   Repeat,
+  Sun,
+  Moon,
+  Monitor,
 } from "lucide-react";
 import { SiGithub } from "@icons-pack/react-simple-icons";
 import { projectsData } from "@/data/projects";
@@ -62,7 +65,7 @@ export default function CommandPalette() {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
-  const { mode, toggleMode, accent, setAccent } = useMode();
+  const { mode, toggleMode, accent, setAccent, theme, resolvedTheme, systemTheme, setTheme, toggleTheme } = useMode();
 
   // Reset search whenever the palette opens (adjust-state-during-render pattern).
   const [wasOpen, setWasOpen] = useState(isOpen);
@@ -391,6 +394,61 @@ export default function CommandPalette() {
 
     const studioItems: CommandItem[] = [
       {
+        id: "studio-toggle-theme",
+        title:
+          resolvedTheme === "dark"
+            ? "Switch to Editorial Paper Light Mode"
+            : "Switch to Obsidian Studio Dark Mode",
+        subtitle: `Currently ${resolvedTheme === "light" ? "Light" : "Dark"}${theme === "system" ? " (System Auto)" : ""}`,
+        category: "Studio Controls",
+        icon: resolvedTheme === "dark" ? Sun : Moon,
+        action: () => {
+          toggleTheme();
+          setIsOpen(false);
+        },
+        keywords: ["theme", "light", "dark", "mode", "appearance", "day", "night", "switch"],
+        badge: resolvedTheme === "dark" ? "→ Light" : "→ Dark",
+      },
+      {
+        id: "studio-theme-light",
+        title: "Theme: Light Mode",
+        subtitle: "Warm archival paper & deep carbon ink",
+        category: "Studio Controls",
+        icon: Sun,
+        action: () => {
+          setTheme("light");
+          setIsOpen(false);
+        },
+        keywords: ["theme", "light", "bright", "paper", "day"],
+        badge: theme === "light" ? "Pinned" : undefined,
+      },
+      {
+        id: "studio-theme-dark",
+        title: "Theme: Dark Mode",
+        subtitle: "Obsidian matte & archival paper white",
+        category: "Studio Controls",
+        icon: Moon,
+        action: () => {
+          setTheme("dark");
+          setIsOpen(false);
+        },
+        keywords: ["theme", "dark", "night", "obsidian", "black"],
+        badge: theme === "dark" ? "Pinned" : undefined,
+      },
+      {
+        id: "studio-theme-system",
+        title: "Theme: System Default",
+        subtitle: `Follows OS color scheme (currently ${systemTheme})`,
+        category: "Studio Controls",
+        icon: Monitor,
+        action: () => {
+          setTheme("system");
+          setIsOpen(false);
+        },
+        keywords: ["theme", "system", "auto", "os", "default", "reset"],
+        badge: theme === "system" ? "Active" : "Auto",
+      },
+      {
         id: "studio-toggle-mode",
         title:
           mode === "code"
@@ -422,7 +480,7 @@ export default function CommandPalette() {
     ];
 
     return [...studioItems, ...navItems, ...projectItems, ...actionItems, ...techItems];
-  }, [copied, copyEmail, navigateTo, filterTech, mode, toggleMode, accent, setAccent]);
+  }, [copied, copyEmail, navigateTo, filterTech, mode, toggleMode, accent, setAccent, theme, resolvedTheme, systemTheme, setTheme, toggleTheme]);
 
   // Filter items based on user query
   const filteredItems = useMemo(() => {
@@ -494,7 +552,7 @@ export default function CommandPalette() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: -10 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-2xl bg-surface border border-foreground/20 zz-chamfer shadow-[12px_12px_0_rgba(0,0,0,0.8)] overflow-hidden flex flex-col max-h-[75vh] z-10"
+            className="relative w-full max-w-2xl bg-surface border border-foreground/20 zz-chamfer zz-shadow-modal overflow-hidden flex flex-col max-h-[75vh] z-10"
             onKeyDown={handleKeyDown}
           >
             {/* Search Input Bar */}

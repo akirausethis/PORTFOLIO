@@ -48,7 +48,7 @@ export default function DisclaimerModal({ isOpen, onClose, onConfirm }: Disclaim
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-black/85 backdrop-blur-md cursor-pointer"
+            className="absolute inset-0 bg-[var(--scrim)] backdrop-blur-md cursor-pointer"
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
@@ -56,7 +56,7 @@ export default function DisclaimerModal({ isOpen, onClose, onConfirm }: Disclaim
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             data-lenis-prevent
-            className="relative w-full max-w-md bg-surface border border-foreground/20 zz-chamfer p-8 shadow-[10px_10px_0_rgba(0,0,0,0.85)] flex flex-col items-center text-center z-10"
+            className="relative w-full max-w-md bg-surface border border-foreground/20 zz-chamfer p-8 zz-shadow-modal flex flex-col items-center text-center z-10"
           >
             <button
               type="button"

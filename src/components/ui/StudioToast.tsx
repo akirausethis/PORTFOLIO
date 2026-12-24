@@ -52,7 +52,7 @@ export default function StudioToast() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.97 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-auto relative overflow-hidden zz-chamfer-sm bg-surface/95 backdrop-blur-xl border border-foreground/20 shadow-[6px_6px_0_rgba(0,0,0,0.65)] pl-3.5 pr-2.5 py-2.5 flex items-center gap-3 max-w-full"
+            className="pointer-events-auto relative overflow-hidden zz-chamfer-sm bg-surface/95 backdrop-blur-xl border border-foreground/20 zz-shadow-hard pl-3.5 pr-2.5 py-2.5 flex items-center gap-3 max-w-full"
           >
             {/* Left accent bar */}
             <span className="w-1.5 h-6 bg-accent shrink-0" aria-hidden="true" />

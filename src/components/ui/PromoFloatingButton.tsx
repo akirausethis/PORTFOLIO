@@ -17,12 +17,12 @@ export default function PromoFloatingButton() {
       initial={{ opacity: 0, x: -16, y: 8 }}
       animate={{ opacity: 1, x: 0, y: 0 }}
       transition={{ duration: 0.4, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-[75] flex items-center"
+      className="fixed bottom-3 left-3 sm:bottom-5 sm:left-5 z-[75] flex items-center"
     >
       <Link
         href="/promo"
         data-cursor="PLAY 30S REEL"
-        className="group relative flex items-center h-11 px-2.5 zz-chamfer-sm bg-surface/95 backdrop-blur-xl text-foreground border border-foreground/20 hover:border-accent shadow-[4px_4px_0_rgba(0,0,0,0.75)] hover:shadow-[4px_4px_0_var(--accent-2)] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-250"
+        className="group relative flex items-center h-10 sm:h-11 px-2 sm:px-2.5 zz-chamfer-sm bg-surface/95 backdrop-blur-xl text-foreground border border-foreground/20 hover:border-accent zz-shadow-hard hover:shadow-[4px_4px_0_var(--accent-2)] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-250"
         title="Watch 30s Promo Motion Reel"
         aria-label="Watch 30s Promo Video"
       >
@@ -30,7 +30,7 @@ export default function PromoFloatingButton() {
           <Play className="w-2.5 h-2.5 fill-ink ml-0.5" />
           <span
             aria-hidden="true"
-            className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 bg-foreground zz-blink"
+            className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 bg-emerald-400 zz-blink"
           />
         </span>
 

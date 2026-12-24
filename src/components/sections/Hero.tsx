@@ -118,7 +118,7 @@ export default function Hero() {
         {/* Accent glow */}
         <div
           className="absolute inset-0 transition-[background] duration-700"
-          style={{ background: "radial-gradient(circle 650px at 72% 40%, rgba(var(--accent-rgb), 0.10), transparent 70%)" }}
+          style={{ background: "radial-gradient(circle 650px at 72% 40%, var(--hero-glow), transparent 70%)" }}
         />
       </div>
 
@@ -146,12 +146,12 @@ export default function Hero() {
               <span className="font-mono text-[11px] font-semibold tracking-wider text-foreground/85 tabular-nums">
                 {surabayaTime || "10:48:00 PM"}
               </span>
-              <span className="text-[9px] font-mono font-bold uppercase text-ink px-1.5 py-0.5 bg-accent hidden sm:inline">
+              <span className="text-[9px] font-mono font-bold uppercase text-ink px-1.5 py-0.5 bg-accent hidden lg:inline">
                 WIB
               </span>
             </div>
-            <div className="flex sm:hidden zz-tag !bg-neutral-300">
-              <span className="w-1.5 h-1.5 rounded-full bg-ink zz-blink" />
+            <div className="flex sm:hidden items-center gap-1.5 zz-chamfer-sm border border-foreground/20 bg-surface px-2.5 py-1.5 text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-foreground">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 zz-blink" />
               Available
             </div>
           </div>
@@ -182,8 +182,8 @@ export default function Hero() {
             ))}
           </div>
 
-          <div className="hidden sm:flex ml-auto zz-tag !bg-neutral-300 !text-[11px] !px-3 !py-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-ink zz-blink" />
+          <div className="hidden sm:flex ml-auto items-center gap-2 zz-chamfer-sm border border-foreground/20 bg-surface px-3 py-1.5 text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-foreground">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 zz-blink" />
             Available for Work
           </div>
         </motion.div>
@@ -409,12 +409,12 @@ export default function Hero() {
               >
                 <div className="absolute inset-0 text-ink/40 zz-halftone-fade" />
                 <div
-                  className="absolute -right-2 top-1/2 -translate-y-1/2 font-heading font-black italic uppercase leading-none text-transparent [-webkit-text-stroke:2px_#0A0A0B] opacity-25"
+                  className="absolute -right-2 top-1/2 -translate-y-1/2 font-heading font-black italic uppercase leading-none text-transparent [-webkit-text-stroke:2px_var(--ink)] opacity-25"
                   style={{ fontSize: "clamp(7rem, 16vw, 13rem)" }}
                 >
                   KM
                 </div>
-                <div className="absolute bottom-0 left-0 right-0 h-5 opacity-90" style={{ backgroundImage: "repeating-linear-gradient(-45deg, #0A0A0B 0 8px, transparent 8px 16px)" }} />
+                <div className="absolute bottom-0 left-0 right-0 h-5 opacity-90" style={{ backgroundImage: "repeating-linear-gradient(-45deg, var(--ink) 0 8px, transparent 8px 16px)" }} />
               </motion.div>
 
               {/* Portrait */}
@@ -428,7 +428,7 @@ export default function Hero() {
                 <img
                   src="/hero-portrait.png"
                   alt="Kelvin Marcello"
-                  className="w-full h-full object-contain object-bottom pointer-events-none select-none contrast-[1.08] drop-shadow-[10px_10px_0_rgba(0,0,0,0.55)]"
+                  className="w-full h-full object-contain object-bottom pointer-events-none select-none contrast-[1.08] zz-portrait-shadow"
                   style={{
                     maskImage: "linear-gradient(to bottom, black 70%, transparent 99%)",
                     WebkitMaskImage: "linear-gradient(to bottom, black 70%, transparent 99%)",
@@ -451,7 +451,7 @@ export default function Hero() {
                 initial={{ opacity: 0, scale: 1.4, rotate: -14 }}
                 animate={{ opacity: 1, scale: 1, rotate: -6 }}
                 transition={{ type: "spring", stiffness: 300, damping: 18, delay: 0.7 }}
-                className="absolute z-30 top-6 -left-2 sm:-left-6 bg-foreground text-ink px-3 py-1.5 font-heading font-black italic uppercase text-sm sm:text-base tracking-wide shadow-[4px_4px_0_var(--accent-2)]"
+                className="absolute z-30 top-6 -left-2 sm:-left-6 bg-foreground text-background px-3 py-1.5 font-heading font-black italic uppercase text-sm sm:text-base tracking-wide shadow-[4px_4px_0_var(--accent-2)]"
               >
                 Profile // KM-01
               </motion.div>
@@ -477,7 +477,7 @@ export default function Hero() {
                 initial={{ opacity: 0, x: -30 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8, delay: 0.75, ease }}
-                className="hidden md:flex absolute z-30 bottom-24 -left-10 lg:-left-16 items-center gap-3 p-3 pr-5 bg-surface/95 backdrop-blur border-l-4 border-accent zz-chamfer-tr shadow-[6px_6px_0_rgba(0,0,0,0.5)]"
+                className="hidden md:flex absolute z-30 bottom-24 -left-10 lg:-left-16 items-center gap-3 p-3 pr-5 bg-surface/95 backdrop-blur border-l-4 border-accent zz-chamfer-tr zz-shadow-soft"
               >
                 <div className="w-9 h-9 bg-accent text-ink flex items-center justify-center">
                   {mode === "code" ? <Code2 className="w-4 h-4" strokeWidth={2.5} /> : <Film className="w-4 h-4" strokeWidth={2.5} />}
@@ -492,11 +492,11 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.85, ease }}
-                className="hidden md:flex absolute z-30 -bottom-2 right-0 lg:-right-6 items-center gap-3 p-3 pr-5 bg-foreground text-ink zz-chamfer-tr shadow-[6px_6px_0_var(--accent-2)]"
+                className="hidden md:flex absolute z-30 -bottom-2 right-0 lg:-right-6 items-center gap-3 p-3 pr-5 bg-foreground text-background zz-chamfer-tr shadow-[6px_6px_0_var(--accent-2)]"
               >
                 <Sparkles className="w-5 h-5" strokeWidth={2.5} />
                 <div>
-                  <p className="text-[9px] font-mono uppercase tracking-[0.2em] text-ink/55 font-bold leading-none">Impact // Q2-Q3 Open</p>
+                  <p className="text-[9px] font-mono uppercase tracking-[0.2em] text-background/60 font-bold leading-none">Impact // Q2-Q3 Open</p>
                   <p className="font-heading font-black italic uppercase text-lg leading-tight mt-0.5">{mode === "code" ? "15+ Shipped Builds" : "50+ Videos & GFX"}</p>
                 </div>
               </motion.div>

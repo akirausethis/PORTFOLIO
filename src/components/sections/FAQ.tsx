@@ -101,7 +101,7 @@ export default function FAQ() {
             transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
-            <div className="zz-chamfer border border-foreground/15 bg-surface/80 backdrop-blur-sm divide-y divide-border overflow-hidden shadow-[6px_6px_0_rgba(0,0,0,0.45)]">
+            <div className="zz-chamfer border border-foreground/15 bg-surface/80 backdrop-blur-sm divide-y divide-border overflow-hidden zz-shadow-soft">
               {faqs.map((item, idx) => {
                 const isOpen = openIndex === idx;
                 const panelId = `faq-panel-${idx}`;

@@ -182,7 +182,7 @@ export default function Creative() {
                 whileInView="visible"
                 viewport={{ once: true }}
                 variants={fadeUp}
-                className="group relative rounded-3xl border border-border/80 bg-background/80 overflow-hidden hover:border-foreground/30 hover:shadow-xl transition-all duration-500 flex flex-col justify-between"
+                className="group relative rounded-3xl border border-border/80 bg-surface overflow-hidden hover:border-foreground/30 hover:shadow-xl transition-all duration-500 flex flex-col justify-between"
               >
                 {/* Image preview with gradient vignette */}
                 <div className="relative aspect-[16/11] w-full overflow-hidden bg-foreground/5">
@@ -193,7 +193,7 @@ export default function Creative() {
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/20 to-transparent" />
                   
                   {/* Category Pill */}
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
@@ -283,12 +283,12 @@ export default function Creative() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-90 group-hover:opacity-100 transition-opacity" />
-                  <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between">
-                    <span className="text-xs font-semibold text-foreground truncate drop-shadow-sm">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0B]/85 via-[#0A0A0B]/15 to-transparent opacity-90 group-hover:opacity-100 transition-opacity" />
+                  <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-[#F4F4EF] truncate drop-shadow-sm">
                       {art.title}
                     </span>
-                    <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-background/90 text-foreground/80 font-bold">
+                    <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-[#0A0A0B]/85 border border-[#F4F4EF]/20 text-[#F4F4EF] font-bold shrink-0">
                       {art.tag}
                     </span>
                   </div>

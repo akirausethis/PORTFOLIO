@@ -120,7 +120,7 @@ export default function StudioCursor() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.85, y: 4 }}
               transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className="zz-chamfer-sm bg-accent text-ink px-2.5 py-1 font-mono text-[10px] font-black uppercase tracking-[0.18em] shadow-[3px_3px_0_rgba(0,0,0,0.8)] whitespace-nowrap flex items-center gap-1.5"
+              className="zz-chamfer-sm bg-accent text-ink px-2.5 py-1 font-mono text-[10px] font-black uppercase tracking-[0.18em] zz-shadow-hard whitespace-nowrap flex items-center gap-1.5"
             >
               <span className="w-1.5 h-1.5 bg-ink inline-block" />
               <span>{cursorLabel}</span>

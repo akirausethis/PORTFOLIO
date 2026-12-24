@@ -322,7 +322,7 @@ export default function Experience() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                className="zz-chamfer border border-foreground/15 bg-surface/75 p-6 sm:p-8 lg:p-10 shadow-[8px_8px_0_rgba(0,0,0,0.45)]"
+                className="zz-chamfer border border-foreground/15 bg-surface/75 p-6 sm:p-8 lg:p-10 zz-shadow-soft"
               >
                 {/* Panel Header */}
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-7 pb-7 border-b border-border">

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/components/providers/LenisProvider";
@@ -13,6 +13,17 @@ import ReadingProgress from "@/components/ui/ReadingProgress";
 import StudioToast from "@/components/ui/StudioToast";
 import StudioCursor from "@/components/ui/StudioCursor";
 import SectionTelemetryRail from "@/components/ui/SectionTelemetryRail";
+
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F3F2EC" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A0A0B" },
+  ],
+};
+
+// Blocking FOUC-prevention script: applies saved color-scheme & signal accent before first paint
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("color-scheme");var m=document.querySelector('meta[name="color-scheme"]');if(s==="light"||s==="dark"){document.documentElement.dataset.theme=s;if(m)m.content=s;}else{delete document.documentElement.dataset.theme;if(m)m.content="light dark";}var a=localStorage.getItem("vin_accent");if(a==="mono"||a==="volt"||a==="crimson"||a==="cyan"){document.documentElement.dataset.accent=a;}}catch(e){}})();`;
 
 const inter = Inter({
   variable: "--font-inter",
@@ -82,6 +93,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${display.variable} antialiased scroll-smooth`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="theme-zone min-h-screen flex flex-col overflow-x-hidden">
         <a
           href="#main-content"

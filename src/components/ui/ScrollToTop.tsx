@@ -48,7 +48,7 @@ export default function ScrollToTop() {
           transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
           onClick={scrollTop}
           data-cursor="TOP"
-          className="group fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[75] w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center zz-chamfer-sm bg-surface/95 backdrop-blur-xl text-foreground border border-foreground/20 hover:border-accent hover:bg-accent hover:text-ink shadow-[4px_4px_0_rgba(0,0,0,0.75)] hover:shadow-[4px_4px_0_var(--accent-2)] transition-all duration-200 cursor-pointer"
+          className="group fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[75] w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center zz-chamfer-sm bg-surface/95 backdrop-blur-xl text-foreground border border-foreground/20 hover:border-accent hover:bg-accent hover:text-ink zz-shadow-hard hover:shadow-[4px_4px_0_var(--accent-2)] transition-all duration-200 cursor-pointer"
           aria-label={`Scroll to top (${percent}% read)`}
           title={`Back to top (${percent}%)`}
         >

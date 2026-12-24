@@ -10,6 +10,7 @@ import {
   type AccentSignal,
   useMode,
 } from "@/components/providers/ModeProvider";
+import ThemeSwitch from "@/components/ui/ThemeSwitch";
 
 const links = [
   { label: "Work", href: "/#projects" },
@@ -30,7 +31,7 @@ const ACCENT_ORDER: AccentSignal[] = ["mono", "volt", "crimson", "cyan"];
 
 export default function Footer() {
   const pathname = usePathname();
-  const { accent, setAccent } = useMode();
+  const { accent, setAccent, resolvedTheme } = useMode();
   const year = new Date().getFullYear();
 
   if (pathname === "/promo") {
@@ -162,36 +163,46 @@ export default function Footer() {
             © {year} Kelvin Marcello · Handcrafted with Next.js 16
           </p>
 
-          {/* Studio Signal Accent Selector */}
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-foreground/40 mr-1">
-              Signal:
-            </span>
-            {ACCENT_ORDER.map((key) => {
-              const preset = ACCENT_PRESETS[key];
-              const isSelected = accent === key;
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setAccent(key)}
-                  aria-pressed={isSelected}
-                  title={`${preset.name} — ${preset.desc}`}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 zz-chamfer-sm text-[10px] font-mono uppercase tracking-wider border transition-all cursor-pointer ${
-                    isSelected
-                      ? "bg-accent text-ink border-accent font-bold"
-                      : "bg-surface border-border text-foreground/55 hover:border-foreground/40 hover:text-foreground"
-                  }`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="w-2 h-2 border border-black/40"
-                    style={{ backgroundColor: preset.swatch }}
-                  />
-                  <span>{preset.tag}</span>
-                </button>
-              );
-            })}
+          {/* Theme & Studio Signal Controls */}
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-2 pr-2 sm:border-r sm:border-border/70">
+              <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-foreground/45">
+                Theme:
+              </span>
+              <ThemeSwitch variant="track" />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-foreground/45 mr-1">
+                Signal:
+              </span>
+              {ACCENT_ORDER.map((key) => {
+                const preset = ACCENT_PRESETS[key];
+                const isSelected = accent === key;
+                const swatchColor = resolvedTheme === "light" ? preset.swatchLight : preset.swatchDark;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setAccent(key)}
+                    aria-pressed={isSelected}
+                    title={`${preset.name} — ${preset.desc}`}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 zz-chamfer-sm text-[10px] font-mono uppercase tracking-wider border transition-all cursor-pointer ${
+                      isSelected
+                        ? "bg-accent text-ink border-accent font-bold"
+                        : "bg-surface border-border text-foreground/60 hover:border-foreground/40 hover:text-foreground"
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="w-2 h-2 border border-foreground/30"
+                      style={{ backgroundColor: swatchColor }}
+                    />
+                    <span>{preset.tag}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <button

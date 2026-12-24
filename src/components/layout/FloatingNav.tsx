@@ -19,6 +19,7 @@ import {
   Film,
 } from "lucide-react";
 import { useMode } from "@/components/providers/ModeProvider";
+import ThemeSwitch from "@/components/ui/ThemeSwitch";
 
 const navItems = [
   { name: "Work", href: "/#projects", description: "Projects that I did", icon: Briefcase },
@@ -30,7 +31,7 @@ const navItems = [
 
 export default function FloatingNav() {
   const pathname = usePathname();
-  const { mode, toggleMode } = useMode();
+  const { mode, toggleMode, resolvedTheme } = useMode();
   const [scrollSection, setScrollSection] = useState("");
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -99,9 +100,9 @@ export default function FloatingNav() {
       >
         <div
           className={clsx(
-            "pointer-events-auto flex items-center justify-between transition-all duration-500",
+            "pointer-events-auto flex items-center justify-between transition-[padding,background-color,border-color,box-shadow] duration-200",
             isScrolled && !isMobileMenuOpen
-              ? "px-3 sm:px-4 py-2 lg:py-2 bg-background/92 backdrop-blur-xl border border-foreground/15 border-b-2 border-b-accent zz-chamfer shadow-[0_12px_36px_rgb(0,0,0,0.65)] lg:w-auto w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] lg:gap-6 xl:gap-8"
+              ? "px-3 sm:px-4 py-2 lg:py-2 bg-surface/95 backdrop-blur-xl border border-foreground/15 border-b-2 border-b-accent zz-chamfer zz-shadow-nav lg:w-auto w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] lg:gap-6 xl:gap-8"
               : "px-4 sm:px-6 md:px-12 w-full max-w-[1400px] bg-transparent border-transparent"
           )}
         >
@@ -118,7 +119,7 @@ export default function FloatingNav() {
               src="/logo-mark.png"
               alt="vinworkspace logo"
               className={clsx(
-                "invert w-auto object-contain transition-all duration-300 group-hover:scale-105 shrink-0",
+                "zz-logo-mark w-auto object-contain transition-all duration-300 group-hover:scale-105 shrink-0",
                 isScrolled && !isMobileMenuOpen ? "h-5 sm:h-6" : "h-5 sm:h-7"
               )}
             />
@@ -152,15 +153,15 @@ export default function FloatingNav() {
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
                   className={clsx(
-                    "relative px-4 py-1.5 font-heading italic uppercase text-[15px] font-bold tracking-wider transition-all duration-200",
-                    isActive ? "text-ink" : "text-foreground/65 hover:text-accent"
+                    "relative isolate px-4 py-1.5 font-heading italic uppercase text-[15px] font-bold tracking-wider transition-colors duration-150",
+                    isActive ? "!text-ink" : "text-foreground/65 hover:text-accent"
                   )}
                 >
                   <span className="relative z-10">{item.name}</span>
                   {isActive && (
                     <motion.div
                       layoutId="nav-pill"
-                      className="absolute inset-0 bg-accent -skew-x-12"
+                      className="absolute inset-0 z-0 bg-accent -skew-x-12"
                       transition={{ type: "spring", stiffness: 500, damping: 35 }}
                     />
                   )}
@@ -192,6 +193,8 @@ export default function FloatingNav() {
                 )}
               </button>
             )}
+
+            <ThemeSwitch variant="track" />
 
             <button
               type="button"
@@ -233,6 +236,8 @@ export default function FloatingNav() {
               {mode === "code" ? <Code2 className="w-3 h-3" /> : <Film className="w-3 h-3" />}
               <span>{mode === "code" ? "DEV" : "EDIT"}</span>
             </button>
+
+            <ThemeSwitch variant="compact" />
 
             <button
               type="button"
@@ -282,23 +287,37 @@ export default function FloatingNav() {
             data-lenis-prevent
             className="fixed inset-0 z-[90] bg-background/97 backdrop-blur-xl flex flex-col px-5 sm:px-6 md:px-12 pt-24 sm:pt-28 pb-10 overflow-y-auto overflow-x-hidden overscroll-contain"
           >
-            {/* Mode Switcher Banner inside Mobile Menu */}
-            <div className="mb-4 p-3 zz-chamfer-sm border border-foreground/15 bg-surface flex items-center justify-between gap-3">
-              <div>
-                <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/45">
-                  Active Persona
-                </p>
-                <p className="font-heading font-bold text-base text-foreground">
-                  {mode === "code" ? "Software Engineer" : "Video Editor & GFX"}
-                </p>
+            {/* Mode & Appearance Switcher inside Mobile Menu */}
+            <div className="mb-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div className="p-3 zz-chamfer-sm border border-foreground/15 bg-surface flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/45">
+                    Active Persona
+                  </p>
+                  <p className="font-heading font-bold text-base text-foreground">
+                    {mode === "code" ? "Software Engineer" : "Video Editor & GFX"}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={toggleMode}
+                  className="zz-btn px-4 py-2 text-xs font-heading cursor-pointer shrink-0"
+                >
+                  Switch to {mode === "code" ? "Editor" : "Dev"}
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={toggleMode}
-                className="zz-btn px-4 py-2 text-xs font-heading cursor-pointer"
-              >
-                Switch to {mode === "code" ? "Editor" : "Dev"}
-              </button>
+
+              <div className="p-3 zz-chamfer-sm border border-foreground/15 bg-surface flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/45">
+                    Appearance
+                  </p>
+                  <p className="font-heading font-bold text-base text-foreground">
+                    {resolvedTheme === "light" ? "Editorial Paper Light" : "Obsidian Studio Dark"}
+                  </p>
+                </div>
+                <ThemeSwitch variant="track" />
+              </div>
             </div>
 
             {/* Dedicated Creative Feature Card */}

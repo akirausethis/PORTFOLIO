@@ -102,7 +102,7 @@ export default function Preloader() {
           animate={{ y: phase === "splitting" ? "-100%" : "0%" }}
           transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
           style={{ clipPath: "polygon(0 0, 100% 0, 100% 50.15%, 0 50.15%)" }}
-          className="absolute inset-0 bg-[#0A0A0B] will-change-transform z-10"
+          className="absolute inset-0 bg-background will-change-transform z-10"
         >
           <CenterContent progress={progress} />
         </motion.div>
@@ -113,7 +113,7 @@ export default function Preloader() {
           animate={{ y: phase === "splitting" ? "100%" : "0%" }}
           transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
           style={{ clipPath: "polygon(0 49.85%, 100% 49.85%, 100% 100%, 0 100%)" }}
-          className="absolute inset-0 bg-[#0A0A0B] will-change-transform z-10"
+          className="absolute inset-0 bg-background will-change-transform z-10"
         >
           <CenterContent progress={progress} />
         </motion.div>
@@ -141,11 +141,11 @@ function CenterContent({ progress }: { progress: number }) {
     <div className="relative w-full h-[100dvh] flex flex-col items-center justify-center select-none px-6 overflow-hidden">
       {/* Subtle grid background */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-[0.45]"
+        className="absolute inset-0 pointer-events-none opacity-[0.7]"
         style={{
           backgroundImage: `
-            linear-gradient(to right, rgba(244, 244, 239, 0.05) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(244, 244, 239, 0.05) 1px, transparent 1px)
+            linear-gradient(to right, var(--dot-color) 1px, transparent 1px),
+            linear-gradient(to bottom, var(--dot-color) 1px, transparent 1px)
           `,
           backgroundSize: "52px 52px",
         }}
@@ -156,7 +156,7 @@ function CenterContent({ progress }: { progress: number }) {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, transparent 18%, rgba(10, 10, 11, 0.92) 80%)",
+            "radial-gradient(circle at 50% 50%, transparent 18%, var(--background) 85%)",
         }}
       />
 
@@ -180,7 +180,7 @@ function CenterContent({ progress }: { progress: number }) {
             alt="vinworkspace logo"
             loading="eager"
             decoding="sync"
-            className="invert w-[128px] sm:w-[170px] md:w-[200px] max-w-[60vw] h-auto object-contain"
+            className="zz-logo-mark w-[128px] sm:w-[170px] md:w-[200px] max-w-[60vw] h-auto object-contain"
           />
         </div>
 

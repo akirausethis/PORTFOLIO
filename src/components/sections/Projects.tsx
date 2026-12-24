@@ -215,7 +215,7 @@ export default function Projects() {
             <Link href={`/work/${hero.slug}`} className="block" data-cursor="CASE STUDY">
               <TiltCard>
                 <div
-                  className="relative w-full overflow-hidden zz-chamfer border border-foreground/15 bg-surface shadow-[8px_8px_0_rgba(0,0,0,0.45)] group-hover:border-accent/60 transition-colors duration-300"
+                  className="relative w-full overflow-hidden zz-chamfer border border-foreground/15 bg-surface zz-shadow-soft group-hover:border-accent/60 transition-colors duration-300"
                   style={{ aspectRatio: "16/8" }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -229,7 +229,7 @@ export default function Projects() {
                     }}
                   />
                   {/* Hover & focus overlay */}
-                  <div className="zz-hover-reveal absolute inset-0 bg-ink/55 backdrop-blur-[2px] flex items-center justify-center">
+                  <div className="zz-hover-reveal absolute inset-0 bg-black/55 backdrop-blur-[2px] flex items-center justify-center">
                     <span className="zz-btn px-7 py-3 text-sm font-heading">
                       <span>View Case Study</span>
                       <ArrowUpRight className="w-4 h-4" />
@@ -239,8 +239,8 @@ export default function Projects() {
                   <div className="absolute top-4 left-4 sm:top-6 sm:left-6 flex items-center gap-2 z-10">
                     <span className="zz-tag">FILE // 01</span>
                     {hero.links.demo && (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-ink/85 border border-foreground/20 text-[10px] font-mono uppercase tracking-wider text-foreground">
-                        <span className="w-1.5 h-1.5 rounded-full bg-accent zz-blink" />
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#0A0A0B]/85 border border-[#F4F4EF]/25 text-[10px] font-mono uppercase tracking-wider text-[#F4F4EF]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 zz-blink" />
                         LIVE
                       </span>
                     )}
@@ -335,7 +335,7 @@ export default function Projects() {
                   <Link href={`/work/${project.slug}`} className="block" data-cursor="CASE STUDY">
                     <TiltCard>
                       <div
-                        className="relative w-full overflow-hidden zz-chamfer border border-foreground/15 bg-surface mb-6 shadow-[6px_6px_0_rgba(0,0,0,0.4)] group-hover:border-accent/60 transition-colors duration-300"
+                        className="relative w-full overflow-hidden zz-chamfer border border-foreground/15 bg-surface mb-6 zz-shadow-soft group-hover:border-accent/60 transition-colors duration-300"
                         style={{ aspectRatio: "4/3" }}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -349,7 +349,7 @@ export default function Projects() {
                               `data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' viewBox='0 0 800 600'%3E%3Crect fill='%23131315' width='800' height='600'/%3E%3C/svg%3E`;
                           }}
                         />
-                        <div className="zz-hover-reveal absolute inset-0 bg-ink/55 backdrop-blur-[2px] flex items-center justify-center">
+                        <div className="zz-hover-reveal absolute inset-0 bg-black/55 backdrop-blur-[2px] flex items-center justify-center">
                           <span className="zz-btn px-5 py-2.5 text-xs font-heading">
                             <span>Case Study</span>
                             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -358,8 +358,8 @@ export default function Projects() {
                         <div className="absolute top-4 left-4 flex items-center gap-2 z-10">
                           <span className="zz-tag">{String(index + 1).padStart(2, "0")}</span>
                           {project.links.demo && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-ink/85 border border-foreground/20 text-[9px] font-mono uppercase tracking-wider text-foreground">
-                              <span className="w-1.5 h-1.5 rounded-full bg-accent zz-blink" />
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#0A0A0B]/85 border border-[#F4F4EF]/25 text-[9px] font-mono uppercase tracking-wider text-[#F4F4EF]">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 zz-blink" />
                               LIVE
                             </span>
                           )}

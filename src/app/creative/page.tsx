@@ -16,9 +16,9 @@ type FilterTab = "all" | CreativeCategory;
 
 const CATEGORIES: { id: FilterTab; label: string; dot: string; count: () => number }[] = [
   { id: "all",            label: "All Work",       dot: "bg-foreground",    count: () => creativeWorks.length },
-  { id: "photography",    label: "Photography",    dot: "bg-neutral-300",       count: () => creativeWorks.filter(w => w.category === "photography").length },
-  { id: "video-editing",  label: "Video Editing",  dot: "bg-neutral-300",     count: () => creativeWorks.filter(w => w.category === "video-editing").length },
-  { id: "motion-editing", label: "Motion Editing", dot: "bg-neutral-300",   count: () => creativeWorks.filter(w => w.category === "motion-editing").length },
+  { id: "photography",    label: "Photography",    dot: "bg-accent",       count: () => creativeWorks.filter(w => w.category === "photography").length },
+  { id: "video-editing",  label: "Video Editing",  dot: "bg-accent",     count: () => creativeWorks.filter(w => w.category === "video-editing").length },
+  { id: "motion-editing", label: "Motion Editing", dot: "bg-accent",   count: () => creativeWorks.filter(w => w.category === "motion-editing").length },
 ];
 
 const SUB_FILTERS: Record<string, { id: string; label: string }[]> = {
@@ -36,9 +36,9 @@ const SUB_FILTERS: Record<string, { id: string; label: string }[]> = {
 };
 
 const CAT_DOT: Record<CreativeCategory, string> = {
-  photography:      "bg-neutral-300",
-  "video-editing":  "bg-neutral-300",
-  "motion-editing": "bg-neutral-300",
+  photography:      "bg-accent",
+  "video-editing":  "bg-accent",
+  "motion-editing": "bg-accent",
 };
 
 const CAT_OVERLAY: Record<CreativeCategory, string> = {
@@ -96,16 +96,16 @@ function GalleryCard({ work, index, onClick }: { work: CreativeWork; index: numb
       {/* Info */}
       <div className="zz-hover-reveal absolute bottom-0 left-0 right-0 p-3.5 pointer-events-none">
         <div className="flex items-center gap-1.5 mb-0.5">
-          <span className={clsx("w-1.5 h-1.5 rounded-full shrink-0", CAT_DOT[work.category])} />
-          <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-white/65">{categoryLabels[work.category]}</span>
+          <span className="w-1.5 h-1.5 rounded-full shrink-0 bg-[#F4F4EF]" />
+          <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-white/70">{categoryLabels[work.category]}</span>
         </div>
         <p className="font-semibold text-[14px] leading-snug text-white line-clamp-1">{work.title}</p>
-        {work.tools && <p className="text-white/50 text-[11px] mt-0.5">{work.tools.join(" · ")}</p>}
+        {work.tools && <p className="text-white/55 text-[11px] mt-0.5">{work.tools.join(" · ")}</p>}
       </div>
 
       {/* Year badge */}
       <div className="zz-hover-reveal absolute top-2.5 right-2.5 pointer-events-none">
-        <span className="text-[10px] font-mono font-bold text-foreground bg-ink/85 border border-foreground/20 backdrop-blur-sm px-2 py-0.5">
+        <span className="text-[10px] font-mono font-bold text-[#F4F4EF] bg-[#0A0A0B]/85 border border-[#F4F4EF]/20 backdrop-blur-sm px-2 py-0.5">
           {work.year}
         </span>
       </div>
@@ -201,7 +201,7 @@ export default function CreativePage() {
       {/* Category section */}
       <div className="mb-6">
         <div className="flex items-center gap-2 mb-3">
-          <span className="w-2 h-2 rounded-full bg-neutral-300 shrink-0" />
+          <span className="w-2 h-2 rounded-full bg-accent shrink-0" />
           <span className="text-[13px] font-semibold">Category</span>
         </div>
         <div className="space-y-0.5 ml-4">
@@ -244,9 +244,7 @@ export default function CreativePage() {
           >
             <div className="h-px bg-border/60 mb-5" />
             <div className="flex items-center gap-2 mb-3">
-              <span className={clsx("w-2 h-2 rounded-full shrink-0",
-                activeTab === "video-editing" ? "bg-neutral-300" : "bg-neutral-300"
-              )} />
+              <span className="w-2 h-2 rounded-full shrink-0 bg-accent" />
               <span className="text-[13px] font-semibold">
                 {activeTab === "video-editing" ? "Format" : "Style"}
               </span>
@@ -265,8 +263,7 @@ export default function CreativePage() {
                         : "text-foreground/50 hover:bg-foreground/6 hover:text-foreground"
                     )}
                   >
-                    <span className={clsx("w-1.5 h-1.5 rounded-full shrink-0 transition-opacity",
-                      activeTab === "video-editing" ? "bg-neutral-300" : "bg-neutral-300",
+                    <span className={clsx("w-1.5 h-1.5 rounded-full shrink-0 transition-opacity bg-accent",
                       isActive ? "opacity-100" : "opacity-0"
                     )} />
                     {sub.label}
@@ -444,7 +441,7 @@ export default function CreativePage() {
             aria-label={selectedWork.title}
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
-            className="fixed inset-0 z-[200] flex items-center justify-center bg-black/92 backdrop-blur-2xl"
+            className="fixed inset-0 z-[200] flex items-center justify-center bg-background/95 backdrop-blur-2xl"
             onClick={() => setSelectedWork(null)}
           >
             {/* Top controls: counter + close */}
